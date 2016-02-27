@@ -19,7 +19,7 @@ The file is not created by game so it needs to be created manually. The table be
 
 #### `[hardware]`
 
-Only one `device` can be defined at a time. Below are all supported devices. `VirtualOutputDevice` is for debugging as it draws device blocks on top of the game.
+Only one `device` can be defined at a time. Below are all supported devices. `VirtualOutputDevice` is for debugging as it draws device blocks on top of the game. Port is the device name of the port where your dmx device is connected. For using VirtualOutputDevice port name doesn't need to be valid.
 
 ```
 [hardware]
@@ -31,16 +31,17 @@ port = COM1
 
 #### `[channels]`
 
-To use a channel a name must be assigned to it. In this case we're configuring three lamps. `par36spot` needs four channels, one for intensity and three for each color channel. `MainCabinLights` and `WarningLights` need one channel respectively.
-
+To use a channel a name must be assigned to it. In this case we're configuring three lamps. `4channelSpot` represents generic rgb device that needs four channels, one for intensity and three for each color channel. `MainCabinLights` and `WarningLights` need one channel respectively.
+There is 512 channels available to use.
 ```
 [channels]
-par36spotIntensity = 1
-par36spotRed       = 2
-par36spotGreen     = 3
-par36spotBlue      = 4
-MainCabinLights    = 410
-WarningLights      = 411
+MainCabinLights    = 1
+WarningLights      = 2
+
+4channelSpotIntensity = 10
+4channelSpotRed       = 11
+4channelSpotGreen     = 12
+4channelSpotBlue      = 13
 ```
 
 #### `[state]`
@@ -50,8 +51,32 @@ To simply turn on lights give a value to some channel. The value is float.
 ```
 [state]
 condition = Always           # The simplest condition
-target = par36spotIntensity  # Channel
+target = MainCabinLight      # Channel
 value = 1                    # value can be 0..1
+```
+
+To turn on all lights on 4 channel device you need to create similar state for each of the colors and one for the intensity. You can change colors by tweaking color values and dim the light by tweaking intensity.
+
+```
+[state]
+condition = Always
+target = 4channelSpotIntensity
+value = 1
+
+[state]
+condition = Always
+target = 4channelSpotRed
+value = 1
+
+[state]
+condition = Always
+target = 4channelSpotGreen
+value = 1
+
+[state]
+condition = Always
+target = 4channelSpotBlue
+value = 1
 ```
 
 `condition` can of course be more complex. This section set's cabin light to 50% when the game is not yet started.
@@ -78,7 +103,7 @@ State can also have effects. Two different effects are supported, `Glow` and `Bl
 ```
 [state]
 condition = ShieldsUp
-target = par36spotIntensity
+target = WarningLights
 effect = Glow               # Effect name
 min_value = 0.3
 max_value = 1
