@@ -151,32 +151,27 @@ value = 1.0
 
 Conditions for states, or triggers for events can be based of the following properties. All these properties are based on the current ship that you are flying.
 
-```
-Always : Always active.
-HasShip : True (1) when you have a ship. False (0) when your ship is not selected or destroyed.
-Hull: 0 to 100 hull percentage.
-FrontShield: 0 to 100 shield percentage.
-RearShield: 0 to 100 shield percentage.
-Shield0: 0 to 100 shield percentage. Same as Front shield.
-Shield1: 0 to 100 shield percentage. Same as Rear shield.
-Shield2: 0 to 100 shield percentage. For when your ship has more then a front and rear shield (not really supported yet)
-Shield3: 0 to 100 shield percentage. For when your ship has more then a front and rear shield (not really supported yet)
-Shield4: 0 to 100 shield percentage. For when your ship has more then a front and rear shield (not really supported yet)
-Shield5: 0 to 100 shield percentage. For when your ship has more then a front and rear shield (not really supported yet)
-Shield6: 0 to 100 shield percentage. For when your ship has more then a front and rear shield (not really supported yet)
-Shield7: 0 to 100 shield percentage. For when your ship has more then a front and rear shield (not really supported yet)
-Energy: Amount of energy your ship has. Up to 1000 for most player ships.
-ShieldsUp: 1 when your shields are up, 0 when they are down.
-Impulse: Amount of impulse output in 0 to 1
-Warp: Amount of warp, from 0 to 4
-Docking: If we are in the process of docking, or docked, this is 1. Else it is 0.
-Docked: If we are actually docked, this is 1. Else it is 0.
-InNebula: If we are in a nebula, this is 1, else it is 0.
-IsJammed: If we are being jammed, this is 1. Else it is 0.
-Jumping: If we are counting down to jump, this is 1. Else it is 0.
-Jumped: If we just jumped and are now at our new location. This is 1 for 1 second.
-TubeLoaded[0-16]: If we have a weapon loaded in this tube it is 1. Else it is 0.
-TubeLoading[0-16]: When we are loading this tube, this property is 1. Else it is 0.
-TubeUnloading[0-16]: When we are unloading this tube, this property is 1. Else it is 0.
-```
+| Property              | Description                                                                           | Value     |
+|-----------------------|---------------------------------------------------------------------------------------|-----------|
+| `Always`              | Always active                                                                         | `1.0`     |
+| `HasShip`             | True (1) when you have a ship. False (0) when your ship is not selected or destroyed. | `0` / `1` |
+| `Hull`                | 0 to 100 hull percentage.                                                             | `0..100`  |
+| `FrontShield`         | 0 to 100 shield percentage.                                                           | `0..100`  |
+| `RearShield`          | 0 to 100 shield percentage.                                                           | `0..100`  |
+| `Shield0`             | 0 to 100 shield percentage. Same as Front shield.                                     | `0..100`  |
+| `Shield1`             | 0 to 100 shield percentage. Same as Rear shield.                                      | `0..100`  |
+| `Shield[2-7]`         | 0 to 100 shield percentage. Additional shields, not yet supported.                    | `0..100`  |
+| `Energy`              | Amount of energy your ship has. Up to 1000 for most player ships.                     | `float`   |
+| `ShieldsUp`           | 1 when your shields are up, 0 when they are down.                                     | `0..1`    |
+| `Impulse`             | Amount of impulse output in 0 to 1                                                    | `0..1`    |
+| `Warp`                | Amount of warp, from 0 to 4                                                           | `0..4`    |
+| `Docking`             | If we are in the process of docking, or docked, this is 1. Else it is 0.              | `0` / `1` |
+| `Docked`              | If we are actually docked, this is 1. Else it is 0.                                   | `0` / `1` |
+| `InNebula`            | If we are in a nebula, this is 1, else it is 0.                                       | `0` / `1` |
+| `IsJammed`            | If we are being jammed, this is 1. Else it is 0.                                      | `0` / `1` |
+| `Jumping`             | If we are counting down to jump, this is 1. Else it is 0.                             | `0` / `1` |
+| `Jumped`              | If we just jumped and are now at our new location. This is 1 for 1 second.            | `0` / `1` |
+| `TubeLoaded[0-16]`    | If we have a weapon loaded in this tube it is 1. Else it is 0.                        | `0` / `1` |
+| `TubeLoading[0-16]`   | When we are loading this tube, this property is 1. Else it is 0.                      | `0` / `1` |
+| `TubeUnloading[0-16]` | When we are unloading this tube, this property is 1. Else it is 0.                    | `0` / `1` |
 (If you need more options. Feel free to file an issue)
