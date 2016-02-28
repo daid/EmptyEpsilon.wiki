@@ -21,20 +21,19 @@ The file is not created by game so it needs to be created manually. The table be
 
 You can have multiple hardware definitions and thus more than just one hardware device connected.
  Below are all supported device types:
-* DMX512SerialDevice
-* EnttecDMXProDevice
-* VirtualOutputDevice
+* `DMX512SerialDevice`
+* `EnttecDMXProDevice`
+* `VirtualOutputDevice`
 
 `VirtualOutputDevice` is for debugging as it draws device blocks on top of the game. 
 
 Port is the serial port where your dmx device is connected. 
-For using VirtualOutputDevice port name doesn't need to be valid.
-The serial port can be defined with a "pseudo" name. For example in windows you can say "port = \Device\USBSER@@@" to connect to any Arduino connected to the system, no matter the port number.
+For using `VirtualOutputDevice` port name doesn't need to be valid.
+The serial port can be defined with a "pseudo" name. For example in windows you can say `port = \Device\USBSER@@@` to connect to any Arduino connected to the system, no matter the port number.
 You can also have multiple hardware definitions.
 
-You can also define how many channels are available for device via channel -parameter. This defaults to 512 if not defined.
+You can also define how many channels are available for device via `channel` -parameter. This defaults to `512` if not defined.
 
-example:
 ```
 [hardware]
 device = DMX512SerialDevice
@@ -48,8 +47,10 @@ channels = 32
 
 #### `[channels]`
 
-To use a channel a name must be assigned to it. In this case we're configuring three lamps. `4channelSpot` represents generic rgb device that needs four channels, one for intensity and three for each color channel. `MainCabinLights` and `WarningLights` need one channel respectively.
-There is 512 channels available to use.
+To use a channel a name must be assigned to it. In this case we're configuring three lamps. `4channelSpot` represents generic RGB device that needs four channels, one for intensity and three for each color channel. `MainCabinLights` and `WarningLights` need one channel.
+
+There are 512 channels available to use.
+
 ```
 [channels]
 MainCabinLights    = 1
@@ -63,7 +64,7 @@ WarningLights      = 2
 
 #### `[state]`
 
-To simply turn on lights give a value to some channel. The value is float.
+To simply turn lights on give a value to some channel. The `value` is float.
 
 ```
 [state]
@@ -72,7 +73,11 @@ target = MainCabinLight      # Channel
 value = 1                    # value can be 0..1
 ```
 
-To turn on all lights on 4 channel device you need to create similar state for each of the colors and one for the intensity. You can change colors by tweaking color values and dim the light by tweaking intensity.
+To turn on all lights on a 4 channel device you need to create similar state for each of the colors and one for the intensity.
+
+Dim the light by tweaking intensity channel value.
+
+To change the output color of the generic RGB device give each of its channels a different value. For example to get purple color, values of `4channelSpotRed`, `4channelSpotGreen` and `4channelSpotBlue` channels are `1`, `0`, `1` respectively.
 
 ```
 [state]
