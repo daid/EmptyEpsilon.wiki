@@ -19,14 +19,31 @@ The file is not created by game so it needs to be created manually. The table be
 
 #### `[hardware]`
 
-Only one `device` can be defined at a time. Below are all supported devices. `VirtualOutputDevice` is for debugging as it draws device blocks on top of the game. Port is the device name of the port where your dmx device is connected. For using VirtualOutputDevice port name doesn't need to be valid.
+You can have multiple hardware definitions and thus more than just one hardware device connected.
+ Below are all supported device types:
+* DMX512SerialDevice
+* EnttecDMXProDevice
+* VirtualOutputDevice
 
+`VirtualOutputDevice` is for debugging as it draws device blocks on top of the game. 
+
+Port is the serial port where your dmx device is connected. 
+For using VirtualOutputDevice port name doesn't need to be valid.
+The serial port can be defined with a "pseudo" name. For example in windows you can say "port = \Device\USBSER@@@" to connect to any Arduino connected to the system, no matter the port number.
+You can also have multiple hardware definitions.
+
+You can also define how many channels are available for device via channel -parameter. This defaults to 512 if not defined.
+
+example:
 ```
 [hardware]
 device = DMX512SerialDevice
-device = EnttecDMXProDevice
-device = VirtualOutputDevice
 port = COM1
+
+[hardware]
+device = DMX512SerialDevice
+port = COM2
+channels = 32
 ```
 
 #### `[channels]`
