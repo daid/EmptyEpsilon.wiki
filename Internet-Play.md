@@ -22,7 +22,7 @@ We recommend using a Dyanamic DNS service like DuckDNS, DynDNS, No-IP, etc so IP
 
 ## Dedicated Servers
 
-See [Dedicated Server](dedicatedserver.md) for running a dedicated server.
+See [Dedicated Server](Dedicated-Server) for running a dedicated server.
 These can be run on cloud based virtual machines (AWS, Google Compute, DigitalOcean, etc)
 
 
