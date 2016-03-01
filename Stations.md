@@ -2,7 +2,7 @@
 
 **WORK IN PROGRESS!**
 
-Also known as consoles. These are how players interact with the game. (Not related to Spacestations.)
+Also known as consoles. These are how players interact with the game. (Not to be confused with Spacestations.)
 
 ## 5-6 Players
 
