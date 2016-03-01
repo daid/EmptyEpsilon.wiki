@@ -2,19 +2,33 @@
 
 #### Mac
 
+You need to install [Homebrew](http://brew.sh/) package manager to get couple of dependencies before you can start compiling EmptyEpsilon.
+
+Install `cmake` and sfml to compile your code and `smfl` dependency EmptyEpsilon needs. If you don't have `git` you can install it via `brew`.
+
 ```
 brew install cmake sfml
+```
+
+Create a new directory named `emptyepsilon` where the game sources will be fetched and download SeriousProton (game engine) and EmptyEpsilon (the actual game).
+```
 
 mkdir -p emptyepsilon && cd emptyepsilon
 
 git clone git@github.com:daid/SeriousProton.git
 git clone git@github.com:daid/EmptyEpsilon.git
+```
 
+Go to EmptyEpsilon directory and compile the game.
+```
 cd EmptyEpsilon
 
 cmake CMakeLists.txt -DSERIOUS_PROTON_DIR=../SeriousProton/
 make && make install
+```
 
+To open the game in debug mode open it from terminal
+```
 open ./EmptyEpsilon.app
 ```
 
