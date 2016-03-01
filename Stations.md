@@ -20,7 +20,7 @@ Also known as consoles. These are how players interact with the game. (Not relat
 
 ## 3-4 Players
 
-* Tactical
+* [Tactical](tactical)
 
 * Engineering+
 
