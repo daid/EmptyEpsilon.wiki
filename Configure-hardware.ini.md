@@ -49,17 +49,17 @@ channels = 32
 
 To use a channel a name must be assigned to it. In this case we're configuring three lamps. `4channelSpot` represents generic RGB device that needs four channels, one for intensity and three for each color channel. `MainCabinLights` and `WarningLights` need one channel.
 
+If a device needs multiple channels supply a comma separated list instead of a single value. See the example below.
+
 There are 512 channels available to use.
 
 ```
 [channels]
-MainCabinLights    = 1
-WarningLights      = 2
+MainCabinLights  = 1
+WarningLights    = 2
 
-4channelSpotIntensity = 10
-4channelSpotRed       = 11
-4channelSpotGreen     = 12
-4channelSpotBlue      = 13
+# This device has four channels (intensity, red, blue, green)
+4channelSpot = 10, 11, 12, 13
 ```
 
 #### `[state]`
@@ -68,37 +68,18 @@ To simply turn lights on give a value to some channel. The `value` is float.
 
 ```
 [state]
-condition = Always           # The simplest condition
-target = MainCabinLight      # Channel
-value = 1                    # value can be 0..1
+condition = Always       # The simplest condition
+target = MainCabinLight  # Channel
+value = 1                # value can be 0..1
 ```
 
-To turn on all lights on a 4 channel device you need to create similar state for each of the colors and one for the intensity.
+To change `4channelSpot` output simply define comma separated list of values. The following example makes the device output purple color at 50% intensity.
 
-Dim the light by tweaking intensity channel value.
-
-To change the output color of the generic RGB device give each of its channels a different value. For example to get purple color, values of `4channelSpotRed`, `4channelSpotGreen` and `4channelSpotBlue` channels are `1`, `0`, `1` respectively.
-
-```
+````
 [state]
 condition = Always
-target = 4channelSpotIntensity
-value = 1
-
-[state]
-condition = Always
-target = 4channelSpotRed
-value = 1
-
-[state]
-condition = Always
-target = 4channelSpotGreen
-value = 1
-
-[state]
-condition = Always
-target = 4channelSpotBlue
-value = 1
+target = 4channelSpot
+value = 0.5, 1, 0, 1  # intensity, red, green, blue
 ```
 
 `condition` can of course be more complex. This section set's cabin light to 50% when the game is not yet started.
@@ -176,7 +157,7 @@ Conditions for states, or triggers for events can be based of the following prop
 | Property              | Description                                                                           | Value     |
 |-----------------------|---------------------------------------------------------------------------------------|-----------|
 | `Always`              | Always active                                                                         | `1.0`     |
-| `HasShip`             | True (1) when you have a ship. False (0) when your ship is not selected or destroyed. | `0` / `1` |
+| `HasShip`             | 1 when you have a ship or it's selected. Otherwise 0. | `0` / `1` |
 | `Hull`                | 0 to 100 hull percentage.                                                             | `0..100`  |
 | `FrontShield`         | 0 to 100 shield percentage.                                                           | `0..100`  |
 | `RearShield`          | 0 to 100 shield percentage.                                                           | `0..100`  |
