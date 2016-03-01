@@ -9,11 +9,11 @@ the HTTPServer allows you to access certain functions of the game through a Web 
 
 Edit [options.ini](optionsini.txt) file with your favorite text editor. Change the line shown below.
 
-```httpserver=```
+`httpserver=`
 
 to
 
-```httpserver=8080```
+`httpserver=8080`
 
 Save the file, and start EmptyEpsilon. 
 
@@ -25,11 +25,11 @@ By default there are not any pages to view. This is for accessing the API. See _
 
 ### get.lua
 
-http://serverip:8080/get.lua?
+`http://serverip:8080/get.lua?`
 
 ### set.lua
 
-http://serverip:8080/set.lua?commandSetShields(1)
+`http://serverip:8080/set.lua?commandSetShields(1)`
 
 ### exec.lua
 
