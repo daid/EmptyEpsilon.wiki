@@ -156,6 +156,12 @@ trigger = <Hull           # Hull takes damage
 target = WarningLights
 runtime = 1.0
 value = 1.0
+
+[event]
+trigger = <FrontShield   # Front shield absorbs damage
+target = WarningLights
+runtime = 0.25
+value = 1.0
 ```
 
 ### `condition`/`trigger` values
