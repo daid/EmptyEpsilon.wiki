@@ -157,7 +157,7 @@ Conditions for states, or triggers for events can be based of the following prop
 | Property              | Description                                                                           | Value     |
 |-----------------------|---------------------------------------------------------------------------------------|-----------|
 | `Always`              | Always active                                                                         | `1.0`     |
-| `HasShip`             | 1 when you have a ship or it's selected. Otherwise 0. | `0` / `1` |
+| `HasShip`             | 1 when you have a ship or it's selected. Otherwise 0.                                 | `0` / `1` |
 | `Hull`                | 0 to 100 hull percentage.                                                             | `0..100`  |
 | `FrontShield`         | 0 to 100 shield percentage.                                                           | `0..100`  |
 | `RearShield`          | 0 to 100 shield percentage.                                                           | `0..100`  |
@@ -165,7 +165,7 @@ Conditions for states, or triggers for events can be based of the following prop
 | `Shield1`             | 0 to 100 shield percentage. Same as Rear shield.                                      | `0..100`  |
 | `Shield[2-7]`         | 0 to 100 shield percentage. Additional shields, not yet supported.                    | `0..100`  |
 | `Energy`              | Amount of energy your ship has. Up to 1000 for most player ships.                     | `float`   |
-| `ShieldsUp`           | 1 when your shields are up, 0 when they are down.                                     | `0` / `1`    |
+| `ShieldsUp`           | 1 when your shields are up, 0 when they are down.                                     | `0` / `1` |
 | `Impulse`             | Amount of impulse output in 0 to 1                                                    | `0..1`    |
 | `Warp`                | Amount of warp, from 0 to 4                                                           | `0..4`    |
 | `Docking`             | If we are in the process of docking, or docked, this is 1. Else it is 0.              | `0` / `1` |
@@ -174,6 +174,9 @@ Conditions for states, or triggers for events can be based of the following prop
 | `IsJammed`            | If we are being jammed, this is 1. Else it is 0.                                      | `0` / `1` |
 | `Jumping`             | If we are counting down to jump, this is 1. Else it is 0.                             | `0` / `1` |
 | `Jumped`              | If we just jumped and are now at our new location. This is 1 for 1 second.            | `0` / `1` |
+| `Alert`               | True if no alert.                                                                     | `0` / `1` |
+| `YellowAlert`         | True if alert level is yellow.                                                        | `0` / `1` |
+| `RedAlert`            | True if alert level is red.                                                           | `0` / `1` |
 | `TubeLoaded[0-16]`    | If we have a weapon loaded in this tube it is 1. Else it is 0.                        | `0` / `1` |
 | `TubeLoading[0-16]`   | When we are loading this tube, this property is 1. Else it is 0.                      | `0` / `1` |
 | `TubeUnloading[0-16]` | When we are unloading this tube, this property is 1. Else it is 0.                    | `0` / `1` |
