@@ -7,9 +7,9 @@ This article shows the basics of configuration but doesn't cover DMX device setu
 - [`hardware.ini`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#hardwareini)
 - [Sections](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#sections)
   - [`[hardware]`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#hardware)
-  - [`channels`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#channels)
-  - [`state`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#state)
-  - [`event`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#event)
+  - [`[channels]`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#channels)
+  - [`[state]`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#state)
+  - [`[event]`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#event)
   - [`condition`/`trigger` values](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#conditiontrigger-values)
 
 ## `hardware.ini`
