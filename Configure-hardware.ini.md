@@ -2,7 +2,7 @@ The basis of hardware configuration is `hardware.ini` file. It is used to config
 
 This article shows the basics of configuration but doesn't cover DMX device setup.
 
-## Table of Content
+## Table of Contents
 
 - [`hardware.ini`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#hardwareini)
 - [Sections](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#sections)
@@ -11,6 +11,7 @@ This article shows the basics of configuration but doesn't cover DMX device setu
   - [`[state]`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#state)
   - [`[event]`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#event)
   - [`condition`/`trigger` values](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#conditiontrigger-values)
+
 
 ## `hardware.ini`
 
