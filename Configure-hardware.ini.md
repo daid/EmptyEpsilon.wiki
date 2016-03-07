@@ -1,4 +1,4 @@
-The basis of hardware configuration is `hardware.ini` file. Used to configure lights, sounds, smoke and such systems to be triggered by events in the game or changes of the game state. For example illuminate the room of blue color when shields are up or blink lights when your ship takes hull damage.
+The basis of hardware configuration is `hardware.ini` file. It is used to configure lights, sounds, smoke and such systems to be triggered by events in the game or changes of the game state. For example illuminate the room of blue color when shields are up or blink lights when your ship takes hull damage.
 
 This article shows the basics of configuration but doesn't cover DMX device setup.
 
