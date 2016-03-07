@@ -1,10 +1,10 @@
 ## Table of Contents
 - [Mac](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#mac)
 - [Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#linux)
-- [Windows](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#windows)
-- [Android](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#android)
+- [Windows](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#windows) (todo)
+- [Android](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#android) (todo)
 
-#### Mac
+### Mac
 
 You need to install [Homebrew](http://brew.sh/) package manager to get couple of dependencies before you can start compiling EmptyEpsilon.
 
@@ -36,7 +36,7 @@ To open the game in debug mode open it from terminal
 open ./EmptyEpsilon.app
 ```
 
-#### Linux
+### Linux
 Debian required packages for compiling
 ```
 sudo apt-get install git build-essential libx11-dev cmake libxrandr-dev mesa-common-dev libglu1-mesa-dev libudev-dev libglew-dev libjpeg-dev libfreetype6-dev libopenal-dev libsndfile1-dev libxcb1-dev libxcb-image0-dev
@@ -69,8 +69,8 @@ make
 make install
 ```
 
-#### Windows
+### Windows
 TODO
 
-#### Android
+### Android
 TODO
