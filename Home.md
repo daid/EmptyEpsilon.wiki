@@ -1,4 +1,4 @@
 ## Table of Contents
 - [Build the game from sources](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources)
-- [Configure DMX (`hardware.ini`)](https://github.com/daid/EmptyEpsilon/wiki/Configure-DMX-(hardware.ini))
+- [DMX Configuration (`hardware.ini`)](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration-(hardware.ini))
 - [HTTP API](https://github.com/daid/EmptyEpsilon/wiki/HTTP-Server)
