@@ -1,4 +1,8 @@
-# Build from sources
+## Table of Contents
+- [Mac](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#mac)
+- [Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#linux)
+- [Windows](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#windows)
+- [Android](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#android)
 
 #### Mac
 
