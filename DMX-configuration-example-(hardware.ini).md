@@ -5,19 +5,24 @@ You should not use it as it is. It just won't work like that. You need to do the
 ```
 # You need to do some research with hardware config. Firstly you need to find out what driver your device uses.
 # Secondly you need to find what is its port name in your operating system.
+
 [hardware]
 device = DMX512SerialDevice     # Our devices dmx driver. 
 port = cu.usbserial-FTVX3OXI    # Our usb2dmx device name in OS X. Found in /dev/.                      
-                               
+     
+                          
 # We have two dmx devices in our setup. 
 # One is low quality RGB par32 spotlight. I have no idea what device it actually is.
 # Other is bigger and better par64 RGBW spot light. http://www.tronios.com/en/led-par-64-36x-3w-rgbw-leds.html
 
 [channels]   
+
 # PAR64 spot: red, green, blue, white, blinking, program, speed
 mainLights = 1, 2, 3, 4, 5, 6, 7  
+
 # PAR32 spot: intensity, red, blue, green, blinking, color fader, color changer & sound activation  
 warningLight = 10, 11, 12, 13, 14, 15, 16
+
 
 [state]
 condition = HasShip == 0                # Dim white light is on when there is nothing else happening
