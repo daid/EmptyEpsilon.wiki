@@ -12,15 +12,15 @@ port = cu.usbserial-FTVX3OXI    # Our usb2dmx device name in OS X. Found in /dev
      
                           
 # We have two dmx devices in our setup. 
-# One is low quality RGB par32 spotlight. I have no idea what device it actually is.
-# Other is bigger and better par64 RGBW spot light. http://www.tronios.com/en/led-par-64-36x-3w-rgbw-leds.html
+# One is low quality RGB par36 spotlight. http://files.tronios.com/Manuals/151.148%7CManual_DigitalVersion_7ch.pdf
+# Other is bigger and better par64 RGBW spotlight. http://www.tronios.com/en/led-par-64-36x-3w-rgbw-leds.html
 
 [channels]   
 
 # PAR64 spot: red, green, blue, white, blinking, program, speed
 mainLights = 1, 2, 3, 4, 5, 6, 7  
 
-# PAR32 spot: intensity, red, blue, green, blinking, color fader, color changer & sound activation  
+# PAR36 spot: intensity, red, blue, green, blinking, color fader, color changer & sound activation  
 warningLight = 10, 11, 12, 13, 14, 15, 16
 
 
