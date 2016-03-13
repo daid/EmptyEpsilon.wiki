@@ -197,4 +197,6 @@ Conditions for states, or triggers for events can be based of the following prop
 | `TubeLoaded[0-16]`    | If we have a weapon loaded in this tube it is 1. Else it is 0.                        | `0` / `1` |
 | `TubeLoading[0-16]`   | When we are loading this tube, this property is 1. Else it is 0.                      | `0` / `1` |
 | `TubeUnloading[0-16]` | When we are unloading this tube, this property is 1. Else it is 0.                    | `0` / `1` |
+| `TubeUnloading[0-16]` | When we are unloading this tube, this property is 1. Else it is 0.                    | `0` / `1` |
+| `TubeFiring[0-16]`    | When firing a tube, this property is 1. Else it is 0.                                 | `0` / `1` |
 (If you need more options. Feel free to file an issue)
