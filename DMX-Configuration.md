@@ -167,7 +167,7 @@ runtime = 0.25
 value = 1.0
 ```
 
-### `condition`/`trigger` values
+### `condition`/`trigger` values (DMX cues)
 
 Conditions for states, or triggers for events can be based of the following properties. All these properties are based on the current ship that you are flying.
 
