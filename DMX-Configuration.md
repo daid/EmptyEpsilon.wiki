@@ -111,9 +111,10 @@ target = WarningLight
 value = 0.5
 ```
 
-State can also have effects. Two different effects are supported, `Glow` and `Blink`.
+State can also have effects. three different effects are supported, `Glow`, `Blink`, and `Variable`.
 
 `Glow`
+value goes from `min_value` to `max_value` in `time`, then back down.
 ```
 [state]
 condition = ShieldsUp
@@ -125,6 +126,7 @@ time = 1.0                  # Seconds
 ```
 
 `Blink`
+value turns on (255) for `on_time`, then off for `off_time`
 ```
 [state]
 condition = Hull < 50
@@ -134,6 +136,19 @@ on_time = 0.1           # Seconds
 off_time = 0.1          # Seconds
 ```
 
+`Variable`
+value follows a condition value, mapping values between `min_input` and `max_input` to `min_output` and 'max_output`
+```
+[state]
+condition = HasShip
+target = ShieldsLevel
+effect = variable
+input = Shield0, Shield1
+min_input = 0
+max_input = 100
+min_output = 0.0
+max_output = 1.0
+```
 
 ### `[event]`
 
