@@ -137,7 +137,7 @@ off_time = 0.1          # Seconds
 ```
 
 `Variable`
-value follows a condition value, mapping values between `min_input` and `max_input` to `min_output` and 'max_output`
+value follows a condition value, mapping values between `min_input` and `max_input` to `min_output` and `max_output`
 ```
 [state]
 condition = HasShip
