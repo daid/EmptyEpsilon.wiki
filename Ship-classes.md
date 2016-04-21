@@ -31,12 +31,6 @@ Heavily armed ships, little to no transport or science capabilities (think attac
 ### Freighters 
 
 
-
 ## Dreadnaught
 * Shield sections: 6+
 * Crew: 250+
-
-
-
-
-
