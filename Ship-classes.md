@@ -3,7 +3,7 @@ Small highly maneuvrable ships with little (extended) life support systems. Usua
 
 * Shield sections: 1 (Although exceptions with 2 exist)
 
-### Intercepters 
+### Interceptors 
 * Missile tubes: 0 
 * Crew: 1 - 2 
 
