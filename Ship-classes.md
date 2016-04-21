@@ -61,6 +61,7 @@ Heavily armed ships, little to no transport or science capabilities (think attac
 - Heavy artillery (carpet bombing)
 - Mobile comand center (Electronic warfare)
 - Carrier (light)
+- Support fire (Disallow maneuvrability)
 
 ### Freighters 
 
