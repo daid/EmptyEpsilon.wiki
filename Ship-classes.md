@@ -26,10 +26,11 @@ Small transport ships used for low volume / high value cargo. Fairly popular wit
 * Shield sections: 4+ 
 
 ### Destroyer
+Heavily armed ships, little to no transport or science capabilities (think attack submarine)
 
 ### Freighters 
 
-Heavily armed ships, little to no transport or science capabilities (think attack submarine)
+
 
 ## Dreadnaught
 * Shield sections: 6+
