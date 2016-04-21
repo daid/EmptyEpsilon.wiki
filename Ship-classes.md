@@ -62,6 +62,7 @@ Heavily armed ships, little to no transport or science capabilities (think attac
 - Mobile comand center (Electronic warfare)
 - Carrier (light)
 - Support fire (Disallow maneuvrability)
+- Capital ship killers
 
 ### Freighters 
 
