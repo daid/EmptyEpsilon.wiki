@@ -40,6 +40,7 @@ Roles:
 Small transport ships used for low volume / high value cargo. Fairly popular with smugglers. 
 
 - Troop transport
+- Light assault (Less transport room, more armor and laser pew pew) 
 
 
 ### Support 
@@ -63,6 +64,7 @@ Heavily armed ships, little to no transport or science capabilities (think attac
 - Carrier (light)
 - Support fire (Disallow maneuvrability)
 - Capital ship killers
+- Heavy assault
 
 ### Freighters 
 
