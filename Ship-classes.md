@@ -24,6 +24,7 @@ Small transport ships used for low volume / high value cargo. Fairly popular wit
 
 ## Covette
 * Shield sections: 4+ 
+
 ### Destroyer
 
 ### Freighters 
