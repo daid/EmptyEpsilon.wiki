@@ -19,6 +19,9 @@ Small highly maneuvrable ships with little (extended) life support systems. Usua
 * Shield sections: 2+ 
 * Crew: 3 - 20 
 
+### Cruiser
+Versitile combat oriented ship that favours a ballanced approach
+
 ### Light transport
 Small transport ships used for low volume / high value cargo. Fairly popular with smugglers. 
 
