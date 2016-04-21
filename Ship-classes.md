@@ -1,6 +1,7 @@
 ## Star fighters
-Small highly maneuvrable ships with little (extended) life support systems. 
-Shield sections: 1 (Although exceptions with 2 exist)
+Small highly maneuvrable ships with little (extended) life support systems. Usually have small cones of fire as they use their mobility to track their targets. 
+
+* Shield sections: 1 (Although exceptions with 2 exist)
 
 ### Intercepters 
 * Missile tubes: 0 
@@ -17,10 +18,13 @@ Shield sections: 1 (Although exceptions with 2 exist)
 ## Frigates
 * Shield sections: 2+ 
 * Crew: 3 - 20 
+### Light transport
+Small transport ships used for low volume / high value cargo. Fairly popular with smugglers. 
 
 ## Covette
 * Shield sections: 4+ 
 ### Destroyer
+
 ### Freighters 
 
 Heavily armed ships, little to no transport or science capabilities (think attack submarine)
