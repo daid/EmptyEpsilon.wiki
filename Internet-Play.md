@@ -10,14 +10,8 @@ You will need to configure port forwarding for the Server. How to configure this
 
 ### Connecting the Client
 
-Enter the IP address in your client. It will not autodiscover internet servers.
-
-### What is my IP Address?
-
-[https://duckduckgo.com/?q=what+is+my+ip+address](https://duckduckgo.com/?q=what+is+my+ip+address)
-
-### Dynamic DNS
-We recommend using a Dyanamic DNS service like DuckDNS, DynDNS, No-IP, etc so IP addresses would not have to be remembered. Use these addresses instead of the IP address.
+**NEW FEATURE**
+If you enable port forwarding and choose Internet, you should be able to discover servers from the master server. (If any are online)
 
 
 ## Dedicated Servers
@@ -28,4 +22,4 @@ These can be run on cloud based virtual machines (AWS, Google Compute, DigitalOc
 
 ## Upcoming Features
 
-There is work to make a master server for browsing current public servers.
+There is work to make a master server for browsing current public servers. **MASTER SERVER now available**
