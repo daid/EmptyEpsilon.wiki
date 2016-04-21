@@ -8,12 +8,15 @@ Small highly maneuvrable ships with little (extended) life support systems. Usua
 * Crew: 1 - 2 
 
 - Energy steal fighter (leach / vampire)
+- Stealth
+- Scout
 
 ### Bomber
 * Missile tubes: 1 - 2 
 * Crew: 1 - 3 
 
 Tubes in front, small phaser to back.
+Stealth
 
 ### Gunship
 * Missile tubes: 1
@@ -67,6 +70,9 @@ Heavily armed ships, little to no transport or science capabilities (think attac
 - Heavy assault
 
 ### Freighters 
+
+### Support
+- Drone carrier
 
 
 ## Dreadnaught
