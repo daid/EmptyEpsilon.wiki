@@ -1,6 +1,7 @@
 ## Table of Contents
 - [Mac](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#mac)
 - [Linux - Debian 8/Raspbian](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#linux-debian-8raspbian)
+- [Linux - Fedora 23+](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#linux-fedora-23)
 - [Windows](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#windows) (todo)
 - [Android](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#android) (todo)
 
