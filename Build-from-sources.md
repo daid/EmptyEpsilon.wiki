@@ -36,7 +36,7 @@ To open the game in debug mode open it from terminal
 open ./EmptyEpsilon.app
 ```
 
-### Linux
+### Linux (Debian 8/Raspbian)
 Debian required packages for compiling
 ```
 sudo apt-get install git build-essential libx11-dev cmake libxrandr-dev mesa-common-dev libglu1-mesa-dev libudev-dev libglew-dev libjpeg-dev libfreetype6-dev libopenal-dev libsndfile1-dev libxcb1-dev libxcb-image0-dev
@@ -69,6 +69,27 @@ make
 make install
 ```
 
+### Linux (Fedora 23+)
+A compatible version of SFML is available in the main Fedora repositories.  Pulling in the SFML-devel and GLU-devel packages seems to bring in the necessary dependencies:
+```
+dnf install SFML-devel mesa-libGLU-devel
+```
+
+Otherwise, proceeding as above will work.  Additionally, it may be helpful to set some additional variables to ensure compatibility with the official downloads:
+```
+mkdir -p emptyepsilon && cd emptyepsilon
+
+git clone git@github.com:daid/SeriousProton.git
+git clone git@github.com:daid/EmptyEpsilon.git
+
+cd EmptyEpsilon
+
+mkdir -p _build
+cd _build
+cmake .. -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/ -DCPACK_PACKAGE_VERISON_MAJOR=2016 -DCPACK_PACKAGE_VERSION_MINOR=05 -DCPACK_PACKAGE_CERTION_PATCH=07
+make
+make install
+```
 ### Windows
 TODO
 
