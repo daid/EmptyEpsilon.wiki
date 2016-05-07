@@ -66,7 +66,7 @@ mkdir -p _build
 cd _build
 cmake .. -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
 make
-make install
+sudo make install
 ```
 
 ### Linux (Fedora 23+)
@@ -88,7 +88,7 @@ mkdir -p _build
 cd _build
 cmake .. -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/ -DCPACK_PACKAGE_VERISON_MAJOR=2016 -DCPACK_PACKAGE_VERSION_MINOR=05 -DCPACK_PACKAGE_CERTION_PATCH=07
 make
-make install
+sudo make install
 ```
 ### Windows
 TODO
