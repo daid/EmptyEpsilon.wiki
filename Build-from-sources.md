@@ -43,7 +43,7 @@ Debian required packages for compiling
 sudo apt-get install git build-essential libx11-dev cmake libxrandr-dev mesa-common-dev libglu1-mesa-dev libudev-dev libglew-dev libjpeg-dev libfreetype6-dev libopenal-dev libsndfile1-dev libxcb1-dev libxcb-image0-dev
 ```
 
-As SFML is outdated on most package repositories, it is recommended to build SFML from source:
+As SFML is outdated on Debian 8 and Raspbian, it is recommended to build SFML from source:
 ```
 wget http://www.sfml-dev.org/files/SFML-2.3.2-sources.zip
 unzip SFML-2.3.2-sources.zip
