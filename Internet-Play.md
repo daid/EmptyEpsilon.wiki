@@ -16,7 +16,7 @@ If you enable port forwarding and choose Internet, you should be able to discove
 
 ## Dedicated Servers
 
-See [Dedicated Server](Dedicated-Server) for running a dedicated server.
+See [Headless/Dedicated Server](Headless-Dedicated-Server) for running a dedicated server.
 These can be run on cloud based virtual machines (AWS, Google Compute, DigitalOcean, etc)
 
 
