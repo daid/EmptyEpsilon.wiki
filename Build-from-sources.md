@@ -70,6 +70,10 @@ make
 sudo make install
 ```
 
+**NOTE:**  The build process for Ubuntu 16.04 is similar to the Debian one, except that Ubuntu 16.04 (xenial) ships SFML 2.3.2 in the base repos, so you don't need to build that separately.
+
+**NOTE:**  As of 5/8/2016, while the software builds on Raspbian and runs (provided the experimental OpenGL extension is enabled), it reliably crashes after a few seconds of gameplay, at least as a server on Pi 2.
+
 ### Linux (Fedora 23+)
 A compatible version of SFML is available in the main Fedora repositories.  Pulling in the SFML-devel and GLU-devel packages seems to bring in the necessary dependencies:
 ```
