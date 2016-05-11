@@ -76,7 +76,7 @@ make
 sudo make install
 ```
 
-**NOTE:**  The build process for Ubuntu 16.04 is similar to the Debian one, except that Ubuntu 16.04 (xenial) ships SFML 2.3.2 in the base repos, so you don't need to build that separately.
+**NOTE:**  The build process for Ubuntu 16.04 (Xenial) is similar to Debian's, except that Ubuntu 16.04 ships SFML 2.3.2 in the base repos as the `libsfml-dev` package, so you don't need to build it separately.
 
 **NOTE:**  As of 5/8/2016, while the software builds on Raspbian and runs (provided the experimental OpenGL extension is enabled), it reliably crashes after a few seconds of gameplay, at least as a server on Pi 2.
 
@@ -88,7 +88,7 @@ A compatible version of SFML is available in the main Fedora repositories. Pulli
 dnf install SFML-devel mesa-libGLU-devel
 ```
 
-Otherwise, proceeding as above will work. Additionally, it may be helpful to set some additional variables to ensure compatibility with the official downloads:
+Otherwise, proceeding as above will work. It might also help to set additional variables to ensure compatibility with the official downloads:
 
 ```
 mkdir -p emptyepsilon && cd emptyepsilon
@@ -105,10 +105,62 @@ make
 sudo make install
 ```
 
+(If setting these variables doesn't set the package version, see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798).)
+
 ### Windows
 
 TODO
 
 ### Android
 
-TODO
+**Copied from the [Android build Readme.md](https://github.com/daid/EmptyEpsilon/blob/master/android/Readme.md). Might need updating.**
+
+Building the Android version is a bit of a hassle right now.
+
+First, you need the following:
+
+-   Android NDK
+-   Android SDK
+-   SFML-2.3.1 sources
+-   EmptyEpsilon sources
+-   SeriousProton sources
+
+Next, [patch SFML-2.3.1 it to prevent a crash bug](http://en.sfml-dev.org/forums/index.php?topic=18581.0).
+
+Finally, build SFML for Android by following [its tutorial](https://github.com/SFML/SFML/wiki/Tutorial:-Building-SFML-for-Android).
+
+For reference, I've used Linux and installed the Android NDK and SDK in `$HOME/android`.
+
+I've then built SFML-2.3.1 with the following commands:
+
+```
+export PATH=$PATH:$HOME/android/android-sdk-linux/tools:$HOME/android/android-sdk-linux/platform-tools:$HOME/android/android-ndk-r10e
+export ANDROID_NDK=$HOME/android/android-ndk-r10e
+mkdir build_armeabi-v7a
+cd build_armeabi-v7a
+cmake -DANDROID_ABI=armeabi-v7a -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/android.toolchain.cmake ..
+make -j 3
+make install
+```
+
+You might need to adjust the NDK paths according to its current version.
+
+To test this, I highly recommend building the SFML Android example first:
+
+```
+cd SFML-2.3.1/examples/android
+android update project --name Example --target "android-16" --path .
+ndk-build
+ant debug
+```
+
+Install the resulting `bin/Example-debug.apk` to your device to test it. (Uninstall it afterward, as it tends to drain your battery.)
+
+Finally, build EmptyEpsilon:
+
+```
+cd EmptyEpsilon/android
+android update project --name EmptyEpsilon --target "android-16" --path .
+ndk-build
+and debug
+```
