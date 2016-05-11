@@ -1,7 +1,52 @@
 ## Table of Contents
-- [Build the game from sources](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources)
-- [DMX Configuration (`hardware.ini`)](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration)
-- [HTTP API](https://github.com/daid/EmptyEpsilon/wiki/HTTP-Server)
 
+For user-focused setup and gameplay instructions, see the [project website](http://daid.github.io/EmptyEpsilon). Also check the [the bridgesim.net forum](http://bridgesim.net/categories/emptyepsilon) for questions and updates.
 
-The [old home](https://github.com/daid/EmptyEpsilon/wiki/Old-Home) is archived.
+_The [old home](https://github.com/daid/EmptyEpsilon/wiki/Old-Home) is archived._
+
+### Installing and configuring the game
+
+-   [[Build from sources]]
+-   [[Touchscreens]]
+-   [[Internet Play]]
+
+### Playing the game
+
+-   [[Player stations|Stations]]
+    -   Crews of 5-6 players
+        -   [[Helm]]
+        -   [[Weapons]]
+        -   [[Science]]
+        -   [[Engineering]]
+        -   [[Relay]]
+        -   [[Main Screen]]
+    -   Crews of 3-4 players
+        -   [[Tactical]]
+        -   [[Engineering+]]
+        -   [[Operations]]
+        -   [[Main Screen]]
+    -   Single-player crews
+        -   [[Single Pilot]]
+        -   [[Damage Control]]
+        -   [[Power Management]]
+        -   [[Database]]
+        -   [[Main Screen]]
+    -   GM and presentation screens
+        -   [[Game Master]]
+        -   [[Ship Window]]
+        -   [[Top Down 3D]]
+-   [[Weapon Types]]
+-   [[Ship classes]]
+
+### Game lore
+
+-   [[Known planets]]
+-   [[Factions|Short overview of the factions]]
+-   [[The ghosts]]
+
+### Extending the game
+
+-   [[DMX Configuration]] (`hardware.ini`; [[example|DMX configuration example (hardware.ini)]])
+-   [[HTTP Server and API|HTTP Server]]
+-   [[Scenario Scripting]]
+-   [[Creating Ship Templates]]
