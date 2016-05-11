@@ -2,7 +2,7 @@
   
 A headless server doesn't display any screen ("headless") and launches directly into a scenario. This lets you run the server component of EmptyEpsilon on a dedicated piece of hardware without a display, whether for better server performance or to offload server tasks onto lower-spec hardware.
 
-**NOTE:** Music plays on the server only, even when the server is headless. Also, the GM screen is inaccessible on a headless server.
+**NOTE:** Music plays on the server only, even when the server is headless. Also, the GM screen is inaccessible on a headless server. On Linux, you must still install and configure X11 to run the headless server.
 
 ## _headless_ option
 
@@ -40,10 +40,18 @@ You must open port **35666** (TCP & UDP) on your firewall to allow people outsid
 
 ## Launching a headless server from the command line
 
-You can configure the headless server's name, password, and internet availability by setting other options in `options.ini`, [listed below](#headless_name-option). As with other such settings, you can also launch EmptyEpsilon with these settings by adding them to the launch command:
+You can configure the headless server's name, password, and internet availability by setting the above options in `options.ini`. As with other such settings, you can also launch EmptyEpsilon with these settings by adding them to the launch command:
 
     EmptyEpsilon headless=scenario_01_waves.lua headless_name=Federation headless_password=supersecretpassword headless_internet=1
 
-## Important note
+## Adding player ships
 
-The script used with the _headless_ option will need to spawn a player ship. Since there isn't GM access, or a Graphical UI to use, this will have to be included in the script to allow players to connect. You can however use the httpserver and a exec.lua command to spawn a player ship if the `httpserver=8080` command is added to the option.ini or the command line.
+When launching a server with the _headless_ option, there isn't a way to access the GM screen or the server creation interface to spawn a player ship. If the selected scenario doesn't spawn a player ship, players can connect but won't have a ship to join.
+
+The easiest solution is to include at least one player ship in the scenario before launching the headless server. However, if all player ships in the scenario are destroyed, players won't be able to spawn another ship to continue.
+
+If you enable the [_httpserver_ option](https://github.com/daid/EmptyEpsilon/wiki/HTTP-Server) (using `httpserver=8080` in `options.ini` or on the command line), you can use a [`exec.lua`](https://github.com/daid/EmptyEpsilon/wiki/HTTP-Server#execlua) command to spawn a player ship.
+
+For example, if you have `curl` installed and _httpserver_ enabled on port 8080, you can spawn a Player Cruiser in the active scenario by running:
+
+    curl --data "PlayerSpaceship():setFaction('Human Navy'):setTemplate('Player Cruiser')" http://localhost:8080/exec.lua
