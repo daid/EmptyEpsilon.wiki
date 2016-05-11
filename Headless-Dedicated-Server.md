@@ -43,3 +43,7 @@ You must open port **35666** (TCP & UDP) on your firewall to allow people outsid
 You can configure the headless server's name, password, and internet availability by setting other options in `options.ini`, [listed below](#headless_name-option). As with other such settings, you can also launch EmptyEpsilon with these settings by adding them to the launch command:
 
     EmptyEpsilon headless=scenario_01_waves.lua headless_name=Federation headless_password=supersecretpassword headless_internet=1
+
+## Important note
+
+The script used with the _headless_ option will need to spawn a player ship. Since there isn't GM access, a Graphical UI, this will have to be included in the script to allow players to connect. You can however use the httpserver and a exec.lua command to spawn a player ship if the `httpserver=8080` command is added to the option.ini or the command line.
