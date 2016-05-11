@@ -46,4 +46,4 @@ You can configure the headless server's name, password, and internet availabilit
 
 ## Important note
 
-The script used with the _headless_ option will need to spawn a player ship. Since there isn't GM access, a Graphical UI, this will have to be included in the script to allow players to connect. You can however use the httpserver and a exec.lua command to spawn a player ship if the `httpserver=8080` command is added to the option.ini or the command line.
+The script used with the _headless_ option will need to spawn a player ship. Since there isn't GM access, or a Graphical UI to use, this will have to be included in the script to allow players to connect. You can however use the httpserver and a exec.lua command to spawn a player ship if the `httpserver=8080` command is added to the option.ini or the command line.
