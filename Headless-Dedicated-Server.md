@@ -44,6 +44,24 @@ You can configure the headless server's name, password, and internet availabilit
 
     EmptyEpsilon headless=scenario_01_waves.lua headless_name=Federation headless_password=supersecretpassword headless_internet=1
 
+### Launching a headless server from the command line on Linux without access to a graphical interface
+
+If you do not have access to display hooked up to a Linux server (or running from a headless Virtual Machine) you can install [Xvfb](https://en.wikipedia.org/wiki/Xvfb)
+
+Debian/Ubuntu
+
+Install Xvfb:  
+`sudo apt-get install xvfb`
+
+Run Framebuffer Xorg
+` Xvfb :1 -screen 0 800x600x16 &`
+
+Run Empty Epsilon with DISPLAY 
+`DISPLAY=:1.0 ./EmptyEpsilon headless=scenario_01_waves.lua headless_name=Federation headless_password=supersecretpassword headless_internet=1`
+
+Press CTRL-C to exit.
+
+
 ## Adding player ships
 
 When launching a server with the _headless_ option, there isn't a way to access the GM screen or the server creation interface to spawn a player ship. If the selected scenario doesn't spawn a player ship, players can connect but won't have a ship to join.
