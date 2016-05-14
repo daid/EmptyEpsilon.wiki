@@ -14,7 +14,7 @@ _The [old home](https://github.com/daid/EmptyEpsilon/wiki/Old-Home) is archived.
 
 -   [[Player stations|Stations]]
     -   Crews of 5-6 players
-        -   [[Helm]]
+        -   [[Helms]]
         -   [[Weapons]]
         -   [[Science]]
         -   [[Engineering]]
