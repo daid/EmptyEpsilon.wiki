@@ -37,11 +37,11 @@ To get more detailed information about the status of ships and stations on the H
 -   The Helms officer cannot see their ship's weapon tube indicators or currently selected target, and should coordinate maneuvers with the [[Weapons]] officer to line up effective missile and mine launches or pursue the correct targets for beam weapon attacks.
 -   The [[Relay]] officer can identify any ships and stations visible on the ship's short-range radar or any ally's short-range radars, attempt to communicate with nearby ships, launch probes to detect ships and objects far from their ship, and place navigational waypoints that appear on the Helms screen's radar.
 
-## Maneuvering
+### Maneuvering
 
 The Helms officer can set the ship's heading from 0 to 359.9 degrees, with 0 pointing to the top of the screen, by clicking or pressing in the desired heading's direction anywhere inside the short-range radar. The heading in degrees appears while clicking or pressing on the radar, and the ship immediately begins turning toward the selected heading after clicking or pressing a heading. Dragging while clicking or pressing on the radar continuously changes the ship's heading to the indicated direction.
 
-A ship can maneuver only while its maneuvering system is functional and powered, or while it is undocked from a station or other ship. It cannot maneuver while warping.
+A ship can change heading only while its maneuvering system is functional and powered, or while it is undocked from a station or other ship. It cannot maneuver while warping.
 
 ## System controls
 
