@@ -2,10 +2,10 @@ The **Helms** console controls the ship's orientation and propulsion.
 
 **This screen is designed for crews of 5-6 officers per bridge.**
 
--   **For crews of 3-4 people, see the [[Tactical]] screen, which combines Helms and [[Weapons]].**
--   **For single-person crews, see the [[Single Pilot]] screen, which combines essential functions from the Helms, [[Weapons]], [[Relay]], and [[Science]] screen.**
+-   **For crews of 3-4 officers, see the [[Tactical]] screen, which combines Helms and [[Weapons]].**
+-   **For single-person crews, see the [[Single Pilot]] screen, which combines essential functions from the Helms, [[Weapons]], [[Relay]], and [[Science]] screens.**
 
-## Being the Helms officer
+## Responsibilities
 
 The Helms officer is responsible for these tasks:
 
