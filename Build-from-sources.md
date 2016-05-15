@@ -1,9 +1,9 @@
 ## Table of Contents
-- [OS X](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#os-x)
-- [Linux - Debian 8/Raspbian](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#linux-debian-8raspbian)
-- [Linux - Fedora 23+](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#linux-fedora-23)
-- [Windows](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#windows) (todo)
-- [Android](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources#android) (todo)
+- [OS X](#os-x)
+- [Linux - Debian 8/Raspbian](#linux-debian-8raspbian)
+- [Linux - Fedora 23+](#linux-fedora-23)
+- [Windows](#windows-codeblocks-and-mingw)
+- [Android](#android) (todo)
 
 ### OS X
 
@@ -107,9 +107,87 @@ sudo make install
 
 (If setting these variables doesn't set the package version, see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798).)
 
-### Windows
+### Windows (Code::Blocks and MinGW)
 
-TODO
+EmptyEpsilon includes a [Code::Blocks](http://www.codeblocks.org/)
+project for building with [MinGW](http://www.mingw.org/).
+
+1.  Install [Code::Blocks with MinGW](http://www.codeblocks.org/downloads/26).
+
+2.  Create a folder to hold EmptyEpsilon's code and components.
+
+    For example, I'll put everything in a folder named `EE`.
+
+3.  Clone <https://github.com/daid/EmptyEpsilon> and
+    <https://github.com/daid/SeriousProton> into subfolders of `EE`.
+
+4.  Download and unzip [the latest stable 32-bit Windows SFML release](http://www.sfml-dev.org/download.php)
+    into a subfolder of `EE`.
+
+    The project defaults to using SFML 2.3.1.
+
+5.  Download and unzip [the latest drmingw release](https://github.com/jrfonseca/drmingw/releases)
+    into a subfolder of `EE`.
+
+    The project defaults to using drmingw 0.7.6.
+
+    At this point, your `EE` folder should contain four subfolders:
+    `EmptyEpsilon`, `SeriousProton`, `SFML-2.3.2` (or similar), and
+    `drmingw-0.8.0-win32` (or similar).
+
+6.  Open the Code::Blocks project `EmptyEpsilon.cbp` in `EE\EmptyEpsilon`.
+
+7.  In Code::Blocks, open the project's build options (Project menu -> Build
+    Options).
+
+8.  Confirm that the paths in the "Search directories" and "Linker directories"
+    tabs of the project build options point to the correct SFML and drmingw
+    directories.
+
+    The project defaults are `..\SFML-2.3.1\include`, `..\SFML-2.3.1\lib`,
+    `..\drmingw-0.7.6-win32\include`, and `..\drmingw-0.7.6-win32\bin`. This
+    step might be as simple as changing the version numbers, such as from
+    `..\SFML-2.3.1\include` to `..\SFML-2.3.2\include`.
+
+9.  Select a build target (Build menu -> Select target).
+
+    The project's default target is Debug, and you can choose from Release,
+    Linux Release, MacOS Release, and debug variants for each.
+
+10. Start the build (Build menu -> Build).
+
+    If the Release or Debug builds are successful, you should have an
+    `EmptyEpsilon.exe` file in the build target folder:
+    `EE\EmptyEpsilon\.bin\<BUILD TARGET NAME>\EmptyEpsilon.exe`.
+
+11. Copy the `packs`, `resources`, and `scripts` folders from `EE\EmptyEpsilon`
+    to the build target folder.
+
+12. Copy the necessary DLLs into the build target folder:
+
+    -   MinGW DLLs (likely `C:\Program Files (x86)\CodeBlocks\MinGW\bin`)
+        -   libgcc_s_sjlj-1.dll
+        -   libstdc++-6.dll
+        -   libwinpthread-1.dll
+    -   drmingw DLLs (`EE\drmingw-0.8.0\bin`):
+        -   dbghelp.dll
+        -   drmingw.exe
+        -   exchndl.dll
+        -   mgwhelp.dll
+        -   symsrv.dll
+        -   symsrv.yes
+    -   SFML DLLs (`EE\SFML-2.3.2\bin`):
+        -   openal32.dll
+        -   sfml-audio-2.dll
+        -   sfml-graphics-2.dll
+        -   sfml-network-2.dll
+        -   sfml-system-2.dll
+        -   sfml-window-2.dll
+
+13. Test the game by launching it.
+
+    The default build settings set the version to `0`, which should connect
+    to any version of EmptyEpsilon.
 
 ### Android
 
