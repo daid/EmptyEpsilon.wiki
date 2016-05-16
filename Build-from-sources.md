@@ -122,7 +122,7 @@ project for building with [MinGW](http://www.mingw.org/).
 
     The project defaults to using SFML 2.3.1.
 
-5.  Download and unzip [the latest drmingw release](https://github.com/jrfonseca/drmingw/releases)
+5.  Download and unzip [the latest drmingw 32-bit release](https://github.com/jrfonseca/drmingw/releases)
     into a subfolder of `EE`.
 
     The project defaults to using drmingw 0.7.6.
