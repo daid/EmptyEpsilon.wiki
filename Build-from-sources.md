@@ -1,10 +1,11 @@
 ## Table of Contents
-- [OS X](#os-x)
-- [Linux - Debian 8/Raspbian](#linux-debian-8raspbian)
-- [Linux - Fedora 23+](#linux-fedora-23)
-- [Windows (using Code::Blocks)](#windows-codeblocks-and-mingw)
-- [Windows (using CMake)](#windows-using-cmake) (todo)
-- [Android](#android) (todo)
+
+-   [OS X](#os-x)
+-   [Linux - Debian 8/Raspbian](#linux-debian-8raspbian)
+-   [Linux - Fedora 23+](#linux-fedora-23)
+-   [Windows (using CMake)](#windows-using-cmake) (todo)
+-   [Windows (using Code::Blocks)](#windows-codeblocks-and-mingw)
+-   [Android](#android) (todo)
 
 ### OS X
 
