@@ -141,7 +141,7 @@ project for building with [MinGW](http://www.mingw.org/).
     point to the correct SFML and drmingw directories.
 
     The project defaults are `..\SFML-2.3.1\include`, `..\SFML-2.3.1\lib`,
-    `..\drmingw-0.7.6-win32\include`, and `..\drmingw-0.7.6-win32\bin`. This
+    `..\drmingw-0.7.6-win32\include`, and `..\drmingw-0.7.6-win32\lib`. This
     step might be as simple as changing the version numbers, such as from
     `..\SFML-2.3.1\include` to `..\SFML-2.3.2\include`.
 
