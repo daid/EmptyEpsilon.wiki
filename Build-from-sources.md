@@ -2,7 +2,8 @@
 - [OS X](#os-x)
 - [Linux - Debian 8/Raspbian](#linux-debian-8raspbian)
 - [Linux - Fedora 23+](#linux-fedora-23)
-- [Windows](#windows-codeblocks-and-mingw)
+- [Windows (using Code::Blocks)](#windows-codeblocks-and-mingw)
+- [Windows (using CMake)](#windows-using-cmake) (todo)
 - [Android](#android) (todo)
 
 ### OS X
@@ -103,10 +104,17 @@ sudo make install
 
 (If setting these variables doesn't set the package version, see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798).)
 
+### Windows (using CMake)
+
+TODO
+
 ### Windows (Code::Blocks and MinGW)
 
 EmptyEpsilon includes a [Code::Blocks](http://www.codeblocks.org/)
 project for building with [MinGW](http://www.mingw.org/).
+
+**Note:** This is not the preferred method for building EmptyEpsilon, and daid
+reports builds using Code::Blocks sometimes introduce unexpected issues.
 
 1.  Install [Code::Blocks with MinGW](http://www.codeblocks.org/downloads/26).
 
@@ -133,10 +141,18 @@ project for building with [MinGW](http://www.mingw.org/).
 
 6.  Open the Code::Blocks project `EmptyEpsilon.cbp` in `EE\EmptyEpsilon`.
 
-7.  In Code::Blocks, open the project's build options (Project menu -> Build
-    Options).
+7.  In Code::Blocks, open the global compiler settings (Settings menu ->
+    Compiler).
 
-8.  In the "Search directories" tab of the project build options, Confirm that
+8.  In the "Toolchain executables" tab of the global compiler settings,
+    confirm that the path in the "Compiler's installation directory" is set
+    to the correct MinGW installation (typically
+    C:\Program Files (x86)\CodeBlocks\MinGW).
+
+9.  Close the compiler settings, then open the project's build options (Project
+    menu -> Build Options).
+
+10. In the "Search directories" tab of the project build options, Confirm that
     the paths in the ["Compiler" and "Linker" subtabs](http://imgur.com/a/R3Tvw)
     point to the correct SFML and drmingw directories.
 
@@ -145,11 +161,8 @@ project for building with [MinGW](http://www.mingw.org/).
     step might be as simple as changing the version numbers, such as from
     `..\SFML-2.3.1\include` to `..\SFML-2.3.2\include`.
 
-9.  In Code:Blocks, open the compiler settings (Setting menu -> Compiler).
-
-10. In the "Toolchain executables" tab of the project build options, Confirm that the path in the "Compiler's installation directory" is set to the correct MinGW installation (Typically C:\Program Files (x86)\CodeBlocks\MinGW)
-
-11.  Select a build target (Build menu -> Select target).
+11. Close the project's build options, then select a build target (Build menu
+    -> Select target).
 
     The project's default target is Debug, and you can choose from Release,
     Linux Release, MacOS Release, and debug variants for each.
