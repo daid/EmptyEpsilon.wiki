@@ -145,23 +145,25 @@ project for building with [MinGW](http://www.mingw.org/).
     step might be as simple as changing the version numbers, such as from
     `..\SFML-2.3.1\include` to `..\SFML-2.3.2\include`.
 
-9.  Select a build target (Build menu -> Select target).
+9.  In the "Toolchain executables" tab of the project build options, Confirm that the path in the "Compiler's installation directory" is set to the correct MinGW installation (Typically C:\Program Files (x86)\CodeBlocks\MinGW)
+
+10.  Select a build target (Build menu -> Select target).
 
     The project's default target is Debug, and you can choose from Release,
     Linux Release, MacOS Release, and debug variants for each.
 
-10. Start the build (Build menu -> Build).
+11. Start the build (Build menu -> Build).
 
     If the Release or Debug builds are successful, you should have an
     `EmptyEpsilon.exe` file in the build target folder:
     `EE\EmptyEpsilon\.bin\<BUILD TARGET NAME>\EmptyEpsilon.exe`.
 
-11. Copy the `packs`, `resources`, and `scripts` folders from `EE\EmptyEpsilon`
+12. Copy the `packs`, `resources`, and `scripts` folders from `EE\EmptyEpsilon`
     to the build target folder.
 
-12. Copy the necessary DLLs into the build target folder:
+13. Copy the necessary DLLs into the build target folder:
 
-    -   MinGW DLLs (likely `C:\Program Files (x86)\CodeBlocks\MinGW\bin` or `C:\MinGW\bin`, whichever is newer)
+    -   MinGW DLLs (likely `C:\Program Files (x86)\CodeBlocks\MinGW\bin`)
         -   libgcc_s_sjlj-1.dll
         -   libstdc++-6.dll
         -   libwinpthread-1.dll
@@ -180,7 +182,7 @@ project for building with [MinGW](http://www.mingw.org/).
         -   sfml-system-2.dll
         -   sfml-window-2.dll
 
-13. Test the game by launching it.
+14. Test the game by launching it.
 
     The default build settings set the version to `0`, which should connect
     to any version of EmptyEpsilon.
