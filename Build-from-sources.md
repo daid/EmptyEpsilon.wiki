@@ -136,9 +136,9 @@ project for building with [MinGW](http://www.mingw.org/).
 7.  In Code::Blocks, open the project's build options (Project menu -> Build
     Options).
 
-8.  Confirm that the paths in the "Search directories" and "Linker directories"
-    tabs of the project build options point to the correct SFML and drmingw
-    directories.
+8.  In the "Search directories" tab of the project build options, Confirm that
+    the paths in the ["Compiler" and "Linker" subtabs](http://imgur.com/a/R3Tvw)
+    point to the correct SFML and drmingw directories.
 
     The project defaults are `..\SFML-2.3.1\include`, `..\SFML-2.3.1\lib`,
     `..\drmingw-0.7.6-win32\include`, and `..\drmingw-0.7.6-win32\bin`. This
