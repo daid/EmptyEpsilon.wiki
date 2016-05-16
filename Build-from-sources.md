@@ -161,7 +161,7 @@ project for building with [MinGW](http://www.mingw.org/).
 
 12. Copy the necessary DLLs into the build target folder:
 
-    -   MinGW DLLs (likely `C:\Program Files (x86)\CodeBlocks\MinGW\bin`)
+    -   MinGW DLLs (likely `C:\Program Files (x86)\CodeBlocks\MinGW\bin` or `C:\MinGW\bin`, whichever is newer)
         -   libgcc_s_sjlj-1.dll
         -   libstdc++-6.dll
         -   libwinpthread-1.dll
