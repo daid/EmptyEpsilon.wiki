@@ -32,32 +32,32 @@ The Helms officer cannot select objects on this radar, but can still identify se
 
 To get more detailed information about the status of ships and stations on the Helms screen's radar, the Helms officer must request it from the Science, Weapons, or Relay officers.
 
--   The [[Science]] officer can provide the heading and relative speed of any ship, probe, or station detected within 20U of the ship or 5U of the Science screen's active probe.
+-   The [[Science]] officer can provide the heading and relative speed of any ship, probe, or station detected by the ship's long-range radar, or within 5U of the Science screen's active linked probe.
 -   On deep-scanned ships, the [[Science]] officer can also provide tactical information, such as the status of a target's shields and systems.
--   The Helms officer cannot see their ship's weapon tube indicators or currently selected target, and should coordinate maneuvers with the [[Weapons]] officer to line up effective missile and mine launches or pursue the correct targets for beam weapon attacks.
--   The [[Relay]] officer can identify any ships and stations visible on the ship's short-range radar or any ally's short-range radars, attempt to communicate with nearby ships, launch probes to detect ships and objects far from their ship, and place navigational waypoints that appear on the Helms screen's radar.
+-   The Helms officer cannot see the ship's currently selected weapons target, and should coordinate maneuvers with the [[Weapons]] officer to line up effective missile and mine launches or pursue the correct targets for beam weapon attacks.
+-   The [[Relay]] officer can identify any ships and stations visible on the ship's short-range radar, as well as any ally's short-range radars. They can also attempt to communicate with nearby ships, launch probes to detect ships and objects far from their ship, and place navigational waypoints that appear on the Helms screen's radar.
 
 ### Maneuvering
 
 The Helms officer can set the ship's heading from 0 to 359.9 degrees, with 0 pointing to the top of the screen, by clicking or pressing in the desired heading's direction anywhere inside the short-range radar. The heading in degrees appears while clicking or pressing on the radar, and the ship immediately begins turning toward the selected heading after clicking or pressing a heading. Dragging while clicking or pressing on the radar continuously changes the ship's heading to the indicated direction.
 
-A ship can change heading only while its maneuvering system is functional and powered, or while it is undocked from a station or other ship. It cannot maneuver while warping.
+A ship can change heading only while its maneuvering system is functional and powered, and cannot change its heading while docked with a station or other ship.
 
 ## System controls
 
-Ships have at least some of the following systems. If a system is unpowered, disabled, or overheating, its slider changes color and overlays text that identifies the issue, and the Helms officer should communicate such issues to the Engineering officer.
+All ships have at least some of the following systems. If a system is unpowered, disabled, or overheating, its slider changes color and overlays text that identifies the issue, and the Helms officer should communicate such issues to the Engineering officer.
 
 ### Impulse
 
 The Impulse slider sets the ship's impulse power from -100% (full reverse) to 100% (full ahead). At 0%, the ship is stationary. An overpowered impulse engine has a faster maximum cruising speed, and a damaged or underpowered impulse engine has a slower maximum speed.
 
-Ships in EmptyEpsilon don't obey Newtonian physics by continuing to move at their current speed without thrust. Instead, if a ship's impulse engine is unpowered or disabled while it is moving on impulse power, the ship immediately comes to a stop regardless of its previous speed. Likewise, when a ship exits warp or ends a combat maneuver, it slows to whatever impulse speed is set and available.
+Ships in EmptyEpsilon don't obey Newtonian physics by continuing to move at their current speed without thrust. Instead, if a ship's impulse system is unpowered or disabled while it is moving on impulse power, the ship immediately comes to a stop regardless of its previous speed. Likewise, when a ship exits warp or ends a combat maneuver, it slows to whatever impulse speed is set and available.
 
 ### Warp drive
 
 The Warp slider sets the warp drive's speed to a value from warp 0 through 4. Activating a ship's warp drive automatically sets its impulse drive to 0%.
 
-A warp drive propels its ship forward only, and at great speed; the Helms officer cannot change the ship's heading while warping, and ships cannot warp in reverse. Because warp speed is many times faster than impulse speed and the ship cannot be maneuvered while warping, the Helms officer's short-range radar becomes much less useful for avoiding space hazards. The Helms officer should coordinate warp maneuvers with the Relay and Science officers to avoid warping into asteroids, mines, black holes, and other hazards.
+A warp drive propels its ship forward at great speed; ships cannot warp in reverse. Because warp speed is many times faster than impulse speed, the Helms officer's short-range radar becomes much less useful for avoiding space hazards. The Helms officer should coordinate warp maneuvers with the Relay and Science officers to avoid warping into asteroids, mines, black holes, and other hazards.
 
 A warp drive generates heat and quickly consumes energy while in use, even if it isn't being overpowered by the [[Engineering]] officer. The Helms officer should track the ship's energy levels while warping to avoid depleting its energy stores, and the Engineering officer should notify the Helms officer when the warp drive is about to overheat.
 
@@ -85,9 +85,9 @@ While docked, the ship cannot move, turn, jump, warp, or fire weapons, even if t
 
 ### Combat maneuvers
 
-For quick maneuvers, typically during combat, the Helms officer can use the Combat Maneuvers sliders. This typically consists of one or two sliders: a horizontal maneuvering slider, and a vertical impulse slider.
+For quick maneuvers, typically during combat, the Helms officer can use the Combat Maneuvers sliders. This typically consists one rectangular slider for both lateral and forward movement.
 
-The horizontal maneuvering slider pushes the ship laterally (from side to side, without turning), and the vertical impulse slider rapidly accelerates the ship beyond its maximum cruising speed. When using each slider, the associated system consumes more energy and generates tremendous heat. The sliders also share a combined combat maneuver supply, which regenerates automatically as long as combat maneuvers are not being deployed and the maneuvering system is functional and powered.
+Moving the slider horizontally pushes the ship laterally (from side to side, without turning), and moving it vertically rapidly accelerates the ship beyond its maximum cruising speed. When using each slider, the associated system rapidly generates heat--Maneuvering for lateral movement, and Impulse for forward movement. The slider consumes power from its own combat maneuver reserves, which regenerates automatically as long as combat maneuvers are not being deployed and the maneuvering system is functional and powered.
 
 ## Data displays
 
