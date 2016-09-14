@@ -2,7 +2,7 @@
   
 A headless server doesn't display any screen ("headless") and launches directly into a scenario. This lets you run the server component of EmptyEpsilon on a dedicated piece of hardware without a display, whether for better server performance or to offload server tasks onto lower-spec hardware.
 
-**NOTE:** Music plays on the server only, even when the server is headless. Also, the GM screen is inaccessible on a headless server. On Linux, you must still install and configure X11 to run the headless server.
+**NOTE:** The GM screen is inaccessible on a headless server. On Linux, you must still install and configure X11 to run the headless server. You may need to disable music in the options.ini file.
 
 ## _headless_ option
 
