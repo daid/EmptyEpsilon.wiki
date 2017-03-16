@@ -23,5 +23,13 @@ auto connecting a station is configured in `options.ini` using these fields:
  definition of the ship to connect to (ship filter made of key-value pairs of form `a=b;c=d...`) defaults to `'solo'`. connection will happen on the first matchong ship:
   * `solo` only join unmaned ship
   * `faction={faction name}` only join ship of specified faction 
-  * `callsign={call sigh}` only join a ship of that call sign (case insensitive)
+  * `callsign={call sigh}` only join a ship of that call sign (case insensitive) 
   * `type={ship type}` only join a ship of that type (case insensitive)   * `type={ship type}` only join a ship of that type (case insensitive)
+
+### example
+this will connect the station to single pilot screen (with control over main screen) of any un-manned bomber ship
+```
+autoconnect=9
+autocontrolmainscreen=1
+autoconnectship=solo;type=bomber
+```
