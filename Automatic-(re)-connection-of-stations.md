@@ -20,7 +20,7 @@ auto connecting a station is configured in `options.ini` using these fields:
  set to 1 to allow controlling main screen (default is 0)
 
 ### autoconnectship
- definition of the ship to connect to (ship filter made of key-value pairs of form `a=b;c=d...`) defaults to `'solo'`. connection will happen on the first matchong ship:
+ definition of the ship to connect to (ship filter made of a list of criterias of form `a=b;c=d...`) defaults to `'solo'`. connection will happen on the first matching ship. The criterias are of the form:
   * `solo` only join unmaned ship
   * `faction={faction name}` only join ship of specified faction 
   * `callsign={call sigh}` only join a ship of that call sign (case insensitive) 
