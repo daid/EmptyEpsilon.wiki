@@ -2,7 +2,7 @@
 auto connecting a station is configured in `options.ini` using these fields:
 
 ### autoconnect
-  value should be the screen number (based on[ECrewPosition](https://github.com/daid/EmptyEpsilon/blob/02a6e1aa6d82039889c0d079a8434aef94d40ce9/src/playerInfo.h#L6)):
+  value should be the screen number (based on[ECrewPosition](https://github.com/daid/EmptyEpsilon/blob/master/src/playerInfo.h#L6), counting from 1):
   1. helmsOfficer (6/5 player crew)
   1. weaponsOfficer (6/5 player crew)
   1. engineering (6/5 player crew)
