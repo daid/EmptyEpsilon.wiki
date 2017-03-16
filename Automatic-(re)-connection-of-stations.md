@@ -1,7 +1,7 @@
-#autoconnect
+# autoconnect
 auto connecting a station is configured in `options.ini` using these fields:
 
-###autoconnect
+### autoconnect
   value should be the screen number (based on[ECrewPosition](https://github.com/daid/EmptyEpsilon/blob/02a6e1aa6d82039889c0d079a8434aef94d40ce9/src/playerInfo.h#L6)):
   1. helmsOfficer (6/5 player crew)
   1. weaponsOfficer (6/5 player crew)
@@ -16,10 +16,10 @@ auto connecting a station is configured in `options.ini` using these fields:
   1. powerManagement (extras)
   1. databaseView (extras)
 
-###autocontrolmainscreen 
+### autocontrolmainscreen 
  set to 1 to allow controlling main screen (default is 0)
 
-###autoconnectship
+### autoconnectship
  definition of the ship to connect to (ship filter made of key-value pairs of form `a=b;c=d...`) defaults to `'solo'`. connection will happen on the first matchong ship:
   * `solo` only join unmaned ship
   * `faction={faction name}` only join ship of specified faction 
