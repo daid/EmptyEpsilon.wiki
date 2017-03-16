@@ -1,5 +1,16 @@
 # autoconnect
-auto connecting a station is configured in `options.ini` using these fields:
+It is possible to configure each station to connect to the game automatically. Moreover, a station that is configured for automatic connection that gets disconnected from the game for any reason, will automatically attempt to re-connect. This is the ideal method of handling network disconnections, game resets, server resets etc. without typing IP addresses or going station-to-station to re-join the game. 
+
+### example
+Adding the following line to `options.ini` will make the station connect to single pilot screen, with control over main screen, of any un-manned bomber ship
+```
+autoconnect=9
+autocontrolmainscreen=1
+autoconnectship=solo;type=bomber
+```
+The server will automatically be discovered, assuming it is in the same network as the station. 
+
+Auto connection is configured in `options.ini` using these fields:
 
 ### autoconnect
   value should be the screen number (based on[ECrewPosition](https://github.com/daid/EmptyEpsilon/blob/master/src/playerInfo.h#L6), counting from 1):
@@ -26,10 +37,3 @@ auto connecting a station is configured in `options.ini` using these fields:
   * `callsign={call sigh}` only join a ship of that call sign (case insensitive) 
   * `type={ship type}` only join a ship of that type (case insensitive)   * `type={ship type}` only join a ship of that type (case insensitive)
 
-### example
-this will connect the station to single pilot screen (with control over main screen) of any un-manned bomber ship
-```
-autoconnect=9
-autocontrolmainscreen=1
-autoconnectship=solo;type=bomber
-```
