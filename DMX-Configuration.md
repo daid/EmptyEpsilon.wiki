@@ -27,7 +27,7 @@ The file is not created by game so it needs to be created manually. The table be
 ## Sections
 `hardware.ini` consists of sections. Each section starts with `[...]` and ends with an empty line. Comment lines start with `#`.
 
-#### `[hardware]`
+### `[hardware]`
 
 You can have multiple hardware definitions and thus more than just one hardware device connected.
  Below are all supported device types:
@@ -56,7 +56,7 @@ port = COM2
 channels = 32
 ```
 
-#### `[channels]`
+### `[channels]`
 
 To use a channel a name must be assigned to it. In this case we're configuring three lamps. `4channelSpot` represents generic RGB device that needs four channels, one for intensity and three for each color channel. `MainCabinLights` and `WarningLights` need one channel.
 
@@ -73,6 +73,29 @@ WarningLights    = 2
 4channelSpot = 10, 11, 12, 13
 ```
 
+#### `[state & event]`
+States and events blocks defines what our previously defined DMX devices should do when 
+different actions are taken in game. 
+
+#### value
+DMX protocol defines that channel can have values ranging from 0 to 255.
+We can configure this value in three ways.
+
+1. Float (default) 
+- value can be any float point number between 0 and 1. 
+- Values above 1 are treated as 1.
+- Easy to set something forexample in half power `value = 0.5`
+
+2. Hexadecimal number
+- Two digit hexadesimal number. For example: `$AF`, `$3F` , `$2B`. 
+- Hexadecimals need to be prefixed with `$` as `#` is already reserved for comments in configuration file.  
+- Very usable for configuring colors as they are many times displayed as 6 digit hex numbers. For example `#F5F686` id hex value for yellow color and we can split this value to three groups of two digit hex values and map these to our DMX devices RGB channels. Like `$F5, $F6, $86` 
+
+3. as desimal numbers
+- Values between 0 and 255 are accepted. 
+- Desimal numbers needs to be wrapped in square brakets `[100]`.
+- Nice and clean way to trigger that specific channel on your DMX devices. 
+ 
 #### `[state]`
 
 To simply turn lights on give a value to some channel. The `value` is float.
@@ -81,16 +104,16 @@ To simply turn lights on give a value to some channel. The `value` is float.
 [state]
 condition = Always       # The simplest condition
 target = MainCabinLight  # Channel
-value = 1                # value can be 0..1
+value = 1                # value as float between 0..1
 ```
 
 To change `4channelSpot` output simply define comma separated list of values. The following example makes the device output purple color at 50% intensity.
 
-````
+```
 [state]
 condition = Always
 target = 4channelSpot
-value = 0.5, 1, 0, 1  # intensity, red, green, blue
+value = 0.5, $ff, $00, $ff  # intensity as float and (red, green, blue) as hex values
 ```
 
 `condition` can of course be more complex. This section set's cabin light to 50% when the game is not yet started.
@@ -150,7 +173,7 @@ min_output = 0.0
 max_output = 1.0
 ```
 
-### `[event]`
+#### `[event]`
 
 Events are one time only type of things. For example when the ship takes a hit lights blink.
 
@@ -182,7 +205,7 @@ runtime = 0.25
 value = 1.0
 ```
 
-### `condition`/`trigger` values (DMX cues)
+#### `condition`/`trigger` values (DMX cues)
 
 Conditions for states, or triggers for events can be based of the following properties. All these properties are based on the current ship that you are flying.
 
