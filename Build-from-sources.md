@@ -4,6 +4,7 @@
 -   [OS X](#os-x)
 -   [Linux - Debian 8/Raspbian](#linux-debian-8raspbian)
 -   [Linux - Fedora 23+](#linux-fedora-23)
+-   [Linux - OpenSuSE 42.2](#linux-opensuse-422)
 -   [Windows (using CMake)](#windows-using-cmake) (todo)
 -   [Windows (using Code::Blocks)](#windows-codeblocks-and-mingw)
 -   [Android](#android) (todo)
@@ -121,6 +122,31 @@ sudo make install
 ```
 
 (If setting these variables doesn't set the package version, see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798).)
+
+
+
+### Linux (opensuse 42.2)
+
+The following builds a server on opensuse which the client version 2017-05-06 can connect to.
+
+```
+sudo zypper install git cmake make gcc gcc-g++ sfml2-devel
+
+cd ~/wherever
+git clone https://github.com/daid/EmptyEpsilon.git
+git clone https://github.com/daid/SeriousProton.git
+
+cd EmptyEpsilon
+mkdir builddir
+cd builddir
+
+cmake .. -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/ -DCPACK_PACKAGE_VERSION="2017.05.06" -DCPACK_PACKAGE_VERSION_MAJOR=2017 -DCPACK_PACKAGE_VERSION_MINOR=05 -DCPACK_PACKAGE_VERSION_PATCH=06
+make
+
+sudo make install
+
+```
+
 
 ### Windows (using CMake)
 
