@@ -19,8 +19,9 @@ Raspbian OS
 128 MB of VRam
 
 Working:
-+    Relay Station?
-    *    Only tested for 60 second's or so
+
+    *    Relay Station?
+        *    Only tested for 60 second's or so
         -     opened comms with a station
         -     launched a probe (This was a bit laggy)
         -     messed with the alert status.
@@ -49,3 +50,10 @@ Not Working:
 Current recomendations:
 +    Add a "Boss Key" That forces a (Preferably gracefull) close of the program, this may save a crashed terminal from needing to be entirely rebooted.
 +    Add a toggle that disables all 3D rendering. (It can even be a command line or build variable)
+
+Ok, lets see if I can get a nested list...
+
+* Bullet list
+    * Nested bullet
+        * Sub-nested bullet etc
+* Bullet list item 2
