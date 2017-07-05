@@ -20,40 +20,35 @@ Raspbian OS
 
 Working:
 
-    *    Relay Station?
-        *    Only tested for 60 second's or so
-        -     opened comms with a station
-        -     launched a probe (This was a bit laggy)
-        -     messed with the alert status.
-+    Helm?
-    *    Again, only tested for 60 second's or so
-        -     Turned
-        -     Flew under impulse.
-        -     Used Jump Drive.
-+    Database.
-    *    Not much that would not work here.
-+    Server as Game Master?
-    *    Seems to work... Bit laggy though. (But what can you expect.)
-    *    I don't actually know what the GM screen can do. But hey it did not crash, so there is that.
++ Relay Station?
+    * Only tested for 60 second's or so
+        - opened comms with a station
+        - launched a probe (This was a bit laggy)
+        - messed with the alert status.
++ Helm?
+    * Again, only tested for 60 second's or so
+        - Turned
+        - Flew under impulse.
+        - Used Jump Drive.
++ Database.
+    * Not much that would not work here.
++ Server as Game Master?
+    * Seems to work... Bit laggy though. (But what can you expect.)
+    * I don't actually know what the GM screen can do. But hey it did not crash, so there is that.
 
 Not Working:
-+    Anything that renders 3D
-    *    Main Screen.
-    *    Single Pilot.
-    *    Ship Window.
-    *    Top Down 3D View.
-    *    Cinematic. (Works for a N'th of a second. (One frame?))
-+    Switching Stations?
-    *    Only tested going between Science and Relay
-        -     May be due to lack of VRam.
++ Anything that renders 3D
+    * Main Screen.
+    * Single Pilot.
+    * Ship Window.
+    * Top Down 3D View.
+    * Cinematic. (Works for a N'th of a second. (One frame?))
++ Switching Stations?
+    * Only tested going between Science and Relay
+        -  May be due to lack of VRam.
 
 Current recomendations:
-+    Add a "Boss Key" That forces a (Preferably gracefull) close of the program, this may save a crashed terminal from needing to be entirely rebooted.
-+    Add a toggle that disables all 3D rendering. (It can even be a command line or build variable)
++ Add a "Boss Key" That forces a (Preferably gracefull) close of the program, this may save a crashed terminal from needing to be entirely rebooted.
++ Add a toggle that disables all 3D rendering. (It can even be a command line or build variable)
 
 Ok, lets see if I can get a nested list...
-
-* Bullet list
-    * Nested bullet
-        * Sub-nested bullet etc
-* Bullet list item 2
