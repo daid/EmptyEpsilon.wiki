@@ -50,5 +50,3 @@ Not Working:
 Current recomendations:
 + Add a "Boss Key" That forces a (Preferably gracefull) close of the program, this may save a crashed terminal from needing to be entirely rebooted.
 + Add a toggle that disables all 3D rendering. (It can even be a command line or build variable)
-
-Ok, lets see if I can get a nested list...
