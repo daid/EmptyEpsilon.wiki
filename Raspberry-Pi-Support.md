@@ -20,32 +20,40 @@ Raspbian OS
 
 Working:
 
-+ Relay Station?
++ Relay Station?<sup>EN</sup>
     * Only tested for 60 second's or so
         - opened comms with a station
         - launched a probe (This was a bit laggy)
         - messed with the alert status.
-+ Helm?
++ Helm?<sup>EN</sup>
     * Again, only tested for 60 second's or so
         - Turned
         - Flew under impulse.
         - Used Jump Drive.
-+ Database.
++ Database.<sup>EN</sup>
     * Not much that would not work here.
-+ Server as Game Master?
++ Tutorials
+    * Except for the "Basics and Captian" One, that crashed.<sup>INI</sup>
+        - And by extension the "All Tutorials Button"
++ Server as Game Master?<sup>EN</sup>
     * Seems to work... Bit laggy though. (But what can you expect.)
     * I don't actually know what the GM screen can do. But hey it did not crash, so there is that.
 
 Not Working:
-+ Anything that renders 3D
++ Anything that renders 3D<sup>EN</sup>
     * Main Screen.
     * Single Pilot.
     * Ship Window.
     * Top Down 3D View.
     * Cinematic. (Works for a N'th of a second. (One frame?))
-+ Switching Stations?
++ Switching Stations?<sup>EN</sup>
     * Only tested going between Science and Relay
         -  May be due to lack of VRam.
+
+<sup>EN</sup>: Shaders Enabled
+<sup>INI</sup>: Shaders Disabled in INI
+<sup>BLD</sup>: Shaders Disabled during build
+<sup>ALL</sup>: Shaders Disabled both during build and in the INI
 
 Current recomendations:
 + Add a "Boss Key" That forces a (Preferably gracefull) close of the program, this may save a crashed terminal from needing to be entirely rebooted.
