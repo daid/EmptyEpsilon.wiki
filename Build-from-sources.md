@@ -150,7 +150,21 @@ sudo make install
 
 ### Windows (using CMake)
 
-TODO
+INCOMPLETE
+
+1.  Install CMake.
+    
+    CMake can be downloaded from https://cmake.org/download/ .  Empty Epsilon has been developed assuming 32 bit compiling so use the 32 bit CMake.  During installation the installer will ask if you want to add CMake to your path, doing so will make compiling easier to do later.
+
+2.  Clone Repositories.
+2.1 Create a folder to hold EmptyEpsilon's code and components.
+
+    For example, I'll put everything in a folder named `EE`.
+
+2.2 Clone <https://github.com/daid/EmptyEpsilon> and
+    <https://github.com/daid/SeriousProton> into subfolders of `EE`.
+
+...
 
 ### Windows (Code::Blocks and MinGW)
 
