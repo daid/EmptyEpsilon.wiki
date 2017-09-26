@@ -27,6 +27,10 @@ Those who wish to explore other options for setting the version number should se
 
 ### OS X
 
+Make sure you have xcode installed
+```
+    xcode-select --install
+```
 Install the [Homebrew](http://brew.sh/) package manager to install some dependencies before compiling EmptyEpsilon.
 
 Install `cmake` and SFML to compile your code and the `smfl` dependency that EmptyEpsilon needs. If you don't have `git`, you can also install it via `brew`.
