@@ -1,5 +1,3 @@
-# Ship & Object File Name References-> PACK file contents
-
 Creating ships and objects is very straight forward.<br>
 1) Declare a Model/Texture in the model_data.lua<br>
 Example:<br>
