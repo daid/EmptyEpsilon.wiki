@@ -102,6 +102,15 @@ sudo make install
 
 **NOTE:**  As of 5/8/2016, while the software builds on Raspbian and runs (provided the experimental OpenGL extension is enabled), it reliably crashes after a few seconds of gameplay, at least as a server on Pi 2.
 
+To build a Windows target, also install `mingw-w64`, download or build SFML libraries for Windows, build DrMingW (for debug builds), and provide relevant paths as parameters to `cmake` (such as `-DCMAKE_TOOLCHAIN_FILE="$PWD/../cmake/mingw
+.toolchain"` and `-DSFML_ROOT="$PWD/../../SFML-2.4.2/win32"`).
+
+#### Windows Subsystem for Linux on Windows 10, using Ubuntu
+
+You can follow the same process to build EmptyEpsilon using the Ubuntu Windows Store app. Installing the Windows Subsystem for Linux requires additional setup, which depends on your Windows version. For details, see the [MSDN docs](https://msdn.microsoft.com/en-us/commandline/wsl/install-win10).
+
+Linux targets build but won't run in WSL, even as a headless server. Windows targets build and run as expected.
+
 ### Linux (Fedora 23+)
 
 A compatible version of SFML is available in the main Fedora repositories. Pulling in the SFML-devel and GLU-devel packages seems to bring in the necessary dependencies:
@@ -129,8 +138,6 @@ sudo make install
 
 (If setting these variables doesn't set the package version, see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798).)
 
-
-
 ### Linux (opensuse 42.2)
 
 The following builds a server on opensuse which the client version 2017-05-06 can connect to.
@@ -153,7 +160,6 @@ sudo make install
 
 ```
 
-
 ### Windows (using CMake)
 
 INCOMPLETE
@@ -162,13 +168,13 @@ INCOMPLETE
     
     CMake can be downloaded from https://cmake.org/download/ .  Empty Epsilon has been developed assuming 32 bit compiling so use the 32 bit CMake.  During installation the installer will ask if you want to add CMake to your path, doing so will make compiling easier to do later.
 
-2.  Clone Repositories.
-2.1 Create a folder to hold EmptyEpsilon's code and components.
+2.  Clone repositories.
 
-    For example, I'll put everything in a folder named `EE`.
+    1.  Create a folder to hold EmptyEpsilon's code and components.
 
-2.2 Clone <https://github.com/daid/EmptyEpsilon> and
-    <https://github.com/daid/SeriousProton> into subfolders of `EE`.
+        For example, I'll put everything in a folder named `EE`.
+
+    2.  Clone <https://github.com/daid/EmptyEpsilon> and <https://github.com/daid/SeriousProton> into subfolders of `EE`.
 
 ...
 
