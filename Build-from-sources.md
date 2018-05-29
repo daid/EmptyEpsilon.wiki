@@ -61,7 +61,7 @@ To open the game in debug mode from a terminal, run:
 
 Note that the compiled app will need Homebrew `cmake` and `sfml` packages installed locally in order to run.
 
-### Linux (Debian 8/Raspbian)
+### Linux (Debian 9/Raspbian)
 
 Debian required packages for compiling:
 
