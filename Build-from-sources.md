@@ -68,17 +68,10 @@ Debian required packages for compiling:
 ```
 sudo apt-get install git build-essential libx11-dev cmake libxrandr-dev mesa-common-dev libglu1-mesa-dev libudev-dev libglew-dev libjpeg-dev libfreetype6-dev libopenal-dev libsndfile1-dev libxcb1-dev libxcb-image0-dev
 ```
-
-As SFML is outdated on Debian 8 and Raspbian, it is recommended to [build SFML from source](http://www.sfml-dev.org/tutorials/2.3/compile-with-cmake.php). Note that SFML has [additional dependencies](http://www.sfml-dev.org/tutorials/2.3/compile-with-cmake.php#installing-dependencies) that might need to be installed first.
+Install libsfml-dev < 2.3.2
 
 ```
-wget http://www.sfml-dev.org/files/SFML-2.3.2-sources.zip
-unzip SFML-2.3.2-sources.zip
-cd SFML-2.3.2
-cmake .
-make
-sudo make install
-sudo ldconfig
+sudo apt-get install libsfml-dev
 ```
 
 Build and install the game from source:
@@ -101,6 +94,20 @@ sudo make install
 **NOTE:**  The build process for Ubuntu 16.04 (Xenial) is similar to Debian's, except that Ubuntu 16.04 ships SFML 2.3.2 in the base repos as the `libsfml-dev` package, so you don't need to build it separately.
 
 **NOTE:**  As of 5/8/2016, while the software builds on Raspbian and runs (provided the experimental OpenGL extension is enabled), it reliably crashes after a few seconds of gameplay, at least as a server on Pi 2.
+
+**NOTE:** Debian(Jessy)
+As SFML is outdated on Debian(Jessy) it is recommended to [build SFML from source](http://www.sfml-dev.org/tutorials/2.3/compile-with-cmake.php). Note that SFML has [additional dependencies](http://www.sfml-dev.org/tutorials/2.3/compile-with-cmake.php#installing-dependencies) that might need to be installed first.
+ ships SFML 2.3.3 in the base repo as the `libsfml-dev` package, so you don't need to build it separately.
+```
+wget http://www.sfml-dev.org/files/SFML-2.3.2-sources.zip
+unzip SFML-2.3.2-sources.zip
+cd SFML-2.3.2
+cmake .
+make
+sudo make install
+sudo ldconfig
+```
+
 
 To build a Windows target, also install `mingw-w64`, download or build SFML libraries for Windows, build DrMingW (for debug builds), and provide relevant paths as parameters to `cmake` (such as `-DCMAKE_TOOLCHAIN_FILE="$PWD/../cmake/mingw
 .toolchain"` and `-DSFML_ROOT="$PWD/../../SFML-2.4.2/win32"`).
