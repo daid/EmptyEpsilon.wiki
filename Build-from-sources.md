@@ -2,7 +2,7 @@
 
 -   [A Note About Version Numbers](#a-note-about-version-numbers)
 -   [OS X](#os-x)
--   [Linux - Debian 8/Raspbian](#linux-debian-8raspbian)
+-   [Linux - Debian 9/Raspbian](#linux-debian-9raspbian)
 -   [Linux - Fedora 23+](#linux-fedora-23)
 -   [Linux - OpenSuSE 42.2](#linux-opensuse-422)
 -   [Windows (using CMake)](#windows-using-cmake) (todo)
