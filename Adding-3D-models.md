@@ -4,7 +4,7 @@ EmptyEpsilon can use OBJ models. To make new OBJ models available for use:
 
 2.  Add a `ModelData()` entry to `EmptyEpsilon/scripts/model_data.lua`. For example, this adds a model named `gentest` from OBJ file `gentest.obj`:
 
-    ``` Lua
+``` Lua
 model = ModelData()
 model:setName("gentest")
 model:setMesh("gentest.obj")
@@ -16,7 +16,7 @@ model:setRadius(120)
 
 model:addEngineEmitter(-13, -2.1500, 0.3,  0.2, 0.2, 1.0, 3.0)
 model:addEngineEmitter(-13,  2.1500, 0.3,  0.2, 0.2, 1.0, 3.0)
-    ```
+```
 
 3.  Adjust the ModelData properties appropriately.
 
