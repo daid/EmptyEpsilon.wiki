@@ -1,6 +1,4 @@
-Weapon Types
-
-**WORK IN PROGRESS!**
+#Weapon Types
 
 ## Beam Weapons
 
