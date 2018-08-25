@@ -8,6 +8,7 @@ The Captain's tasks include:
 * Preventing mutiny
 * Setting priorities
 * Controls
+
 There are many ways to configure the main screen and define the Captain's role. You can grant any officer's station control over the main screen, but you can also give the Captain direct control over it with these keyboard controls:
 
 * Left mouse button: Rotate the main screen 90 degrees to the left
