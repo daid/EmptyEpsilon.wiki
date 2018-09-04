@@ -87,13 +87,13 @@ We can configure this value in three ways.
 - Easy to set something forexample in half power `value = 0.5`
 
 2. Hexadecimal number
-- Two digit hexadesimal number. For example: `$AF`, `$3F` , `$2B`. 
+- Two digit hexadecimal number. For example: `$AF`, `$3F` , `$2B`. 
 - Hexadecimals need to be prefixed with `$` as `#` is already reserved for comments in configuration file.  
 - Very usable for configuring colors as they are many times displayed as 6 digit hex numbers. For example `#F5F686` id hex value for yellow color and we can split this value to three groups of two digit hex values and map these to our DMX devices RGB channels. Like `$F5, $F6, $86` 
 
-3. as desimal numbers
+3. as decimal numbers
 - Values between 0 and 255 are accepted. 
-- Desimal numbers needs to be wrapped in square brakets `[100]`.
+- Decimal numbers needs to be wrapped in square brakets `[100]`.
 - Nice and clean way to trigger that specific channel on your DMX devices. 
  
 #### `[state]`
