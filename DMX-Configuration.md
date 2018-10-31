@@ -4,13 +4,13 @@ This article shows the basics of configuration but doesn't cover DMX device setu
 
 ## Table of Contents
 
-- [`hardware.ini`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#hardwareini)
-- [Sections](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#sections)
-  - [`[hardware]`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#hardware)
-  - [`[channels]`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#channels)
-  - [`[state]`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#state)
-  - [`[event]`](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#event)
-  - [`condition`/`trigger` values (DMX cues)](https://github.com/daid/EmptyEpsilon/wiki/Configure-hardware.ini#conditiontrigger-values)
+- [`hardware.ini`](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration#hardwareini)
+- [Sections](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration#sections)
+  - [`[hardware]`](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration#hardware)
+  - [`[channels]`](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration#channels)
+  - [`[state]`](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration#state)
+  - [`[event]`](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration#event)
+  - [`condition`/`trigger` values (DMX cues)](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration#conditiontrigger-values)
 - [`hardware.ini example`](https://github.com/daid/EmptyEpsilon/wiki/Dmx-configuration-example-(hardware.ini))
 
 
