@@ -12,6 +12,8 @@ For example, to run a headless server with the Waves scenario, add this to `opti
 
     headless=scenario_01_waves.lua
 
+To run a specific variation of the scenario, use the _variation_ option.
+
 ### *headless_name* option
 
 Set the server name using the *headless_name* option:
