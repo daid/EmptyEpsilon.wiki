@@ -15,6 +15,7 @@ Small highly maneuvrable ships with little (extended) life support systems. Usua
 * Missile tubes: 1 - 3 
 * Crew: 1 - 3 
 - Examples: WX-Lindworm, ZX-Lindworm (player)
+
 Tubes in front, ZX: small turret phaser to back and sides.
 
 ### Gunship
