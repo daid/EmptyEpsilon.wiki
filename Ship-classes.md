@@ -10,7 +10,7 @@ Small highly maneuvrable ships with little (extended) life support systems. Usua
 - Energy steal fighter (leach / vampire)
 - Stealth
 - Scout
-- Examples: MT52 Hornet, MU52 Hornet, MP52 Hornet (player)
+- Examples: MT52 Hornet, MU52 Hornet, MP52 Hornet (player), Fighter, Player Fighter (player)
 ### Bomber
 * Missile tubes: 1 - 3 
 * Crew: 1 - 3 
@@ -33,30 +33,36 @@ Tubes and beams in front. MK6 adds beam to back
 Versitile combat oriented ship that favours a ballanced approach
 
 Roles: 
-- Anti star fighter / Bomber interception (Lots of pew pew las0rs with large arcs) 
-- Rounded 
-- Light artillery
-- Strike craft (fast in, fast out)
-- Tackler ship (fast, indended to cripple the enemy)
-- Sniper / Long range support
-
+* Anti star fighter / Bomber interception (Lots of pew pew las0rs with large arcs) 
+* Rounded 
+* Light artillery, heavy artillery
+* Strike craft (fast in, fast out)
+* Tackler ship (fast, indended to cripple the enemy)
+* Sniper / Long range support
+- Examples: 
+- Phobos T3, Phobos M3, Phobos MP3 (player)
+- Anti-fighter: Nirvana R5, Nirvana R5A
+- Light artillery: Piranha F12, Piranha F12.M, Piranha F8, Piranha (player)
+- Heavy artillery: Storm
+- Sniper: Ranus U, Hathcock (player)
+- Strike craft: Stalker Q7 and R7
 ### Light transport
 Small transport ships used for low volume / high value cargo. Fairly popular with smugglers. 
 
-- Troop transport
-- Light assault (Less transport room, more armor and laser pew pew) 
-
+* Troop transport
+* Light assault (Less transport room, more armor and laser pew pew) 
+- Examples: Flavia, Flavia Falcon, Flavia P.Falcon (player), Repulse (player, better armor)
 
 ### Support 
-- Mine layer 
-- Mine sweeper (small but -very strong- front shield)
-- Scientific vessel
-- Deep sapce Reconnaissance 
-- Light Repair ship
-- Resupply ships
+* Mine layer 
+* Mine sweeper (small but -very strong- front shield)
+* Scientific vessel
+* Deep sapce Reconnaissance 
+* Light Repair ship
+* Resupply ships
+- Examples: Tug, Nautilus (player, mine layer)
 
-
-## Covette
+## Corvette
 * Shield sections: 4+ 
 
 ### Destroyer
