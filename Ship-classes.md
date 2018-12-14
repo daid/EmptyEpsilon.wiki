@@ -10,7 +10,7 @@ Small highly maneuvrable ships with little (extended) life support systems. Usua
 - Energy steal fighter (leach / vampire)
 - Stealth
 - Scout
-
+- Examples: MT52 Hornet, MU52 Hornet, MP52 Hornet (player)
 ### Bomber
 * Missile tubes: 1 - 2 
 * Crew: 1 - 3 
