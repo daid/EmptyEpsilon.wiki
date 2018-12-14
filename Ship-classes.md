@@ -12,11 +12,10 @@ Small highly maneuvrable ships with little (extended) life support systems. Usua
 - Scout
 - Examples: MT52 Hornet, MU52 Hornet, MP52 Hornet (player)
 ### Bomber
-* Missile tubes: 1 - 2 
+* Missile tubes: 1 - 3 
 * Crew: 1 - 3 
-
-Tubes in front, small phaser to back.
-Stealth
+- Examples: WX-Lindworm, ZX-Lindworm (player)
+Tubes in front, ZX: small turret phaser to back and sides.
 
 ### Gunship
 * Missile tubes: 1
