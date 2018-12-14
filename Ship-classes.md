@@ -10,18 +10,18 @@ Small highly maneuvrable ships with little (extended) life support systems. Usua
 - Energy steal fighter (leach / vampire)
 - Stealth
 - Scout
-- Examples: MT52 Hornet, MU52 Hornet, MP52 Hornet (player), Fighter, Player Fighter (player), Strikeship, Striker (player), Adv. Striker
+- _Examples:_ MT52 Hornet, MU52 Hornet, MP52 Hornet (player), Fighter, Player Fighter (player), Strikeship, Striker (player), Adv. Striker
 ### Bomber
 * Missile tubes: 1 - 3 
 * Crew: 1 - 3 
-- Examples: WX-Lindworm, ZX-Lindworm (player)
+- _Examples:_ WX-Lindworm, ZX-Lindworm (player)
 
 Tubes in front, ZX: small turret phaser to back and sides.
 
 ### Gunship
 * Missile tubes: 1
 * Crew: 1 - 3 
-- Examples: Adder MK4, MK5 and MK6
+- _Examples:_ Adder MK4, MK5 and MK6
 
 Tubes and beams in front. MK6 adds beam to back
 
@@ -30,17 +30,17 @@ Tubes and beams in front. MK6 adds beam to back
 * Crew: 3 - 20 
 
 ### Cruiser
-Versitile combat oriented ship that favours a ballanced approach
+Versitile combat oriented ship that favours a balanced approach
 
 Roles: 
-* Anti star fighter / Bomber interception (Lots of pew pew las0rs with large arcs) 
+* Anti star fighter / Bomber interception (Lots of pew pew lasers with large arcs) 
 * Rounded 
 * Light artillery, heavy artillery
 * Strike craft (fast in, fast out)
 * Tackler ship (fast, indended to cripple the enemy)
 * Sniper / Long range support
 * Gunship
-- Examples: 
+- _Examples:_ 
 - Phobos T3, Phobos M3, Phobos MP3 (player), Karnack, Cruiser, Blockade Runner
 - Anti-fighter: Nirvana R5, Nirvana R5A
 - Light artillery: Piranha F12, Piranha F12.M, Piranha F8, Piranha (player)
@@ -53,7 +53,7 @@ Small transport ships used for low volume / high value cargo. Fairly popular wit
 
 * Troop transport
 * Light assault (Less transport room, more armor and laser pew pew) 
-- Examples: Flavia, Flavia Falcon, Flavia P.Falcon (player), Repulse (player, better armor)
+- _Examples:_ Flavia, Flavia Falcon, Flavia P.Falcon (player), Repulse (player, better armor)
 
 ### Support 
 * Mine layer 
@@ -62,7 +62,7 @@ Small transport ships used for low volume / high value cargo. Fairly popular wit
 * Deep sapce Reconnaissance 
 * Light Repair ship
 * Resupply ships
-- Examples: Tug, Nautilus (player, mine layer)
+- _Examples:_ Tug, Nautilus (player, mine layer)
 
 ## Corvette
 * Shield sections: 4+ 
@@ -77,7 +77,7 @@ Heavily armed ships, little to no transport or science capabilities (think attac
 * Support fire (Disallow maneuvrability)
 * Capital ship killers
 * Heavy assault
-- Examples: 
+- _Examples:_ 
 - Destroyer: Atlantis X23, Atlantis (player), Starhammer II
 - Carrier: Jump Carrier, Benedict (player), Kiriya (player)
 ### Freighters 
@@ -95,4 +95,4 @@ Heavily armed ships, little to no transport or science capabilities (think attac
 - Resupply station + Hq with wings strapped to it. 
 - ships with no propulsion (can only rotate). Jumps in to deal out the pain. Will probably have long range weapons. 
 
-- Examples: Dreadnought, Battlestation, Ender (player), Odin
+- _Examples:_ Dreadnought, Battlestation, Ender (player), Odin
