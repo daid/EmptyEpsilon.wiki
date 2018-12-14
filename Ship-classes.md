@@ -69,17 +69,19 @@ Small transport ships used for low volume / high value cargo. Fairly popular wit
 
 ### Destroyer
 Heavily armed ships, little to no transport or science capabilities (think attack submarine)
-- Blockade runner
-- Seraphin class Destroyer -> Broad sides?
-- Heavy artillery (carpet bombing)
-- Mobile comand center (Electronic warfare)
-- Carrier (light)
-- Support fire (Disallow maneuvrability)
-- Capital ship killers
-- Heavy assault
-
+* Blockade runner
+* Seraphin class Destroyer -> Broad sides?
+* Heavy artillery (carpet bombing)
+* Mobile comand center (Electronic warfare)
+* Carrier (light)
+* Support fire (Disallow maneuvrability)
+* Capital ship killers
+* Heavy assault
+- Examples: 
+- Destroyer: Atlantis X23, Atlantis (player), Starhammer II
+- Carrier: Jump Carrier, Benedict (player), Kiriya (player)
 ### Freighters 
-
+* Personnel, Goods, Garbage, Equipment, Fuel
 ### Support
 - Drone carrier
 
@@ -93,4 +95,4 @@ Heavily armed ships, little to no transport or science capabilities (think attac
 - Resupply station + Hq with wings strapped to it. 
 - ships with no propulsion (can only rotate). Jumps in to deal out the pain. Will probably have long range weapons. 
 
-- Examples: Dreadnought, Battlestation, Ender (player)
+- Examples: Dreadnought, Battlestation, Ender (player), Odin
