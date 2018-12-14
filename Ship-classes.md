@@ -10,7 +10,7 @@ Small highly maneuvrable ships with little (extended) life support systems. Usua
 - Energy steal fighter (leach / vampire)
 - Stealth
 - Scout
-- Examples: MT52 Hornet, MU52 Hornet, MP52 Hornet (player), Fighter, Player Fighter (player)
+- Examples: MT52 Hornet, MU52 Hornet, MP52 Hornet (player), Fighter, Player Fighter (player), Strikeship, Striker (player), Adv. Striker
 ### Bomber
 * Missile tubes: 1 - 3 
 * Crew: 1 - 3 
@@ -39,13 +39,15 @@ Roles:
 * Strike craft (fast in, fast out)
 * Tackler ship (fast, indended to cripple the enemy)
 * Sniper / Long range support
+* Gunship
 - Examples: 
-- Phobos T3, Phobos M3, Phobos MP3 (player)
+- Phobos T3, Phobos M3, Phobos MP3 (player), Karnack, Cruiser, Blockade Runner
 - Anti-fighter: Nirvana R5, Nirvana R5A
 - Light artillery: Piranha F12, Piranha F12.M, Piranha F8, Piranha (player)
 - Heavy artillery: Storm
 - Sniper: Ranus U, Hathcock (player)
 - Strike craft: Stalker Q7 and R7
+- Gunship: Gunship, Adv. Gunship
 ### Light transport
 Small transport ships used for low volume / high value cargo. Fairly popular with smugglers. 
 
@@ -90,3 +92,5 @@ Heavily armed ships, little to no transport or science capabilities (think attac
 - Flying fortress
 - Resupply station + Hq with wings strapped to it. 
 - ships with no propulsion (can only rotate). Jumps in to deal out the pain. Will probably have long range weapons. 
+
+- Examples: Dreadnought, Battlestation, Ender (player)
