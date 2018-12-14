@@ -21,8 +21,9 @@ Tubes in front, ZX: small turret phaser to back and sides.
 ### Gunship
 * Missile tubes: 1
 * Crew: 1 - 3 
+- Examples: Adder MK4, MK5 and MK6
 
-Tubes in front, small phaser to back.
+Tubes and beams in front. MK6 adds beam to back
 
 ## Frigates
 * Shield sections: 2+ 
