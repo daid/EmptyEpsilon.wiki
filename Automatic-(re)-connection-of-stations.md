@@ -32,8 +32,8 @@ Auto connection is configured in `options.ini` using these fields:
 
 ### autoconnectship
  definition of the ship to connect to (ship filter made of a list of criterias of form `a=b;c=d...`) defaults to `'solo'`. connection will happen on the first matching ship. The criterias are of the form:
-  * `solo` only join unmaned ship
+  * `solo` don't join ship if the crew position is already taken
   * `faction={faction name}` only join ship of specified faction 
   * `callsign={call sigh}` only join a ship of that call sign (case insensitive) 
-  * `type={ship type}` only join a ship of that type (case insensitive)   * `type={ship type}` only join a ship of that type (case insensitive)
+  * `type={ship type}` only join a ship of that type (case insensitive)
 
