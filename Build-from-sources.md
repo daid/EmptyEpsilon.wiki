@@ -103,7 +103,7 @@ make
 sudo make install
 ```
 
-Note: to force to a particular release version (2018.11.16 for example), use this cmake:
+_Note:_ to force to a particular release version (2018.11.16 for example), use this cmake:
 ```
 cmake .. -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/ -DCPACK_PACKAGE_VERSION_MAJOR=2018 -DCPACK_PACKAGE_VERSION_MINOR=11 -DCPACK_PACKAGE_VERSION_PATCH=16
 ```
