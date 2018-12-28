@@ -47,6 +47,12 @@ git clone git@github.com:daid/SeriousProton.git
 git clone git@github.com:daid/EmptyEpsilon.git
 ```
 
+_Note:_ to get the source anonymously (if you don't have a github account), use these two instructions instead:
+```
+git clone https://github.com/daid/SeriousProton.git
+git clone https://github.com/daid/EmptyEpsilon.git
+```
+
 Go to the `EmptyEpsilon` directory and compile the game.
 
 ```
