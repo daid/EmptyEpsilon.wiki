@@ -229,7 +229,7 @@ Conditions for states, or triggers for events can be based of the following prop
 | `IsJammed`            | If we are being jammed, this is 1. Else it is 0.                         | `0` / `1` |
 | `Jumping`             | If we are counting down to jump, this is 1. Else it is 0.                | `0` / `1` |
 | `Jumped`              | After jump this is 1 for 1 second.                                       | `0` / `1` |
-| `Alert`               | True if no alert.                                                        | `0` / `1` |
+| `Alert`               | True if alert is yellow or red, 0 if no alert.                           | `0` / `1` |
 | `YellowAlert`         | True if alert level is yellow.                                           | `0` / `1` |
 | `RedAlert`            | True if alert level is red.                                              | `0` / `1` |
 | `TubeLoaded[0-16]`    | If we have a weapon loaded in this tube it is 1. Else it is 0.           | `0` / `1` |
