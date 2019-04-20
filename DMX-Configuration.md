@@ -34,6 +34,8 @@ You can have multiple hardware definitions and thus more than just one hardware 
 * `DMX512SerialDevice`
 * `EnttecDMXProDevice`
 * `sACNDevice`
+* `uDMXDevice`
+* `PhilipsHueDevice'
 * `VirtualOutputDevice`
 
 `VirtualOutputDevice` is for debugging as it draws device blocks on top of the game. 
