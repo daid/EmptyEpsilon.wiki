@@ -57,6 +57,7 @@ min_value = 0, 0, 0.1, 0.1, 0, 0 ,0     # dim blue and equally dim white
 max_value = 0, 0, 0.6, 0.4, 0, 0, 0     # at high values our blue is stronger than white. Still far from max.
 time = 2.0                              # 2 seconds
 
+[event]
 trigger = <FrontShield                  # When we get hit on our front shields we get strong white & blue strobe
 target = mainLights                     # effect.
 runtime = 0.6                           # 0.6 seconds
