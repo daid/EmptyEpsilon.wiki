@@ -64,7 +64,7 @@ Returns nothing if successful, or an error (such as `{"ERROR": "Script error"}`)
 
 ### exec.lua
 
-Executes Lua script code and returns the result (if any) in a dictionary. Code can be passed to the endpoint as the data in a POST request.
+Executes Lua script code and returns the result (if any) in a dictionary. Code can be passed to the endpoint as the data in a POST request. **Note:** The total request is limited to a size of 2kb.
 
 **Example:**
 
