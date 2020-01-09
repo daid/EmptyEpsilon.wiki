@@ -28,6 +28,12 @@ The Ktlitans are intelligent eight-legged creatures that resemble Earth's arachn
 
 _Enemies:_ Human Navy, Kraylor, Exuari
 
+# Independent
+Despite appearing as a faction, independents are distinguished primarily by having no strong affiliation with any faction at all. Most traders consider themselves independent, though certain voices have started to speak up about creating a merchant faction.
+
+_Enemies_: Exuari
+
+
 
 
 
