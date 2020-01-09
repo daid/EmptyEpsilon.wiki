@@ -25,7 +25,7 @@ _The [old home](https://github.com/daid/EmptyEpsilon/wiki/Old-Home) is archived.
         -   [[Engineering+]]
         -   [[Operations]]
         -   [[Main Screen]]
-    -   Single-player crews
+    -   Single-player crew and miscellaneous screens
         -   [[Single Pilot]]
         -   [[Damage Control]]
         -   [[Power Management]]
