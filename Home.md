@@ -22,7 +22,7 @@ _The [old home](https://github.com/daid/EmptyEpsilon/wiki/Old-Home) is archived.
         -   [[Main Screen]]
     -   Crews of 3-4 players
         -   [[Tactical]]
-        -   [[Engineering+]]
+        -   [[Engineering (plus)]]
         -   [[Operations]]
         -   [[Main Screen]]
     -   Single-player crew and miscellaneous screens
