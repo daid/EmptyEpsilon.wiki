@@ -1,4 +1,4 @@
-Suggested steps to making scripts:
+First, go through the screens under "Mission Scripting" on the [project website](http://daid.github.io/EmptyEpsilon). After that, here are some suggested steps to making scripts:
 1. Simple experiment
   - Open the "Empty Space" scenario and create some terrain (asteroids, mines, black holes, etc.)
   - Click the "Copy Scenario" button
