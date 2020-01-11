@@ -10,7 +10,7 @@ On devices where touch input already emulates mouse input, such as on many Linux
 
 Android devices _only_ support touchscreen input, and Android builds enable touchscreen-specific handling by default.
 
-Touchscreen configuration options can be configured in [options.ini](optionsini.md):
+Touchscreen configuration options can be configured in the [[Preferences file]] (`options.ini`):
 
 ```
 touchscreen=
