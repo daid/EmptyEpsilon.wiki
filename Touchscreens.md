@@ -18,6 +18,6 @@ touchcalib=
 touchcalibfile=
 ```
 
-If `touchscreen` is `1`, touch events are captured and translated to equivalent mouse inputs, and the "Calibrate Touchscreen" button appears on the Opening screen to allow you to calibrate touch input.
+If `touchscreen` is `1`, touch events are captured and translated to equivalent mouse inputs, and the "Calibrate Touchscreen" button appears on the Opening screen to allow you to calibrate touch input. Also, the mouse cursor is hidden and a few elements are slightly modify to not be covered by your finger while you are touching the screen.
 
 After calibrating a touchscreen, EmptyEpsilon writes a calibration file that can be loaded by setting `touchcalib` to `1` and `touchcalibfile` to its path.
