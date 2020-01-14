@@ -27,6 +27,8 @@ Those who wish to explore other options for setting the version number should se
 
 ### OS X
 
+> NOTE: Windows binaries also perform well on macOS as both clients and server, including station transparency effects, when run with [Wine 4+](https://www.winehq.org/) (`brew cask install wine-stable` if Homebrew is installed).
+
 Make sure you have xcode installed
 ```
     xcode-select --install
