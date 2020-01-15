@@ -27,7 +27,7 @@ Those who wish to explore other options for setting the version number should se
 
 ### OS X
 
-> NOTE: Windows binaries also perform well on macOS as both clients and server, including station transparency effects, when run with [Wine 4+](https://www.winehq.org/) (`brew cask install wine-stable` if Homebrew is installed).
+> NOTE: Windows binaries also perform well on macOS as both clients and server, including station transparency effects, when run with [Wine 4+](https://www.winehq.org/) (`brew cask install wine-stable` if Homebrew is installed). Followup: in macOS 10.15, Catalina, 32bit application support was scrapped. Wine may or may not handle EE under Catalina
 
 Make sure you have xcode installed
 ```
