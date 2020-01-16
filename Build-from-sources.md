@@ -104,7 +104,7 @@ make
 sudo make install
 ```
 
-_Note:_ to force to a particular release version (2018.11.16 for example), use this cmake instead:
+_Note:_ to change the version to the one of a particular release version (2018.11.16 for example), use this cmake instead:
 ```
 cmake .. -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/ -DCPACK_PACKAGE_VERSION_MAJOR=2018 -DCPACK_PACKAGE_VERSION_MINOR=11 -DCPACK_PACKAGE_VERSION_PATCH=16
 ```
@@ -142,7 +142,7 @@ A compatible version of SFML is available in the main Fedora repositories. Pulli
 dnf install SFML-devel mesa-libGLU-devel
 ```
 
-Otherwise, proceeding as above will work. It might also help to set additional variables to ensure compatibility with the official downloads:
+Otherwise, proceeding as above will work. It might also help to set additional variables (See "A Note About Version Numbers")
 
 ```
 mkdir -p emptyepsilon && cd emptyepsilon
