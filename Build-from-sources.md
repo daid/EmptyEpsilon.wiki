@@ -104,7 +104,7 @@ make
 sudo make install
 ```
 
-_Note:_ to change the version to the one of a particular release version (2018.11.16 for example), use this cmake instead:
+_Note:_ to change the version number to the one of a particular release version (2018.11.16 for example), use this cmake instead:
 ```
 cmake .. -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/ -DCPACK_PACKAGE_VERSION_MAJOR=2018 -DCPACK_PACKAGE_VERSION_MINOR=11 -DCPACK_PACKAGE_VERSION_PATCH=16
 ```
