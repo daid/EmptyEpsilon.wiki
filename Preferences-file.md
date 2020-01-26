@@ -27,7 +27,7 @@ All hotkey options are written when EmptyEpsilon is closed.
 ## Interface settings
 
 - autoconnect, autocontrolmainscreen, autoconnectship: See [[Automatic (re) connection of stations]].
-- touchscreen : Enable touchscreen mode.
+- touchscreen : Enable touchscreen mode. See [[Touchscreens]] for details.
   - touchcalib: Enable use of a custom touchscreen calibration data file.
   - touchcalibfile: The path to a file containing touchscreen calibration data.
 - tutorial: Launch EmptyEpsilon in the tutorial mission.
