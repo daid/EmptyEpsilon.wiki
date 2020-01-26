@@ -47,7 +47,7 @@ All hotkey options are written when EmptyEpsilon is closed.
 
 ## Networking options
 
-- headless: The filename of a scenario in the `scripts` directory to run with the game server in headless mode, without a user interface.
+- headless: The filename of a scenario in the `scripts` directory to run with the game server in headless mode, without a user interface. See [[Headless Dedicated Server]].
   - headless_name: The headless game server's name.
   - headless_password: The headless game server's password.
   - headless_internet: Whether to register the headless game server on the internet.
