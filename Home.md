@@ -9,6 +9,7 @@ _The [old home](https://github.com/daid/EmptyEpsilon/wiki/Old-Home) is archived.
 -   [[Build from sources]]
 -   [[Touchscreens]]
 -   [[Internet Play]]
+-   [[Preferences file]]
 
 ### Playing the game
 
