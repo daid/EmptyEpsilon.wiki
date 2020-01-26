@@ -26,6 +26,7 @@ All hotkey options are written when EmptyEpsilon is closed.
 
 ## Interface settings
 
+- autoconnect, autocontrolmainscreen, autoconnectship: See [[Automatic (re) connection of stations]].
 - touchscreen : Enable touchscreen mode.
   - touchcalib: Enable use of a custom touchscreen calibration data file.
   - touchcalibfile: The path to a file containing touchscreen calibration data.
@@ -46,9 +47,6 @@ All hotkey options are written when EmptyEpsilon is closed.
 
 ## Networking options
 
-- autoconnect: 
-  - autocontrolmainscreen: 
-  - autoconnectship: 
 - headless: The filename of a scenario in the `scripts` directory to run with the game server in headless mode, without a user interface.
   - headless_name: The headless game server's name.
   - headless_password: The headless game server's password.
