@@ -54,8 +54,7 @@ All hotkey options are written when EmptyEpsilon is closed.
   - variation: The mission variation to use.
 - httpserver: The port number for EmptyEpsilon's built in HTTP server, both for use with its API and to serve content from the `www` directory. Omitting the value disables the server.
 - last_server: The previous game server address.
-- registry_list_url: URL to the master registry server's list endpoint.
-- registry_registration_url: URL to the master registry server's registration endpoint.
+- registry_list_url registry_registration_url: URL to the master registry server's list and registry endpoints. See [the SeriousProton masterserver README](https://github.com/daid/SeriousProton/blob/master/masterserver/README.md) for an example master registry server.
 
 ## Data options
 
