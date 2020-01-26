@@ -52,7 +52,7 @@ All hotkey options are written when EmptyEpsilon is closed.
   - headless_password: The headless game server's password.
   - headless_internet: Whether to register the headless game server on the internet.
   - variation: The mission variation to use.
-- httpserver: The port number for EmptyEpsilon's built in HTTP server, both for use with its API and to serve content from the `www` directory. Omitting the value disables the server.
+- httpserver: The port number for EmptyEpsilon's built in HTTP server, both for use with its API and to serve content from the `www` directory. Omitting the value disables the server. See [[HTTP Server]] for details.
 - last_server: The previous game server address.
 - registry_list_url registry_registration_url: URL to the master registry server's list and registry endpoints. See [the SeriousProton masterserver README](https://github.com/daid/SeriousProton/blob/master/masterserver/README.md) for an example master registry server.
 
