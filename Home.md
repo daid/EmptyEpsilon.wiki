@@ -23,7 +23,7 @@ _The [old home](https://github.com/daid/EmptyEpsilon/wiki/Old-Home) is archived.
         -   [[Main Screen]]
     -   Crews of 3-4 players
         -   [[Tactical]]
-        -   [Engineering+](https://github.com/daid/EmptyEpsilon/wiki/Engineering--(plus))
+        -   [[Engineering+|Engineering--(plus)]]
         -   [[Operations]]
         -   [[Main Screen]]
     -   Single-player crew and miscellaneous screens
@@ -31,6 +31,7 @@ _The [old home](https://github.com/daid/EmptyEpsilon/wiki/Old-Home) is archived.
         -   [[Damage Control]]
         -   [[Power Management]]
         -   [[Database]]
+        -   [[Ship's Log]]
         -   [[Main Screen]]
 -   GM and presentation screens
     -   [[Game Master]]
