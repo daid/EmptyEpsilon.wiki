@@ -1,6 +1,11 @@
-The Engineering station manages the ship's repair crews, its power and coolant distribution, and its self-destruct system.
+The **Engineering** station manages the ship's repair crews, its power and coolant distribution, and its self-destruct system.
 
 ![Engineering station screenshot](https://i.imgur.com/7URYpBu.png)
+
+**This screen is designed for crews of 5-6 officers per bridge.**
+
+-   **For crews of 3-4 officers, see the [[Tactical]] screen, which combines Helms and [[Weapons]].**
+-   **For single-person crews, see the [[Single Pilot]] screen, which combines essential functions from the Helms, [[Weapons]], [[Relay]], and [[Science]] screens.**
 
 ## Power Management
 
