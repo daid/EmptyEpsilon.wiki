@@ -1,5 +1,7 @@
 The **Helms** console controls the ship's orientation and propulsion.
 
+![Helms station screenshot](https://i.imgur.com/v5hCNIj.png)
+
 **This screen is designed for crews of 5-6 officers per bridge.**
 
 -   **For crews of 3-4 officers, see the [[Tactical]] screen, which combines Helms and [[Weapons]].**
