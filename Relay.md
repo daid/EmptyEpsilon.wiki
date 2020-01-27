@@ -2,6 +2,10 @@ The **Relay** station manages the ship's communications, probes, sector-scale ma
 
 ![Relay station screenshot](https://i.imgur.com/xTZMAMO.png)
 
+**This screen is designed for crews of 5-6 officers per bridge.**
+
+-   **For crews of 3-4 officers, see the [[Operations]] station, which combines functions of the [[Science]] and [[Relay]] stations.**
+
 ## Sector Map
 
 The Relay station can view a sector-scale map of the region, including space hazards and ships within short-range scanner range (5U). It can also see the short-range sensor data around other friendly ships and stations, potentially spotting distant ships before the science station does. The Relay officer cannot scan ships, however.
