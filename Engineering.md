@@ -4,8 +4,7 @@ The **Engineering** station manages the ship's repair crews, its power and coola
 
 **This screen is designed for crews of 5-6 officers per bridge.**
 
--   **For crews of 3-4 officers, see the [[Tactical]] screen, which combines Helms and [[Weapons]].**
--   **For single-person crews, see the [[Single Pilot]] screen, which combines essential functions from the Helms, [[Weapons]], [[Relay]], and [[Science]] screens.**
+-   **For crews of 1-4 officers, see the [[Engineering+|Engineering--(plus)]] screen, which adds a shield toggle to Engineering.**
 
 ## Power Management
 
