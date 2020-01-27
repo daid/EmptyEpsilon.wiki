@@ -32,10 +32,11 @@ _The [old home](https://github.com/daid/EmptyEpsilon/wiki/Old-Home) is archived.
         -   [[Power Management]]
         -   [[Database]]
         -   [[Main Screen]]
-    -   GM and presentation screens
-        -   [[Game Master]]
-        -   [[Ship Window]]
-        -   [[Top Down 3D]]
+-   GM and presentation screens
+    -   [[Game Master]]
+    -   [[Ship Window]]
+    -   [[Top Down 3D]]
+    -   [[Cinematic View]]
 -   [[Weapon Types]]
 -   [[Ship classes]]
 
