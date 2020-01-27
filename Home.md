@@ -13,7 +13,7 @@ _The [old home](https://github.com/daid/EmptyEpsilon/wiki/Old-Home) is archived.
 
 ### Playing the game
 
--   [[Player stations|Stations]]
+-   Player stations
     -   Crews of 5-6 players
         -   [[Helms]]
         -   [[Weapons]]
