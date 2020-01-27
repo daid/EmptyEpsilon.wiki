@@ -1,68 +1,58 @@
-# Weapons
+The **Weapons** console targets, arms, and fires the ship's weapons and manages its shields.
 
-**WORK IN PROGRESS!**
+![Weapons station screenshot](https://i.imgur.com/o7MGN8q.png)
 
-Weapons is the console that the fires weapons of the ship.
+**This screen is designed for crews of 5-6 officers per bridge.**
 
-__This is best for normal sized crews (~5-6 people per bridge)__
+-   **For crews of 3-4 officers, see the [[Tactical]] screen, which combines functions of [[Helms]] and Weapons.**
+-   **For single-person crews, see the [[Single Pilot]] screen, which combines some functions of Helms, Weapons, and [[Relay]].**
 
+For more details on specific types of weapons, see [[Weapon Types]].
 
 ## Targeting
 
-In order to fire, an enemy ship needs to be targeted. This is done by clicking the desired ship. 
+To fire beam weapons or guide missile weapons, the Weapons officer must target an enemy ship or station. This is done by tapping/clicking the desired target.
 
-## Weapon Types
+You can optionally fire missile weapons without a lock, either by not selecting a ship (to fire them in a straight line out of their tubes' orientation) or by tapping/clicking the Lock button to select a bearing using a targeting ring around the outside of the radar.
 
-For more details on weapons, see [Weapon Types](Weapon-Types)
-
-### Missiles
-Missiles are one of the most destructive weapons of a space ship. Before they can be fired, they need to be loaded in a missile tube. Loading missiles will take time. Unloading missiles can be done by pressing the unload button next to a loaded missile tube. Firing a missile can be done by pressing a loaded missile tube. Take care to have an enemy selected! If there is no enemy, the missile will be dumb fired (flying in a straight line).
-
-### Beam weapons
-The location & range of beam weapons are indicated by the red firing arcs. Once a target is selected, the beam weapons will auto fire. The frequency can be set on the right of the screen. Some frequencies will deal more damage to certain shield frequencies. Rely on your science officer to provide you with such data. Note that changing the frequencies does not take time. Beam weapons can also target selective subsystems. If you simply wish to destroy an enemy, it's best left on hull.
-
-### Shields
+## Shields
 
 Shields can be activated (and deactivated) by pressing the shield button. It might seem tempting to keep the shields up at all time, but they drain significantly more power when they are active. 
 
+### Calibrate
 
-## On screen controls
+You can calibrate your shields to a specific frequency. Shield recalibration takes time and requires lowering your shields, which leaves you vulnerable until calibration is completed.
 
+## Load/Unload
 
-### Shields
+Missile and mine weapons must be loaded into tubes, which are located in fixed locations on a ship.
 
-Turns shields on & off
+-   **Loading:** Select a missile or mine and tap/click Load to load it into a tube. This takes time and is displayed as a progress bar that grows to the right.
+-   **Unloading:** Once a tube is loaded, you can tap/click Unload to remove it back to your weapon stocks. This takes time and is displayed as a progress bar that shrinks to the left.
 
-### Load/Unload
+## Lock
 
-* Loading
+When Lock is enabled, you select a target to target for guided missiles.
 
-	Select a missile and click Load to load into a tube. This takes time and is displayed as a progress bar to the right.
+When disabled, you can use a targeting ring that appears on the outer ring of the radar to manually select a heading for guided missiles to fire toward. A skilled weapons officer can use manual targeting to fire guided missile weapons at particularly evasive targets, or targets that you otherwise cannot select.
 
-* Unloading
+## Fire
 
-	Once a tube is loaded, you can press to unload when the button displays Unload.
+The Fire function appears on loaded tubes. For guided weapons, select a target before pressing Fire. Otherwise, it fires straight forward from the tube's orientation, or if weapons are unlocked, in the direction set in the outer targeting ring. (HVLI and Mine weapons are unguided and always fire straight from their tubes.)
 
-### Fire
+## Beam Info
 
-Fire will appear when the weapon is loaded. Will show as a progress bar while loading/unloading. Make sure you select a target before pressing Fire, else it will fire straight ahead (Mines will go behind no matter what's targeted)
+Beam weapons are energy weapons automatically fired at a selected target within the weapon's arc and range, which might be part of a turreted system that takes time to rotate toward a target. Beam weapons are perfectly and surgically accurate, even capable of damaging specific systems on a target ship, but are relatively weak compared to missile and mine weapons. They can also be calibrated to better penetrate an enemy's shields by applying shield frequency data from the [[Science]] officer.
 
-### Beam Info
+-   **Frequency:** Set the beam weapons frequency to best match what the targeted ship is weak against, so that your beams are most effective.
+-   **Target:** The specific system for beam weapons to damage. The [[Science]] station can fully scan a target to see its system status. Select Hull to destroy a target ship.
 
-* Frequency
+## Ship information
 
-	Set the beam weapons frequency to best match what the targeted ship is weakest to so that your beams are most effective
+### Energy
 
-* Target
-
-	System for beam weapons to hit. Use hull to destroy ship.
-
-## Displayed Items:
-
-###Energy
-
-Show current energy (max is 1000)
+The ship's current energy, which is consumed by weapon functions and shields.
 
 ### Shields
 
-Front & Rear Shields (100% is max, 0% is disabled)
+Front and rear shields status (100% is max, 0% is disabled).
