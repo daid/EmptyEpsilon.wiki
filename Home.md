@@ -53,3 +53,4 @@ _The [old home](https://github.com/daid/EmptyEpsilon/wiki/Old-Home) is archived.
 -   [[HTTP Server and API|HTTP Server]]
 -   [[Scenario Scripting]]
 -   [[Creating Ship Templates]]
+-   [[Adding 3D Models]]
