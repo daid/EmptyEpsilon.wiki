@@ -42,6 +42,12 @@ Since `model_data.lua` is a Lua script file, you can use scripting tools (such a
 
 3D coordinates (`Vector3f`) in these functions translate to `-X, Y, Z` values in Blender.
 
+-   Positive X values in `model_data.lua` are forward of the center point.
+-   Positive Y values are to the right of the center point.
+-   Positive Z values are above the center point.
+
+### Functions
+
 -   `:setName(string name)`: The model's name, which is used to refer to the model in ship template scripts.
 -   `:setMesh(string mesh_name)`: The relative path to the mesh file within `resources` (or `packs`).
 -   `:setTexture(string texture_name)`: The relative path to a texture file...
