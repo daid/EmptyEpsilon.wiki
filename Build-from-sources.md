@@ -27,7 +27,9 @@ Those who wish to explore other options for setting the version number should se
 
 ### OS X
 
-> NOTE: Windows binaries also perform well on macOS as both clients and server, including station transparency effects, when run with [Wine 4+](https://www.winehq.org/) (`brew cask install wine-stable` if Homebrew is installed). Followup: in macOS 10.15, Catalina, 32bit application support was scrapped. Wine may or may not handle EE under Catalina
+> NOTE: In macOS/OS X 10.14 (Mojave) and earlier, Windows binaries also perform well on macOS as both clients and server, including station transparency effects, when run with [Wine 4+](https://www.winehq.org/) (`brew cask install wine-stable` if Homebrew is installed). 
+
+> As of macOS 10.15 (Catalina), 32-bit applications are no longer supported. As of Feb. 2020, `wine` does not run on Catalina and `wine64` will not run EmptyEpsilon.
 
 Make sure you have xcode installed
 ```
@@ -222,6 +224,6 @@ cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/android.toolchain -DSERIOUS_PROTON_DIR=
 make -j 5
 ```
 
-If you encounter a `CMAKE_MAKE_PROGRAM is not set` error, make sure you've installed `make`. If you've installed it, ensure it's in your `$PATH`/`%PATH%`; if it is, add `-DCMAKE_MAKE_PROGRAM=$(which make)` to manually specify its location.
+If you encounter a `CMAKE_MAKE_PROGRAM is not set` error, make sure you've installed `make`. If you've installed it, ensure it's in your `$PATH`/`%PATH%`; if it is and it still fails, add `-DCMAKE_MAKE_PROGRAM=$(which make)` to manually specify its location.
 
 Note that this only works on Linux. Building for Android from Windows is not supported at the moment.
