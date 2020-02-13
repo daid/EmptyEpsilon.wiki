@@ -222,4 +222,6 @@ cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/android.toolchain -DSERIOUS_PROTON_DIR=
 make -j 5
 ```
 
+If you encounter a `CMAKE_MAKE_PROGRAM is not set` error, make sure you've installed `make`. If you've installed it, ensure it's in your `$PATH`/`%PATH%`; if it is, add `-DCMAKE_MAKE_PROGRAM=$(which make)` to manually specify its location.
+
 Note that this only works on Linux. Building for Android from Windows is not supported at the moment.
