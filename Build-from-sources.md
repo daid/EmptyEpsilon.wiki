@@ -205,52 +205,21 @@ INCOMPLETE
 
 **Copied from the [Android build Readme.md](https://github.com/daid/EmptyEpsilon/blob/master/android/Readme.md). Might need updating.**
 
-Building the Android version is a bit of a hassle right now.
+Building for Android depends on the cmake toolchain file in `cmake/android.toolchain`.
 
-First, you need the following:
+This toolchain file does a few things next to being just a toolchain file:
 
--   Android NDK
--   Android SDK
--   SFML-2.3.1 sources
--   EmptyEpsilon sources
--   SeriousProton sources
+-   Downloads and installs the android SDK + NDK with all required tools. This requires accepting a license.
+-   Downloads and compiles SFML with requirements and installs those in the NDK folder.
+-   Builds an APK from the compiled sources.
 
-Next, [patch SFML-2.3.1 it to prevent a crash bug](http://en.sfml-dev.org/forums/index.php?topic=18581.0).
-
-Finally, build SFML for Android by following [its tutorial](https://github.com/SFML/SFML/wiki/Tutorial:-Building-SFML-for-Android).
-
-For reference, I've used Linux and installed the Android NDK and SDK in `$HOME/android`.
-
-I've then built SFML-2.3.1 with the following commands:
+Because of this, building EE for Android should be as easy as running from the repo root:
 
 ```
-export PATH=$PATH:$HOME/android/android-sdk-linux/tools:$HOME/android/android-sdk-linux/platform-tools:$HOME/android/android-ndk-r10e
-export ANDROID_NDK=$HOME/android/android-ndk-r10e
-mkdir build_armeabi-v7a
-cd build_armeabi-v7a
-cmake -DANDROID_ABI=armeabi-v7a -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/android.toolchain.cmake ..
-make -j 3
-make install
+mkdir _build_android
+cd _build_android
+cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/android.toolchain -DSERIOUS_PROTON_DIR=../../SeriousProton
+make -j 5
 ```
 
-You might need to adjust the NDK paths according to its current version.
-
-To test this, I highly recommend building the SFML Android example first:
-
-```
-cd SFML-2.3.1/examples/android
-android update project --name Example --target "android-16" --path .
-ndk-build
-ant debug
-```
-
-Install the resulting `bin/Example-debug.apk` to your device to test it. (Uninstall it afterward, as it tends to drain your battery.)
-
-Finally, build EmptyEpsilon:
-
-```
-cd EmptyEpsilon/android
-android update project --name EmptyEpsilon --target "android-16" --path .
-ndk-build
-and debug
-```
+Note that this only works on Linux. Building for Android from Windows is not supported at the moment.
