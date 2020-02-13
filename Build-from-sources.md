@@ -234,8 +234,8 @@ If you encounter a `jarsigner error: java.lang.RuntimeException: keystore load: 
 keytool -genkey -alias ${ANDROID_SIGN_KEY_NAME} -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-where the default `ANDROID_SIGN_KEY_NAME` is `"Android"`
+where the default `ANDROID_SIGN_KEY_NAME` is `"Android"` and the default password is `password`, and the command generates the keystore file at `~/.keystore`.
 
-If you have a keystore but get a `keystore load: Invalid keystore format` error, ?????
+If you have a keystore but get a `keystore load: Invalid keystore format` error, ensure that the keystore conforms to the above command's flags and is at the specified location. See `cmake/android.toolchain` for details.
 
 Note that this only works on Linux. Building for Android from Windows is not supported at the moment.
