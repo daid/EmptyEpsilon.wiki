@@ -231,7 +231,7 @@ If you encounter a `CMAKE_MAKE_PROGRAM is not set` error, make sure you've insta
 If you encounter a `jarsigner error: java.lang.RuntimeException: keystore load: ... (No such file or directory)` error, you need to create a keystore. The Android build script uses:
 
 ```
-keytool -genkey -v -keystore $HOME/android_ee_key.keystore -alias EmptyEpsilon -keyalg RSA -keysize 2048 -validity 10000
+keytool -genkey -alias ${ANDROID_SIGN_KEY_NAME} -keyalg RSA -keysize 2048 -validity 10000
 ```
 
 If you have a keystore but get a `keystore load: Invalid keystore format` error, ?????
