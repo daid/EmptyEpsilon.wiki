@@ -1,13 +1,13 @@
 ## Table of Contents
 
 -   [A Note About Version Numbers](#a-note-about-version-numbers)
--   [OS X](#os-x)
+-   [macOS/OS X](#os-x)
 -   [Linux - Debian 9/Raspbian](#linux-debian-9raspbian)
 -   [Linux - Fedora 23+](#linux-fedora-23)
 -   [Linux - OpenSuSE 42.2](#linux-opensuse-422)
 -   [Windows (using CMake)](#windows-using-cmake) (todo)
 -   Windows (using vscode over CMake) - [See This gist](https://gist.github.com/amir-arad/169993b47e97034277e0e5dfe18b1397)
--   [Android](#android) (todo)
+-   [Android](#android)
 
 ### A Note About Version Numbers
 
@@ -130,12 +130,18 @@ sudo make install
 sudo ldconfig
 ```
 
-**NOTE:** The build process for Ubuntu 16.04 (Xenial) and 18.04 (Bionic) is similar to Debian's, except that Ubuntu ships in the base repos as the `libsfml-dev` package (SFML 2.3.2 in 16.04, SFML 2.4.2 in 18.04), so you don't need to build it separately.
-
 To build a Windows target, also install `mingw-w64`, download or build SFML libraries for Windows, build DrMingW (for debug builds), and provide relevant paths as parameters to `cmake` (such as `-DCMAKE_TOOLCHAIN_FILE="$PWD/../cmake/mingw
 .toolchain"` and `-DSFML_ROOT="$PWD/../../SFML-2.4.2/win32"`).
 
 **NOTE:**  As of 5/8/2016, while the software builds on Raspbian and runs (provided the experimental OpenGL extension is enabled), it reliably crashes after a few seconds of gameplay, at least as a server on Pi 2.
+
+See also See https://github.com/gwaland/EmptyEpsilon-build-scripts for a build script for Debian 10 that targets Windows.
+
+### Ubuntu
+
+The build process for Ubuntu 16.04 (Xenial) and 18.04 (Bionic) is similar to Debian's, except that Ubuntu ships in the base repos as the `libsfml-dev` package (SFML 2.3.2 in 16.04, SFML 2.4.2 in 18.04), so you don't need to build it separately.
+
+See also https://github.com/gwaland/EmptyEpsilon-build-scripts for build scripts that target Windows builds on Ubuntu 16.04 and 18.04.
 
 #### Windows Subsystem for Linux on Windows 10, using Ubuntu
 
