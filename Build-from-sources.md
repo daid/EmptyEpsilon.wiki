@@ -138,7 +138,7 @@ To build a Windows target, also install `mingw-w64`, download or build SFML libr
 
 See also See https://github.com/gwaland/EmptyEpsilon-build-scripts for a build script for Debian 10 that targets Windows.
 
-### Ubuntu
+### Linux - Ubuntu
 
 The build process for Ubuntu 16.04 (Xenial) and 18.04 (Bionic) is similar to Debian's, except that Ubuntu ships in the base repos as the `libsfml-dev` package (SFML 2.3.2 in 16.04, SFML 2.4.2 in 18.04), so you don't need to build it separately.
 
