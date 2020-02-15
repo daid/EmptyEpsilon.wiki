@@ -32,14 +32,18 @@ Those who wish to explore other options for setting the version number should se
 > As of macOS 10.15 (Catalina), 32-bit applications are no longer supported. As of Feb. 2020, `wine` does not run on Catalina and `wine64` will not run EmptyEpsilon.
 
 Make sure you have xcode installed
+
 ```
-    xcode-select --install
+xcode-select --install
 ```
+
 Install the [Homebrew](http://brew.sh/) package manager to install some dependencies before compiling EmptyEpsilon.
 
 Install `cmake` and SFML to compile your code and the `smfl` dependency that EmptyEpsilon needs. If you don't have `git`, you can also install it via `brew`.
 
-    brew install cmake sfml
+```
+brew install cmake sfml
+```
 
 Create a new directory named `emptyepsilon` where the game sources will be fetched, and download SeriousProton (game engine) and EmptyEpsilon (the actual game).
 
@@ -50,7 +54,8 @@ git clone git@github.com:daid/SeriousProton.git
 git clone git@github.com:daid/EmptyEpsilon.git
 ```
 
-_Note:_ to get the source anonymously (if you don't have a github account), use these two instructions instead:
+_Note:_ To get the source anonymously (if you don't have a GitHub account), use these two instructions instead:
+
 ```
 git clone https://github.com/daid/SeriousProton.git
 git clone https://github.com/daid/EmptyEpsilon.git
@@ -67,7 +72,9 @@ make && make install
 
 To open the game in debug mode from a terminal, run:
 
-    EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon
+```
+EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon
+```
 
 Note that the compiled app will need Homebrew `cmake` and `sfml` packages installed locally in order to run.
 
