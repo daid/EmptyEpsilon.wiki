@@ -79,34 +79,36 @@ EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon
 
 Note that the compiled app will need Homebrew `cmake` and `sfml` packages installed locally in order to run.
 
-### Linux (Debian 9/Raspbian)
+### Linux (Debian/Ubuntu/Raspbian)
 
-Debian required packages for compiling:
+''[Older instructions](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources/6685fbb7367d5b29482233c20555dafda0452b09)''
+
+Debian/Ubuntu/Raspbian required packages for compiling:
 
 ```
 sudo apt-get install git build-essential libx11-dev cmake \
-  libxrandr-dev mesa-common-dev libglu1-mesa-dev \
+  make libxrandr-dev mesa-common-dev libglu1-mesa-dev \
   libudev-dev libglew-dev libjpeg-dev libfreetype6-dev \
   libopenal-dev libsndfile1-dev libxcb1-dev \
-  libxcb-image0-dev cmake gcc g++
+  libxcb-image0-dev cmake gcc g++ zip unzip
 ```
 
-Install libsfml-dev < 2.3.2
+^ Some of these are redundant
+
+#### Debian/Ubuntu/Raspbian targets
+
+Also install this package:
 
 ```
 sudo apt-get install libsfml-dev
 ```
 
-Build and install the game from source:
+Make a directory to work from, then within it run:
 
 ```
-mkdir -p emptyepsilon && cd emptyepsilon
-
-git clone git@github.com:daid/SeriousProton.git
-git clone git@github.com:daid/EmptyEpsilon.git
-
+git clone https://github.com/daid/EmptyEpsilon.git
+git clone https://github.com/daid/SeriousProton.git
 cd EmptyEpsilon
-
 mkdir -p _build
 cd _build
 cmake .. -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
@@ -114,35 +116,31 @@ make
 sudo make install
 ```
 
-_Note:_ to change the version number to the one of a particular release version (2018.11.16 for example), use this cmake instead:
-```
-cmake .. -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/ -DCPACK_PACKAGE_VERSION_MAJOR=2018 -DCPACK_PACKAGE_VERSION_MINOR=11 -DCPACK_PACKAGE_VERSION_PATCH=16
-```
+#### Windows targets
 
-SFML is outdated on Debian 8 (Jessie) it is recommended to [build SFML from source](http://www.sfml-dev.org/tutorials/2.3/compile-with-cmake.php). Note that SFML has [additional dependencies](http://www.sfml-dev.org/tutorials/2.3/compile-with-cmake.php#installing-dependencies) that might need to be installed first.
+Also install these packages:
 
 ```
-wget http://www.sfml-dev.org/files/SFML-2.3.2-sources.zip
-unzip SFML-2.3.2-sources.zip
-cd SFML-2.3.2
-cmake .
-make
-sudo make install
-sudo ldconfig
+sudo apt-get install mingw-w64 python3-minimal
 ```
 
-To build a Windows target, also install `mingw-w64`, download or build SFML libraries for Windows, build DrMingW (for debug builds), and provide relevant paths as parameters to `cmake` (such as `-DCMAKE_TOOLCHAIN_FILE="$PWD/../cmake/mingw
-.toolchain"` and `-DSFML_ROOT="$PWD/../../SFML-2.4.2/win32"`).
+Windows builds download and build SFML from source and do not require `libsfml-dev`.
 
-**NOTE:**  As of 5/8/2016, while the software builds on Raspbian and runs (provided the experimental OpenGL extension is enabled), it reliably crashes after a few seconds of gameplay, at least as a server on Pi 2.
+Make a directory to work from, then within it run:
 
-See also See https://github.com/gwaland/EmptyEpsilon-build-scripts for a build script for Debian 10 that targets Windows.
+```
+git clone https://github.com/daid/EmptyEpsilon.git
+git clone https://github.com/daid/SeriousProton.git
+cd EmptyEpsilon
+mkdir -p _build_win32
+cd _build_win32
+cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/mingw.toolchain -DSERIOUS_PROTON_DIR=../../SeriousProton
+make -j 8 package
+```
 
-### Linux (Ubuntu)
+See also https://github.com/gwaland/EmptyEpsilon-build-scripts for build scripts that target Windows builds on Ubuntu 16.04, 18.04, and Debian 10.
 
-The build process for Ubuntu 16.04 (Xenial) and 18.04 (Bionic) is similar to Debian's, except that Ubuntu ships in the base repos as the `libsfml-dev` package (SFML 2.3.2 in 16.04, SFML 2.4.2 in 18.04), so you don't need to build it separately.
-
-See also https://github.com/gwaland/EmptyEpsilon-build-scripts for build scripts that target Windows builds on Ubuntu 16.04 and 18.04.
+> NOTE: As of 5/8/2016, while the software builds on Raspbian and runs (provided the experimental OpenGL extension is enabled), it reliably crashes after a few seconds of gameplay, at least as a server on Pi 2.
 
 #### Windows Subsystem for Linux on Windows 10, using Ubuntu
 
