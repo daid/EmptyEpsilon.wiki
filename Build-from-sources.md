@@ -2,7 +2,7 @@
 
 -   [A Note About Version Numbers](#a-note-about-version-numbers)
 -   [macOS/OS X](#os-x)
--   [Linux - Debian 9/Raspbian](#linux-debianubunturaspbian)
+-   [Linux - Debian/Ubuntu/Raspbian](#linux-debianubunturaspbian)
 -   [Linux - Fedora 23+](#linux-fedora-23)
 -   [Linux - OpenSuSE 42.2](#linux-opensuse-422)
 -   [Windows (using CMake)](#windows-using-cmake) (todo)
@@ -80,7 +80,7 @@ Note that the compiled app will need Homebrew `cmake` and `sfml` packages instal
 
 ### Linux (Debian/Ubuntu/Raspbian)
 
-''[Older instructions](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources/6685fbb7367d5b29482233c20555dafda0452b09)''
+_[Older instructions](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources/6685fbb7367d5b29482233c20555dafda0452b09)_
 
 Debian/Ubuntu/Raspbian required packages for compiling:
 
