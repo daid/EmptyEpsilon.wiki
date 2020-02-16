@@ -120,7 +120,7 @@ sudo make install
 Also install these packages:
 
 ```
-sudo apt-get install mingw-w64 python3-minimal
+sudo apt-get install mingw-w64 python3-minimal p7zip-full
 ```
 
 Windows builds download and build SFML from source and do not require `libsfml-dev`.
