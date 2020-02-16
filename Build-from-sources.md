@@ -2,7 +2,7 @@
 
 -   [A Note About Version Numbers](#a-note-about-version-numbers)
 -   [macOS/OS X](#os-x)
--   [Linux - Debian 9/Raspbian](#linux-debian-9raspbian)
+-   [Linux - Debian 9/Raspbian](#linux-debianubunturaspbian)
 -   [Linux - Ubuntu](#linux-ubuntu) (todo)
 -   [Linux - Fedora 23+](#linux-fedora-23)
 -   [Linux - OpenSuSE 42.2](#linux-opensuse-422)
