@@ -39,7 +39,7 @@ xcode-select --install
 
 Install the [Homebrew](http://brew.sh/) package manager to install some dependencies before compiling EmptyEpsilon.
 
-Install `cmake` and SFML to compile your code and the `smfl` dependency that EmptyEpsilon needs. If you don't have `git`, you can also install it via `brew`.
+Install `cmake` to compile your code and the `smfl` dependency that EmptyEpsilon needs. You can also install `git` via `brew` if necessary.
 
 ```
 brew install cmake sfml
@@ -54,18 +54,17 @@ git clone git@github.com:daid/SeriousProton.git
 git clone git@github.com:daid/EmptyEpsilon.git
 ```
 
-_Note:_ To get the source anonymously (if you don't have a GitHub account), use these two instructions instead:
-
-```
-git clone https://github.com/daid/SeriousProton.git
-git clone https://github.com/daid/EmptyEpsilon.git
-```
+> **NOTE:** To get the source anonymously (if you don't have a GitHub account), use these two commands instead:
+> 
+> ```
+> git clone https://github.com/daid/SeriousProton.git
+> git clone https://github.com/daid/EmptyEpsilon.git
+> ```
 
 Go to the `EmptyEpsilon` directory and compile the game.
 
 ```
 cd EmptyEpsilon
-
 cmake CMakeLists.txt -DSERIOUS_PROTON_DIR=../SeriousProton/
 make && make install
 ```
@@ -76,7 +75,64 @@ To open the game in debug mode from a terminal, run:
 EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon
 ```
 
-Note that the compiled app will need Homebrew `cmake` and `sfml` packages installed locally in order to run.
+Note that at this point, the compiled app will need the Homebrew `sfml` package installed locally in order to run.
+
+#### Bundling dependencies (optional)
+
+You can bundle the required dependencies using [`dylibbundler`](https://github.com/auriamg/macdylibbundler), which copies the libraries and also updates the EmptyEpsilon executable within the bundle.
+
+You'll need to build `dylibbundler` from source to get the `--search-path` feature, which is not yet in a released version. If you've followed the steps to build EmptyEpsilon, you already have everything you need to build `dylibbundler`.
+
+```
+git clone https://github.com/auriamg/macdylibbundler.git
+cd macdylibbundler
+make
+make install
+```
+
+Once `dylibbundler` is built and installed, go to the EmptyEpsilon source directory containing your newly built `EmptyEpsilon.app` bundle and run:
+
+```
+dylibbundler \
+  --overwrite-dir \
+  --bundle-deps \
+  --search-path "/usr/local/lib" \
+  --fix-file "EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon" \
+  --dest-dir "EmptyEpsilon.app/Contents/libs"
+```
+
+This will output many warnings that you should be able to disregard. The changes this makes to `EmptyEpsilon.app` will increase the bundle's size slightly but should allow you to run the app bundle on Macs that do not have SFML manually installed.
+
+#### Packaging into a DMG disk image (optional)
+
+To gather and compress the `EmptyEpsilon.app` bundle and other files (such as `script_reference.html`), you can build a disk image (DMG) file.
+
+Copy `EmptyEpsilon.app` and any other files you want on the image into a staging directory. For example, from the directory where you built EmptyEpsilon, you can run:
+
+```
+mkdir _staging
+cp -r EmptyEpsilon.app script_reference.html _staging
+```
+
+Then use `hdiutil` to create a temporary image using that directory as the source:
+
+```
+hdiutil \
+  create "/tmp/tmp.dmg" \
+  -ov \
+  -volname "EmptyEpsilon" \
+  -fs HFS+ \
+  -srcfolder "_staging"
+```
+
+Finally, convert the image to a read-only distributible image:
+
+```
+hdiutil \
+  convert "/tmp/tmp.dmg" \
+  -format UDZO \
+  -o "EmptyEpsilon.dmg"
+```
 
 ### Linux (Debian/Ubuntu/Raspbian)
 
