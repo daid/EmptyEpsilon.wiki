@@ -171,7 +171,7 @@ make
 sudo make install
 ```
 
-To build a `.deb` package, also run `cpack`:
+To build a `.deb` package, also run `cpack`. Optionally use the `-R` flag to specify a package version:
 
 ```
 cpack -G DEB -R 2020.02.18
