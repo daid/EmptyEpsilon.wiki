@@ -11,9 +11,9 @@
 
 ### A Note About Version Numbers
 
-In order to communicate with each other, the server and all clients need to share the same version number.
+In order to communicate with each other, the server and all clients need to share the same version number. Servers and clients whose version numbers are `0` bypass this check but might not function properly with each other if built from different codebases.
 
-If you are intending to play with machines using the official builds, for example, you will want to ensure you override the version numbering in the build scripts, as by default the current **compile** date (not the tag/release/etc.) is used to generate the version number.
+If you intend to play using the official builds, for example, ensure that you override the version numbering in the build scripts, as by default the current **compile** date (not the tag/release/etc.) is used to generate the version number.
 
 It is easy enough, regardless of which platform/OS you are using, to add some defines to the end of the CMake command in the build process and override the version number which will be generated.
 
@@ -39,7 +39,7 @@ xcode-select --install
 
 Install the [Homebrew](http://brew.sh/) package manager to install some dependencies before compiling EmptyEpsilon.
 
-Install `cmake` to compile your code and the `smfl` dependency that EmptyEpsilon needs. You can also install `git` via `brew` if necessary.
+Install `cmake` to compile your code and the `sfml` dependency that EmptyEpsilon needs. You can also install `git` via `brew` if necessary.
 
 ```
 brew install cmake sfml
@@ -79,7 +79,7 @@ Note that at this point, the compiled app will need the Homebrew `sfml` package 
 
 #### Bundling dependencies (optional)
 
-You can bundle the required dependencies using [`dylibbundler`](https://github.com/auriamg/macdylibbundler), which copies the libraries and also updates the EmptyEpsilon executable within the bundle.
+To avoid needing to install `sfml` via Homebrew, you can bundle the required dependencies using [`dylibbundler`](https://github.com/auriamg/macdylibbundler), which copies the libraries and also updates the EmptyEpsilon executable within the bundle.
 
 You'll need to build `dylibbundler` from source to get the `--search-path` feature, which is not yet in a released version. If you've followed the steps to build EmptyEpsilon, you already have everything you need to build `dylibbundler`.
 
@@ -171,6 +171,12 @@ make
 sudo make install
 ```
 
+To build a `.deb` package, also run `cpack`:
+
+```
+cpack -G DEB -R 2020.02.18
+```
+
 #### Windows targets
 
 Also install these packages:
@@ -249,7 +255,6 @@ cmake .. -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/ -DCPACK_PACKAGE_VERSION=
 make
 
 sudo make install
-
 ```
 
 ### Windows (using CMake)
