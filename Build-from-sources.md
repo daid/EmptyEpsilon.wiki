@@ -158,6 +158,8 @@ Also install this package:
 sudo apt-get install libsfml-dev
 ```
 
+Note that different versions of Ubuntu have different versions of SFML. For example, Ubuntu 18.04 Bionic has SFML 2.4.2 in its repositories, while 19.10 Eoan has SFML 2.5.1.
+
 Make a directory to work from, then within it run:
 
 ```
