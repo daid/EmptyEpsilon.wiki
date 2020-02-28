@@ -31,6 +31,8 @@ _The [old home](https://github.com/daid/EmptyEpsilon/wiki/Old-Home) is archived.
         -   [[Damage Control]]
         -   [[Power Management]]
         -   [[Database]]
+        -   [[AltRelay]]
+        -   [[Comms]]
         -   [[Ship's Log]]
         -   [[Main Screen]]
 -   GM and presentation screens
