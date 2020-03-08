@@ -39,3 +39,7 @@ Please refrain from pull requests on this area till the main part of the source 
 
 Scenario translations will be kept next to the scenario script.
 For example, `scenario_01_waves.lua` will have a translation file `scenario_01_waves.lua.fr.po`. Currently these will be properly loaded already. But no scripts have been setup to generate the initial translation file yet.
+
+## Note about characters:
+
+As EmptyEpsilon does not support unicode, you should be careful about the characters you are using. In theory iso-encoding can work, but the outcome is quite unpredictable. So to be safe, and to make sure the user won't see strange symbols instead of letters, you should avoid all non-ASCII characters, if possible. This basically means: if possible use no letters outside of the latin alphabet and use substitution rules if they exist for the target language.
