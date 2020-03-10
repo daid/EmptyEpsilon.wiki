@@ -1,6 +1,7 @@
 This page documents the ongoing effort of setting up EmptyEpsilon for different languages.
 
-There are 4 major aspects that need to be worked on:
+There are 5 major aspects that need to be worked on:
+
 1. Updating the C++ code to allow for translations
 2. Updating the shared lua code to allow for translations
 3. Updating scenarios to allow for translations
