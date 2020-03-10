@@ -39,7 +39,7 @@ Please refrain from pull requests on this area till the main part of the source 
 # Adding scenario translations
 
 Scenario translations will be kept next to the scenario script.
-For example, `scenario_01_waves.lua` will have a translation file `scenario_01_waves.lua.fr.po`. Currently these will be properly loaded already. But no scripts have been setup to generate the initial translation file yet.
+For example, `scenario_01_waves.lua` will have a translation file `locale/scenario_01_waves.fr.po`. Currently these will be properly loaded already. But no scripts have been setup to generate the initial translation file yet.
 
 # Note about characters in your translations:
 
