@@ -1,9 +1,7 @@
 Building EmptyEpsilon for windows can be done in 3 major different ways:
 1. Directly on windows with CMake (Not advisable, difficult to setup)
-2. On a linux machine, by cross compiling to windows
-3. On windows by using the "Linux Subsystem for Windows"
-
-
+2. [On a linux machine, by cross compiling to windows](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources-Windows-on-Linux)
+3. [On windows by using the "Linux Subsystem for Windows"](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources-Windows-on-WSL)
 
 
 
