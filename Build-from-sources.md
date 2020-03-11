@@ -5,8 +5,7 @@
 -   [Linux - Debian/Ubuntu/Raspbian](#linux-debianubunturaspbian)
 -   [Linux - Fedora 23+](#linux-fedora-23)
 -   [Linux - OpenSuSE 42.2](#linux-opensuse-422)
--   [Windows (using CMake)](#windows-using-cmake) (todo)
--   Windows (using vscode over CMake) - [See This gist](https://gist.github.com/amir-arad/169993b47e97034277e0e5dfe18b1397)
+-   [Windows](#windows)
 -   [Android](#android)
 
 ### A Note About Version Numbers
