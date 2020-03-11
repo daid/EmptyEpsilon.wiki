@@ -31,48 +31,8 @@ Those who wish to explore other options for setting the version number should se
 
 ### Linux (Debian/Ubuntu/Raspbian)
 
-_[Older instructions](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources/6685fbb7367d5b29482233c20555dafda0452b09)_
-
-Debian/Ubuntu/Raspbian required packages for compiling:
-
-```
-sudo apt-get install git build-essential libx11-dev cmake \
-  make libxrandr-dev mesa-common-dev libglu1-mesa-dev \
-  libudev-dev libglew-dev libjpeg-dev libfreetype6-dev \
-  libopenal-dev libsndfile1-dev libxcb1-dev \
-  libxcb-image0-dev cmake gcc g++ zip unzip
-```
-
-^ Some of these are redundant
-
-#### Debian/Ubuntu/Raspbian targets
-
-Also install this package:
-
-```
-sudo apt-get install libsfml-dev
-```
-
-Note that different versions of Ubuntu have different versions of SFML. For example, Ubuntu 18.04 Bionic has SFML 2.4.2 in its repositories, while 19.10 Eoan has SFML 2.5.1.
-
-Make a directory to work from, then within it run:
-
-```
-git clone https://github.com/daid/EmptyEpsilon.git
-git clone https://github.com/daid/SeriousProton.git
-cd EmptyEpsilon
-mkdir -p _build
-cd _build
-cmake .. -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
-make
-sudo make install
-```
-
-To build a `.deb` package, also run `make package`:
-
-```
-make package
-```
+For any debian based distribution: [Build form sources Debian Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources-Debian-Linux)
+(This includes Debian, Ubuntu, and Rasbian for the Raspberry PI)
 
 #### Windows targets
 
