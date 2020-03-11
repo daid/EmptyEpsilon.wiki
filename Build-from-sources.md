@@ -27,7 +27,7 @@ Those who wish to explore other options for setting the version number should se
 
 ### OS X
 
-_[Build-from-sources-OS-X]
+[OS X instructions](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources-OS-X)
 
 ### Linux (Debian/Ubuntu/Raspbian)
 
