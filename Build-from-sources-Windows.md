@@ -66,3 +66,5 @@ INCOMPLETE
     2.  Clone <https://github.com/daid/EmptyEpsilon> and <https://github.com/daid/SeriousProton> into subfolders of `EE`.
 
 ...
+
+https://gist.github.com/amir-arad/169993b47e97034277e0e5dfe18b1397
