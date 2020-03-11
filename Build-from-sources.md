@@ -173,10 +173,10 @@ make
 sudo make install
 ```
 
-To build a `.deb` package, also run `cpack`. Optionally use the `-R` flag to specify a package version:
+To build a `.deb` package, also run `make package`:
 
 ```
-cpack -G DEB -R 2020.02.18
+make package
 ```
 
 #### Windows targets
