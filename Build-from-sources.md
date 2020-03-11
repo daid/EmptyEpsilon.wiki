@@ -68,30 +68,7 @@ Linux targets build but won't run in WSL, even as a headless server. Windows tar
 
 ### Linux (Fedora 23+)
 
-A compatible version of SFML is available in the main Fedora repositories. Pulling in the SFML-devel and GLU-devel packages seems to bring in the necessary dependencies:
-
-```
-dnf install SFML-devel mesa-libGLU-devel
-```
-
-Otherwise, proceeding as above will work. It might also help to set additional variables (See "A Note About Version Numbers")
-
-```
-mkdir -p emptyepsilon && cd emptyepsilon
-
-git clone git@github.com:daid/SeriousProton.git
-git clone git@github.com:daid/EmptyEpsilon.git
-
-cd EmptyEpsilon
-
-mkdir -p _build
-cd _build
-cmake .. -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/ -DCPACK_PACKAGE_VERSION="2016.05.07" -DCPACK_PACKAGE_VERSION_MAJOR=2016 -DCPACK_PACKAGE_VERSION_MINOR=05 -DCPACK_PACKAGE_VERSION_PATCH=07
-make
-sudo make install
-```
-
-(If setting these variables doesn't set the package version, see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798).)
+[Fedora Linux Instructions](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources-Fedora-Linux)
 
 ### Linux (opensuse 42.2)
 
