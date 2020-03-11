@@ -14,10 +14,20 @@ mkdir -p _build
 cd _build
 cmake .. -G Ninja -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
 ninja
+```
+
+To install globally run:
+```
 sudo ninja install
 ```
 
-To build a `.deb` package, also run `make package`:
+To run without installing (good for development)
+```
+cd ../
+./_build/EmptyEpsilon
+```
+
+To build a `.deb` package:
 
 ```
 ninja package
