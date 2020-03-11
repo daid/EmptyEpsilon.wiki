@@ -1,6 +1,8 @@
 
 **Copied from the [Android build Readme.md](https://github.com/daid/EmptyEpsilon/blob/master/android/Readme.md). Might need updating.**
 
+**Building for Android is a slow and frustrating process. Be prepared to pull hairs our of your head when attempting this.**
+
 Building for Android depends on the cmake toolchain file in `cmake/android.toolchain`, and having `cmake` and OpenJDK 8 JRE and JDK packages for your OS installed.
 
 This toolchain file does a few things next to being just a toolchain file:
