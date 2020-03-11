@@ -1,3 +1,4 @@
+**These instructions have not been tested in a long time and might not be up to date**
 
 The following builds a server on opensuse which the client version 2017-05-06 can connect to.
 
