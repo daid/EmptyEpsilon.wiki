@@ -1,7 +1,7 @@
 Debian/Ubuntu/Raspbian required packages for compiling:
 
 ```
-sudo apt-get install git build-essential cmake ninja-build cmake zip unzip libsfml-dev
+sudo apt-get install git build-essential cmake ninja-build zip unzip libsfml-dev
 ```
 
 Make a directory to work from, then within it run:
