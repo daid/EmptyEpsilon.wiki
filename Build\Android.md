@@ -3,7 +3,7 @@
 
 **Building for Android is a slow and frustrating process. Be prepared to pull hairs our of your head when attempting this.**
 
-Building for Android depends on the cmake toolchain file in `cmake/android.toolchain`, and having `cmake` and OpenJDK 8 JRE and JDK packages for your OS installed.
+Building for Android depends on the cmake toolchain file in `cmake/android.toolchain`, and having `cmake` and Oracle JDK 8 JRE and JDK packages for your OS installed. (OpenJDK does NOT work for building!)
 
 This toolchain file does a few things next to being just a toolchain file:
 
