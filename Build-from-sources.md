@@ -43,7 +43,8 @@ For any debian based distribution: [Build form sources Debian Linux](https://git
 
 ### Windows
 
-[Windows Instructions](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources-Windows)
+[Windows Instructions](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources%5CWindows)
+[[Build from sources\Windows]]
 
 ### Android
 
