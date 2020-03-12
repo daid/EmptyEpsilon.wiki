@@ -4,7 +4,7 @@ For user-focused setup and gameplay instructions, see the [project website](http
 
 ### Installing and configuring the game
 
--   [[Build from sources]]
+-   [[Build from sources|Build]]
 -   [[Touchscreens]]
 -   [[Internet Play]]
 -   [[Preferences file]]
