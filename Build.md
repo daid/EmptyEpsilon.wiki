@@ -1,12 +1,10 @@
 ## Table of Contents
 
 -   [A Note About Version Numbers](#a-note-about-version-numbers)
--   [macOS/OS X](#os-x)
--   [Linux - Debian/Ubuntu/Raspbian](#linux-debianubunturaspbian)
--   [Linux - Fedora 23+](#linux-fedora-23)
--   [Linux - OpenSuSE 42.2](#linux-opensuse-422)
 -   [Windows](#windows)
+-   [Linux](#linux)
 -   [Android](#android)
+-   [macOS/OS X](#os-x)
 
 ### A Note About Version Numbers
 
@@ -24,27 +22,20 @@ For example, to create builds which share the same version with the May 6th 2017
 
 Those who wish to explore other options for setting the version number should see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798) for further discussion.
 
-### OS X
-
-[[OS X instructions|Build\OS X]]
-
-### Linux (Debian/Ubuntu/Raspbian)
-
-For any debian based distribution: [[Build from sources Debian Linux|Build\Linux\Debian]]
-(This includes Debian, Ubuntu, and Rasbian for the Raspberry PI)
-
-### Linux (Fedora 23+)
-
-[[Fedora Linux Instructions|Build\Linux\Fedora]]
-
-### Linux (opensuse 42.2)
-
-[[OpenSuSE Linux Instructions|Build\Linux\OpenSuSE]]
-
 ### Windows
 
 [[Windows Instructions|Build\Windows]]
 
+### Linux
+
+- For any debian based distribution: [[Build from sources Debian Linux|Build\Linux\Debian]] (This includes Debian, Ubuntu, and Rasbian for the Raspberry PI)
+- [[Fedora Linux Instructions|Build\Linux\Fedora]]
+- [[OpenSuSE Linux Instructions|Build\Linux\OpenSuSE]]
+
 ### Android
 
 [[Android build Instruction|Build\Android]]
+
+### OS X
+
+[[OS X instructions|Build\OS X]]
