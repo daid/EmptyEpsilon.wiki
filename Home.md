@@ -2,8 +2,6 @@
 
 For user-focused setup and gameplay instructions, see the [project website](http://daid.github.io/EmptyEpsilon). Also check the [the bridgesim.net forum](http://bridgesim.net/categories/emptyepsilon) for questions and updates.
 
-_The [old home](https://github.com/daid/EmptyEpsilon/wiki/Old-Home) is archived._
-
 ### Installing and configuring the game
 
 -   [[Build from sources]]
