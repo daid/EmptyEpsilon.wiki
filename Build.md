@@ -26,25 +26,25 @@ Those who wish to explore other options for setting the version number should se
 
 ### OS X
 
-[OS X instructions](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources-OS-X)
+[[OS X instructions|Build\OS X]]
 
 ### Linux (Debian/Ubuntu/Raspbian)
 
-For any debian based distribution: [Build form sources Debian Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources-Debian-Linux)
+For any debian based distribution: [[Build from sources Debian Linux|Build\Linux\Debian]]
 (This includes Debian, Ubuntu, and Rasbian for the Raspberry PI)
 
 ### Linux (Fedora 23+)
 
-[Fedora Linux Instructions](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources-Fedora-Linux)
+[[Fedora Linux Instructions|Build\Linux\Fedora]]
 
 ### Linux (opensuse 42.2)
 
-[OpenSuSE Linux Instructions](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources-OpenSuSE-Linux)
+[[OpenSuSE Linux Instructions|Build\Linux\OpenSuSE]]
 
 ### Windows
 
-[[Windows Instructions|Build from sources\Windows]]
+[[Windows Instructions|Build\Windows]]
 
 ### Android
 
-[Android build Instruction](https://github.com/daid/EmptyEpsilon/wiki/Build-from-sources-Android)
+[[Android build Instruction|Build\Android]]
