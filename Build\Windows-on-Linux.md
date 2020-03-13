@@ -9,7 +9,7 @@ Official releases are build on Debian Stretch. And this has been tested on Debia
 Execute the following command in a terminal window to install the required tools to build:
 ```
 sudo apt-get update
-sudo apt-get install build-essential cmake python3-minimal mingw-w64 ninja-build
+sudo apt-get install build-essential cmake python3-minimal mingw-w64 ninja-build p7zip-full
 ```
 
 Next, execute the following to get the required source code from github:
@@ -30,7 +30,7 @@ git checkout master
 git pull
 mkdir -p _build_win32
 cd _build_win32
-cmake .. -G Ninja -DCMAKE_TOOLCHAIN_FILE=../cmake/mingw.toolchain -DSERIOUS_PROTON_DIR=../../SeriousProton
+cmake .. -G Ninja -DCMAKE_MAKE_PROGRAM=ninja -DCMAKE_TOOLCHAIN_FILE=../cmake/mingw.toolchain -DSERIOUS_PROTON_DIR=../../SeriousProton
 ninja package
 ```
 In the end, it will build a `EmptyEpsilon.zip` in `EmptyEpsilon/_build_win32` which will contain whole game, including everything required. Just like the releases online.
