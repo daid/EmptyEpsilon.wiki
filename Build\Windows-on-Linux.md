@@ -1,3 +1,5 @@
+Be sure to check [[Build]] for generic instructions.
+
 # Requirements
 
 This guide assumes a [Debian](https://www.debian.org/) based linux distribution. (This includes [Ubuntu](https://ubuntu.com/))
