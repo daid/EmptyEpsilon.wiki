@@ -2,6 +2,8 @@
 
 > As of macOS 10.15 (Catalina), 32-bit applications are no longer supported. As of Feb. 2020, `wine` does not run on Catalina and `wine64` will not run EmptyEpsilon.
 
+Be sure to check [[Build]] for generic instructions.
+
 Make sure you have xcode installed
 
 ```
