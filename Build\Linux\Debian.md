@@ -1,3 +1,5 @@
+Be sure to check [[Build]] for generic instructions.
+
 Debian/Ubuntu/Raspbian required packages for compiling:
 
 ```
