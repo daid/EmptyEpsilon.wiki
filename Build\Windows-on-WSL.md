@@ -1,3 +1,5 @@
+Be sure to check [[Build]] for generic instructions.
+
 First, follow this guide from Microsoft on [how to install WSL](https://docs.microsoft.com/en-us/windows/wsl/install-win10), install Debian or Ubuntu.
 
 Next, launch the installed Debian or Ubuntu from the start menu, and finish setting it up. You should end up with a black text command prompt.
