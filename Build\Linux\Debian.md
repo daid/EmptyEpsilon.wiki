@@ -15,6 +15,7 @@ cd _build
 cmake .. -G Ninja -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
 ninja
 ```
+After the 'git clone' consider 'git checkout' and the latest release branch for both EmptyEpsilon and SeriousProton to ensure a stable application (for playing purposes). 
 
 To install globally run:
 ```
