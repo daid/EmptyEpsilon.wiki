@@ -36,7 +36,9 @@ Go to the `EmptyEpsilon` directory and compile the game.
 
 ```
 cd EmptyEpsilon
-cmake CMakeLists.txt -DSERIOUS_PROTON_DIR=../SeriousProton/
+mkdir _build
+cd _build
+cmake .. -DSERIOUS_PROTON_DIR=../../SeriousProton/
 make && make install
 ```
 
