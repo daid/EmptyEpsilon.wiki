@@ -1,5 +1,7 @@
 **These instructions have not been tested in a long time and might not be up to date**
 
+Be sure to check [[Build]] for generic instructions.
+
 A compatible version of SFML is available in the main Fedora repositories. Pulling in the SFML-devel and GLU-devel packages seems to bring in the necessary dependencies:
 
 ```
