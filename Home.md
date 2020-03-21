@@ -54,3 +54,5 @@ For user-focused setup and gameplay instructions, see the [project website](http
 -   [[Scenario Scripting]]
 -   [[Creating Ship Templates]]
 -   [[Adding 3D Models]]
+
+### [[Troubleshooting]]
