@@ -41,8 +41,10 @@ All hotkey options are written when EmptyEpsilon is closed.
 
 - Options beginning with `server_config` configure the game server's scenario settings.
   - server_config_warp_jump_drive_setting: 0 is Ship Default, 1 is Warp Drive, 2 is Jump Drive, 3 is Both, 4 is Neither
+  <!-- Removed around 20200321 in favor of ship settings / setLongRangeRadarRange() scripting function
+
   - server_config_long_range_radar_range: The radar range value in meters (ie. 10000, 15000, ... 50000).
-    This can be set to values that are not selectable on the scenario selection screen, including values greater than 50000.
+    This can be set to values that are not selectable on the scenario selection screen, including values greater than 50000. -->
   - server_config_scanning_complexity: 0 is None (Delay), 1 is Simple, 2 is Normal, 3 is Advanced
   - server_config_hacking_difficulty: 0 is Simple, 1 is Normal, 2 is Difficult, 3 is Fiendish
   - server_config_hacking_games: 0 is Mine, 1 is Lights, 2 is All
