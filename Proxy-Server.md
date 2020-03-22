@@ -22,3 +22,11 @@ Game clients can connect to a proxy EmptyEpsilon server as if it were the game s
 1.  Manually enter the proxy server's IP address; it will not show up automatically in the LAN or Internet server lists.
 
 The player client should now be connected to the game server through the proxy server.
+
+## Configuring a reverse proxy
+
+The proxy server can also listen for the game server, which can help with port forwarding or firewall issues as long as the proxy server is running from an accessible server.
+
+1.  Start the proxy server with the `proxy` option set to `listen` instead of an IP address.
+1.  Start the game server with the `serverproxy` option set to the proxy server's IP address.
+1.  Start a player client and connect it to the proxy server's IP address by entering it manually.
