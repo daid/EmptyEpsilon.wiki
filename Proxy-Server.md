@@ -17,7 +17,7 @@ Game clients can connect to a proxy EmptyEpsilon server as if it were the game s
     > EmptyEpsilon.exe proxy=192.168.0.10
     ```
 
-    **Note:** This will not launch a graphical client window.
+    **Note:** Similar to a [[Headless Dedicated Server]], a proxy server does not require and will not launch a graphical client window.
 1.  Start a player client (launch EE, then click "Start Client").
 1.  Select the proxy server.
 
