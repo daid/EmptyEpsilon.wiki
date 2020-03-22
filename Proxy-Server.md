@@ -4,8 +4,8 @@ Game clients can connect to a proxy EmptyEpsilon server as if it were the game s
 
 ## Configuring a proxy
 
-1.  Start an EmptyEpsilon server (launch EE, then click "Start Server").
-1.  To create the proxy server, start another EE instance with the `proxy` option set to the server's IP address, either in the [[Preferences file]]:
+1.  Start an EmptyEpsilon game server (launch EE, then click "Start Server"). In this example, the game server's IP address is `192.168.0.10`.
+1.  To create the proxy server, start another EE instance with the `proxy` option set to the game server's IP address, either in the [[Preferences file]]:
 
     ```
     proxy=192.168.0.10
@@ -19,6 +19,6 @@ Game clients can connect to a proxy EmptyEpsilon server as if it were the game s
 
     **Note:** Similar to a [[Headless Dedicated Server]], a proxy server does not require and will not launch a graphical client window.
 1.  Start a player client (launch EE, then click "Start Client").
-1.  Select the proxy server.
+1.  Manually enter the proxy server's IP address; it will not show up automatically in the LAN or Internet server lists.
 
 The player client should now be connected to the game server through the proxy server.
