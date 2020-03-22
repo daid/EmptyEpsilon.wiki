@@ -1,8 +1,8 @@
 ## Voice chat
 
-### "Failed to initialize audio client" on Windows
+### "Failed to initialize audio client" on Windows 10
 
-If you see an error like this when running on Windows:
+If you see an error like this when running on Windows 10:
 
 ```
 AL lib: (EE) ALCwasapiCapture_resetProxy: Failed to initialize audio client: 0x80070005
