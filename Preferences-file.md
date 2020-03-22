@@ -2,6 +2,11 @@ The Preferences file (options.ini) contains settings to customize EmptyEpsilon. 
 
 Unless otherwise noted, settings with on/off values use 1 to represent enabled and 0 to represent disabled.
 
+## Location
+
+- Windows: In the EmptyEpsilon directory.
+- Linux, macOS: In an `.emptyepsilon` directory within your user's home directory (`~/.emptyepsilon`)
+
 ## Keyboard settings
 
 Hotkey options are formatted like this:
