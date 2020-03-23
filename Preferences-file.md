@@ -7,24 +7,26 @@ Unless otherwise noted, settings with on/off values use 1 to represent enabled a
 - Windows: In the EmptyEpsilon directory.
 - Linux, macOS: In an `.emptyepsilon` directory within your user's home directory (`~/.emptyepsilon`)
 
-## Keyboard settings
+## Control settings
 
-Hotkey options are formatted like this:
+Hotkey and joystick options are formatted like this:
 
 ```
 HOTKEY.ENGINEERING.DECREASE_COOLANT=Left
+JOYSTICK.AXIS.ENGINEERING.COOLANT=-Y
 ```
 
-- All available hotkey options begin with HOTKEY with default values, or no value if there is no default keybinding.
+- All available options begin with HOTKEY or JOYSTICK and have default values, or no value if there is no default keybinding.
 - In the above example, ENGINEERING represents the category.
 - The function that the hotkey affects follows.
-- The key value, if any, is last. For possible hotkey values, see the [SFML documentation](https://www.sfml-dev.org/documentation/2.5.1/classsf_1_1Keyboard.php#acb4cacd7cc5802dec45724cf3314a142).
+- The key value, if any, is last. For possible hotkey values, see the [SFML documentation](https://www.sfml-dev.org/documentation/2.5.1/classsf_1_1Keyboard.php#acb4cacd7cc5802dec45724cf3314a142). For joystick axis values, see the [SFML documentation](https://www.sfml-dev.org/documentation/2.5.1/classsf_1_1Joystick.php#a48db337092c2e263774f94de6d50baa7).
 
-All hotkey options are written when EmptyEpsilon is closed.
+All settable hotkey and joystick options are written when EmptyEpsilon is closed.
 
 ## Graphical settings
 
 - disable_shaders: Disable postprocessing shaders, such as jump, wormhole, and warp glitch effects. A value of 1 disables the shaders. The default value depends on the platform.
+- first_person: Whether to default to first-person view in [[Main Screen]] and [[Single Pilot]] stations.
 - fsaa: Enable full-screen anti-aliasing. A value of 2 or more represents the multiplier in use.
 - fullscreen: Enable fullscreen mode. If disabled, run in windowed mode.
 - ship_window_flags: Values for `ship_window_flags` are spacedust (1), headings (2), callsigns (4). Sum them to set more than one value. Example: `ship_window_caption=7` enables all three.
@@ -32,7 +34,8 @@ All hotkey options are written when EmptyEpsilon is closed.
 ## Interface settings
 
 - autoconnect, autocontrolmainscreen, autoconnectship: See [[Automatic (re) connection of stations]].
-- touchscreen : Enable touchscreen mode. See [[Touchscreens]] for details.
+- language: The preferred interface and scenario language. Defaults to `en` (English).
+- touchscreen: Enable touchscreen mode. See [[Touchscreens]] for details.
   - touchcalib: Enable use of a custom touchscreen calibration data file.
   - touchcalibfile: The path to a file containing touchscreen calibration data.
 - tutorial: Launch EmptyEpsilon in the tutorial mission.
@@ -65,11 +68,12 @@ All hotkey options are written when EmptyEpsilon is closed.
 - proxy: The IP address of a game server that this client should serve as a proxy of, or the word `listen` to act as a reverse proxy. See [[Proxy Server]] for details.
 - registry_list_url, registry_registration_url: URL to the master registry server's list and registry endpoints. See [the SeriousProton masterserver README](https://github.com/daid/SeriousProton/blob/master/masterserver/README.md) for an example master registry server.
 - serverproxy: The IP address of a reverse proxy server. See [[Proxy Server]] for details.
+- username: The default username. Defaults to the operating system's username (USER or USERNAME environment variables).
 
 ## Data options
 
 - game_logs: Enable logging of game events to JSON in the `logs` directory, if it exists. See [the repository's logs directory](https://github.com/daid/EmptyEpsilon/tree/master/logs) for an example visualization of these logs.
-- instance_name: Label this client with a name that appears on the main menu screen.
+- instance_name: Label this client with a name that appears on the main menu screen and the window's title bar.
 - mod: Adds resources from the given subdirectory within `resources/mods/` (or `~/.emptyepsilon/resources/mods/`) to the game.
 
 ## Audio options
