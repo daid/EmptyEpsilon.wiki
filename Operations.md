@@ -1,5 +1,12 @@
-Operations merges parts of [Science](https://github.com/daid/EmptyEpsilon/wiki/Science) and [Relay](https://github.com/daid/EmptyEpsilon/wiki/Relay) into a single console
+Operations merges parts of [[Science]] and [[Relay]] into a single console.
 
-Capabilities lost: launching probes (and linking them), hacking enemy systems
+![The Operations station, with scanning, waypoint, communications, and database functions](https://i.imgur.com/3eGM1Kd.png)
 
-_This wiki page could use an image_
+Capabilities lost:
+
+- launching probes (and linking them)
+- hacking enemy systems
+
+## Controls
+
+See [[Science]] and [[Relay]].
