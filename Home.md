@@ -6,6 +6,7 @@ For user-focused setup and gameplay instructions, see the [project website](http
 
 -   [[Build from sources|Build]]
 -   [[Touchscreens]]
+-   [[Proxy Server]]
 -   [[Internet Play]]
 -   [[Preferences file]]
 
