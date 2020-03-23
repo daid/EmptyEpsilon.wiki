@@ -4,7 +4,7 @@ The **Engineering** station manages the ship's repair crews, its power and coola
 
 **This screen is designed for crews of 5-6 officers per bridge.**
 
--   **For crews of 1-4 officers, see the [[Engineering+|Engineering--(plus)]] screen, which adds a shield toggle to Engineering.**
+-   **For crews of 1-4 officers, see the [[Engineering+|Engineering-(plus)]] screen, which adds a shield toggle to Engineering.**
 
 ## Power Management
 
