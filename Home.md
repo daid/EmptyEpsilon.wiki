@@ -22,7 +22,7 @@ For user-focused setup and gameplay instructions, see the [project website](http
         -   [[Main Screen]]
     -   Crews of 3-4 players
         -   [[Tactical]]
-        -   [[Engineering+|Engineering--(plus)]]
+        -   [[Engineering+|Engineering-(plus)]]
         -   [[Operations]]
         -   [[Main Screen]]
     -   Single-player crew and miscellaneous screens
