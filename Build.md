@@ -39,6 +39,7 @@ Those who wish to explore other options for setting the version number should se
 - For any debian based distribution: [[Build from sources Debian Linux|Build\Linux\Debian]] (This includes Debian, Ubuntu, and Rasbian for the Raspberry PI)
 - [[Fedora Linux Instructions|Build\Linux\Fedora]]
 - [[OpenSuSE Linux Instructions|Build\Linux\OpenSuSE]]
+- [[Nix/NixOS Instructions|Build/Linux/Nix]] for systems with [[Nix|https://nixos.org/nix]] (package manager) installed or for NixOS
 
 ### Android
 
@@ -47,3 +48,5 @@ Those who wish to explore other options for setting the version number should se
 ### OS X
 
 [[OS X instructions|Build\OS X]]
+
+Or, if you have [[Nix|https://nixos.org/nix]] you can use the [[Nix/NixOS Instructions|Build/Linux/Nix]] but they have not yet been tested on MacOS.
