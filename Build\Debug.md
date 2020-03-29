@@ -8,3 +8,5 @@ Debug builds add additional features for measuring performance and diagnosing pr
 - a counter of the number of active objects in the command line output, to try to spot things like memory leaks
 
 On Windows, debug builds log only to the console window, not to disk.
+
+To enable debug features, you must compile EmptyEpsilon with a `-DDEBUG` definition defined. See [[Build]] for instructions using CMake.
