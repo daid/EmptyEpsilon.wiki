@@ -30,6 +30,16 @@ Following the example above, add the following defines to the end of the relevan
 
 Those who wish to explore other options for setting the version number should see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798) for further discussion.
 
+### Debug builds
+
+To enable debug features in a build, add a build type define to the relevant CMake line:
+
+```
+-DCMAKE_BUILD_TYPE="Debug"
+```
+
+For details, see [[the Debug build page|Build\Debug]].
+
 ### Windows
 
 [[Windows Instructions|Build\Windows]]
