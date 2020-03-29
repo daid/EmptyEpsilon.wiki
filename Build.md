@@ -4,7 +4,7 @@
 -   [Windows](#windows)
 -   [Linux](#linux)
 -   [Android](#android)
--   [macOS/OS X](#os-x)
+-   [macOS/OS X](#macosos-x)
 
 ### A Note About Version Numbers
 
@@ -42,7 +42,7 @@ For details, see [[the Debug build page|Build\Debug]].
 
 ### Windows
 
-[[Windows Instructions|Build\Windows]]
+[[Windows build instructions|Build\Windows]]
 
 ### Linux
 
@@ -53,10 +53,10 @@ For details, see [[the Debug build page|Build\Debug]].
 
 ### Android
 
-[[Android build Instruction|Build\Android]]
+[[Android build instructions|Build\Android]]
 
-### OS X
+### macOS/OS X
 
-[[OS X instructions|Build\OS X]]
+[[macOS/OS X instructions|Build\macOS]]
 
 Or, if you have [[Nix|https://nixos.org/nix]] you can use the [[Nix/NixOS Instructions|Build/Linux/Nix]] but they have not yet been tested on MacOS.
