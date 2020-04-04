@@ -8,6 +8,10 @@ Affected by #758, but building with the [android-blend-workaround branch of ozno
 -   Nokia 6.1 (Android 9)
 -   Nexus 4 (Android 8/Nitrogen OS ROM)
 
+Affected by #758, plus random missing font glyphs on the blend workaround branch:
+
+-   Samsung Galaxy Note 10.1 Wi-Fi (SM-P600, 2014, Android 5.1.1)
+
 ## Starts, but some stations are glitchy
 
 Affected by #758 plus glitching on the blend workaround branch:
@@ -19,7 +23,6 @@ Untested with the blend workaround:
 
 -   Huawei P10 (2017) reported in #499
 -   Nexus 5 (Android 6.0.1) reported in #393
--   Samsung Galaxy Note 10.1 (2014), text rendering issues
 
 ## Not known to work
 
