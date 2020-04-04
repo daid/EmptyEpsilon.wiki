@@ -13,11 +13,11 @@ Affected by #758 plus glitching on the blend workaround branch:
 
 -   Amazon Fire HD 10 (2015) reported in #758
 -   Samsung Galaxy Tab 2 (?) reported in #758
--   Nexus 5 (Android 6.0.1) reported in #393
 
 Untested with the blend workaround:
 
 -   Huawei P10 (2017) reported in #499
+-   Nexus 5 (Android 6.0.1) reported in #393
 
 ## Not known to work
 
