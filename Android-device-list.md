@@ -19,6 +19,7 @@ Untested with the blend workaround:
 
 -   Huawei P10 (2017) reported in #499
 -   Nexus 5 (Android 6.0.1) reported in #393
+-   Samsung Galaxy Note 10.1 (2014), text rendering issues
 
 ## Not known to work
 
