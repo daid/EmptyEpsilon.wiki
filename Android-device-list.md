@@ -5,6 +5,7 @@ Report any behaviors on Android devices here, including the Android version if p
 Affected by #758, but building with the [android-blend-workaround branch of oznogon/EmptyEpsilon](https://github.com/oznogon/EmptyEpsilon/tree/android-blend-workaround) works ([binary APK build](https://oznogon.com/ee/)).
 
 -   Nokia 7.1 (Android 10)
+-   Nokia 6.1 (Android 9)
 -   Nexus 4 (Android 8/Nitrogen OS ROM)
 
 ## Starts, but some stations are glitchy
