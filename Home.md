@@ -59,3 +59,5 @@ For user-focused setup and gameplay instructions, see the [project website](http
 -   [[Translation and Localization]]
 
 ### [[Troubleshooting]]
+
+-   [[Android device list]]
