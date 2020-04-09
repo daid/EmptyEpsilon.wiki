@@ -34,8 +34,6 @@ Please only work on a single scenario at a time.
 Main translations are copies of  https://github.com/daid/EmptyEpsilon/blob/master/resources/locale/en.po with different filenames.
 The main english translation file can be updated with the build target "update_locale". (`make update_locale`) Please do not update the english locale file in pull requests. This will be done directly on master.
 
-Please refrain from pull requests on this area till the main part of the source is updated with translation markers.
-
 # Adding scenario translations
 
 Scenario translations will be kept next to the scenario script.
