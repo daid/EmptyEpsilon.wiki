@@ -75,3 +75,8 @@ If you enable the [_httpserver_ option](https://github.com/daid/EmptyEpsilon/wik
 For example, if you have `curl` installed and _httpserver_ enabled on port 8080, you can spawn a Player Cruiser in the active scenario by running:
 
     curl --data "PlayerSpaceship():setFaction('Human Navy'):setTemplate('Player Cruiser')" http://localhost:8080/exec.lua
+
+## Simplify usage
+
+To simplify setting up and using headless servers, a user has written a step-by-step description for setup and two commandline-scripts to select and start a scenario and to spawn ships.
+This can be found at: www.simple-is-better.org/ee/
