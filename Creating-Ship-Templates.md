@@ -73,7 +73,7 @@ Let's break this line down piece by piece.
         -   "Freighter"
     -   "Dreadnaught"
         -   "Odin"
--   `setModel("battleship_destroyer_1_upgraded")` sets the 3D model used to depict the ship. Models are defined in the `model_data.lua` script file in the `scripts` folder; see [[Adding Models]].
+-   `setModel("battleship_destroyer_1_upgraded")` sets the 3D model used to depict the ship. Models are defined in the `model_data.lua` script file in the `scripts` folder; see [[Adding 3D Models]].
 
 While this line of code creates a new ship template, this ship is incomplete. Let's use the `template` variable to complete this template:
 
@@ -152,7 +152,7 @@ Only its designers know what it's truly capable of achieving.]])
 template:setJumpDriveRange(5000, 100000)
 ```
 
-`template:setDescription(...)` sets the text that appears in the [[Database View]] for this ship model. Note that it uses two square brackets (`[[`), which allows the text to contain line breaks.
+`template:setDescription(...)` sets the text that appears in the [[Database]] View for this ship model. Note that it uses two square brackets (`[[`), which allows the text to contain line breaks.
 
 ### Creating Player Ships
 
