@@ -1,5 +1,3 @@
-# HTTP Server
-
 **WORK IN PROGRESS! The web server is experimental and potentially unsafe. If security is a high priority, don't enable it, especially on internet-accessible servers!**
 
 The HTTPServer provides access to certain functions of the game through web clients, such as web browsers and apps.
@@ -8,7 +6,7 @@ The HTTPServer provides access to certain functions of the game through web clie
 
 ### With options.ini
 
-Edit the [options.ini](optionsini.txt) file with your favorite text editor, and change this line:
+Edit the [[Preferences file]] (`options.ini`) with your favorite text editor, and change this line:
 
     httpserver=
 
@@ -20,15 +18,19 @@ Save the file, then launch EmptyEpsilon.
 
 ### On the command line
 
-Like other `options.ini` settings, you can configure _httpserver_ when launching EmptyEpsilon:
+Like other `options.ini` settings, you can also set _httpserver_ when launching EmptyEpsilon from the command line:
 
     EmptyEpsilon httpserver=8080
 
-## Accessing the Server
+## Accessing the server
 
-By default, there are no pages to view. The HTTPServer is primarily designed for accessing the API. See [_Serving Webpages_](#serving-webpages) for help publishing web pages from the HTTPServer.
+By default, there are no pages to view. The HTTPServer is primarily designed for accessing the API. See [_Serving webpages_](#serving-webpages) for help publishing web pages from the HTTPServer.
 
 ## API
+
+### Script function reference
+
+See the [scripting reference for the current version of EmptyEpsilon](http://daid.eu/dump/script_reference.html) for functions to use with these API endpoints, or for the `scripting_reference.html` file included with EmptyEpsilon (location depends on operating system).
 
 ### get.lua
 
@@ -68,10 +70,10 @@ Executes Lua script code and returns the result (if any) in a dictionary. Code c
 
 **Example:**
 
-Use the `curl` command to create a new Human Navy player ship, located at the default origin coordinates and using the Player Cruiser ship template, in the active scenario running on the EmptyEpsilon server at `serverip`.
+Use the `curl` command to create a new Human Navy player ship, located at the default origin coordinates and using the Atlantis ship template, in the active scenario running on the EmptyEpsilon server at `serverip`.
 
     curl \
-        --data "PlayerSpaceship():setFaction('Human Navy'):setTemplate('Player Cruiser')" \
+        --data "PlayerSpaceship():setFaction('Human Navy'):setTemplate('Atlantis')" \
         http://serverip:8080/exec.lua
 
 Regardless of whether the script is successful, the request returns HTTP code 200. Any output from the script is returned in the response body. For instance, a script typo returns:
@@ -80,10 +82,26 @@ Regardless of whether the script is successful, the request returns HTTP code 20
 {"ERROR": "Script error: [string 'FlayerSpaceship():setFaction('Human Navy'):se...']:1: attempt to call a nil value (global 'FlayerSpaceship')"}
 ```
 
-Other script failures can cause the game server to halt.
+Other script failures can crash the game server, so be careful when enabling it!
 
-## Serving Webpages
+To return data from the API, remember to use the `return` command. For example, in a scenario where the first player ship has the callsign "PL4", running:
 
-Create a directory called **www** in the EmptyEpsilon directory and place your html, css, images, and javascript files there. If you have an `index.html` file, others can browse to http://serverip:8080 to view the index page. This allows you to create a web interface that can trigger API endpoint commands, distribute EmptyEpsilon clients to players, or provide information about your game, event, or game server.
+```
+curl \
+    --data "return getPlayerShip(-1):getCallSign()" \
+    http://localhost:8080/exec.lua
+```
+
+Returns:
+
+```
+"PL4"
+```
+
+## Serving webpages
+
+Create a directory called **www** in the EmptyEpsilon directory (Windows) or its resources directory (Linux, macOS; location depends on the operating system) and place files you want served (such as HTML, CSS, images, and JavaScript) there.
+
+If you add an `index.html` file, opening `http://<server's IP address>:8080` will load it automatically. This allows you to create a web interface that can trigger API endpoint commands, distribute EmptyEpsilon clients to players, or provide information about your game, event, or game server. The `www` directory [in this repository](https://github.com/daid/EmptyEpsilon/tree/master/www) includes an example that allows you to issue API requests using your web browser.
 
 **The web server is experimental and potentially unsafe. If security is a high priority, don't enable it, especially on internet-accessible servers!**
