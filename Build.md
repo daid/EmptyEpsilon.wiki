@@ -46,7 +46,7 @@ For details, see [[the Debug build page|Build\Debug]].
 
 ### Linux
 
-- For any debian based distribution: [[Build from sources Debian Linux|Build\Linux\Debian]] (This includes Debian, Ubuntu, and Rasbian for the Raspberry PI)
+- For any debian based distribution: [[Build from sources Debian Linux|Build\Linux\Debian]] (This includes Debian, Ubuntu, and Raspbian for the Raspberry PI)
 - [[Fedora Linux Instructions|Build\Linux\Fedora]]
 - [[OpenSuSE Linux Instructions|Build\Linux\OpenSuSE]]
 - [[Nix/NixOS Instructions|Build\Linux\Nix]] for systems with [[Nix|https://nixos.org/nix]] (package manager) installed or for NixOS
@@ -58,5 +58,3 @@ For details, see [[the Debug build page|Build\Debug]].
 ### macOS/OS X
 
 [[macOS/OS X instructions|Build\macOS]]
-
-Or, if you have [[Nix|https://nixos.org/nix]] you can use the [[Nix/NixOS Instructions|Build\Linux\Nix]] but they have not yet been tested on MacOS.
