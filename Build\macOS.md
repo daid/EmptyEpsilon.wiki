@@ -67,7 +67,17 @@ EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon
 
 > **NOTE:** The compiled app still requires SFML libraries (ie. the Homebrew `sfml` package) to be installed locally. See the next section to add SFML to the app bundle.
 
-#### Bundling dependencies (optional)
+## Targeting a minimum OS X/macOS version (optional)
+
+To aid compatibility with specific older versions of OS X/macOS, use the `MACOSX_DEPLOYMENT_TARGET` environment variable to set a minimum Mac OS X/macOS target version. Setting this lower than 10.10 (EE's default since April 2020) might cause problems when compiling with newer versions of XCode, and SFML 2.2 onward does not support targeting OS X 10.6 and older.
+
+You can also set this in EmptyEpsilon's `CMakeLists.txt`:
+
+```
+set(MACOSX_DEPLOYMENT_TARGET "10.7")
+```
+
+## Bundling dependencies (optional)
 
 By using the above process, end users who try to run your app bundle builds must also install `sfml` in order to play. To avoid this, you can bundle the required dependencies using [`dylibbundler`](https://github.com/auriamg/macdylibbundler), which copies the libraries into the app bundle and updates the EmptyEpsilon executable within the bundle to link them.
 
@@ -94,7 +104,7 @@ dylibbundler \
 
 This will output many warnings that you can disregard. The changes this makes to `EmptyEpsilon.app` will increase the bundle's size slightly but should allow you to run the app bundle on Macs that do not have SFML libraries installed.
 
-#### Packaging into a DMG disk image (optional)
+## Packaging into a DMG disk image (optional)
 
 To compress the `EmptyEpsilon.app` bundle and other useful files (such as `script_reference.html`), you can build a disk image (DMG).
 
