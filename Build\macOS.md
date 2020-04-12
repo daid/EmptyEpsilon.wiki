@@ -1,10 +1,10 @@
 > NOTE: In macOS/OS X 10.14 (Mojave) and earlier, Windows binaries also perform well on macOS as both clients and server, including station transparency effects, when run with [Wine 4+](https://www.winehq.org/) (`brew cask install wine-stable` if Homebrew is installed). 
-
+> 
 > As of macOS 10.15 (Catalina), 32-bit applications are no longer supported. As of Feb. 2020, `wine` does not run on Catalina and `wine64` will not run EmptyEpsilon.
 
 Be sure to check [[Build]] for generic instructions.
 
-Make sure you have xcode installed
+Install XCode:
 
 ```
 xcode-select --install
@@ -17,6 +17,11 @@ Install `cmake` to compile your code and the `sfml` dependency that EmptyEpsilon
 ```
 brew install cmake sfml
 ```
+
+You can also compile or install pre-compiled SFML libraries yourself. See the SFML documentation:
+
+-   With cmake: https://www.sfml-dev.org/tutorials/2.5/compile-with-cmake.php
+-   With XCode: https://www.sfml-dev.org/tutorials/2.5/start-osx.php
 
 Create a new directory named `emptyepsilon` where the game sources will be fetched, and download SeriousProton (game engine) and EmptyEpsilon (the actual game).
 
@@ -33,6 +38,8 @@ git clone git@github.com:daid/EmptyEpsilon.git
 > git clone https://github.com/daid/SeriousProton.git
 > git clone https://github.com/daid/EmptyEpsilon.git
 > ```
+> 
+> If you're building a specific release of EmptyEpsilon, remember to checkout the correct tag in _both_ repositories!
 
 Go to the `EmptyEpsilon` directory and compile the game.
 
@@ -44,28 +51,37 @@ cmake .. -DSERIOUS_PROTON_DIR=../../SeriousProton/
 make && make install
 ```
 
-To open the game in debug mode from a terminal, run:
+`make` builds the binary executable only, while `make install` copies necessary assets into the `.app` bundle.
+
+Once it's built, you can open the game normally by double-clicking the app bundle, or by running it:
+
+```
+EmptyEpsilon.app
+```
+
+To output log information to a terminal window, run the executable within the bundle:
 
 ```
 EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon
 ```
 
-Note that at this point, the compiled app will need the Homebrew `sfml` package installed locally in order to run.
+> **NOTE:** The compiled app still requires SFML libraries (ie. the Homebrew `sfml` package) to be installed locally. See the next section to add SFML to the app bundle.
 
 #### Bundling dependencies (optional)
 
-To avoid needing to install `sfml` via Homebrew, you can bundle the required dependencies using [`dylibbundler`](https://github.com/auriamg/macdylibbundler), which copies the libraries and also updates the EmptyEpsilon executable within the bundle.
+By using the above process, end users who try to run your app bundle builds must also install `sfml` in order to play. To avoid this, you can bundle the required dependencies using [`dylibbundler`](https://github.com/auriamg/macdylibbundler), which copies the libraries into the app bundle and updates the EmptyEpsilon executable within the bundle to link them.
 
-You'll need to build `dylibbundler` from source to get the `--search-path` feature, which is not yet in a released version. If you've followed the steps to build EmptyEpsilon, you already have everything you need to build `dylibbundler`.
+You'll need to build `dylibbundler` from source to get the `--search-path` feature, which as of Feb. 2020 is not yet in a released version.
+
+If you've followed the steps to build EmptyEpsilon, you already have everything you need to build `dylibbundler`:
 
 ```
 git clone https://github.com/auriamg/macdylibbundler.git
 cd macdylibbundler
-make
-make install
+make && make install
 ```
 
-Once `dylibbundler` is built and installed, go to the EmptyEpsilon source directory containing your newly built `EmptyEpsilon.app` bundle and run:
+Once `dylibbundler` is built and installed, go to the EmptyEpsilon build directory containing your newly built `EmptyEpsilon.app` bundle and run:
 
 ```
 dylibbundler \
@@ -76,11 +92,11 @@ dylibbundler \
   --dest-dir "EmptyEpsilon.app/Contents/libs"
 ```
 
-This will output many warnings that you should be able to disregard. The changes this makes to `EmptyEpsilon.app` will increase the bundle's size slightly but should allow you to run the app bundle on Macs that do not have SFML manually installed.
+This will output many warnings that you can disregard. The changes this makes to `EmptyEpsilon.app` will increase the bundle's size slightly but should allow you to run the app bundle on Macs that do not have SFML libraries installed.
 
 #### Packaging into a DMG disk image (optional)
 
-To gather and compress the `EmptyEpsilon.app` bundle and other files (such as `script_reference.html`), you can build a disk image (DMG) file.
+To compress the `EmptyEpsilon.app` bundle and other useful files (such as `script_reference.html`), you can build a disk image (DMG).
 
 Copy `EmptyEpsilon.app` and any other files you want on the image into a staging directory. For example, from the directory where you built EmptyEpsilon, you can run:
 
