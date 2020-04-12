@@ -65,6 +65,8 @@ To output log information to a terminal window, run the executable within the bu
 EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon
 ```
 
+Game assets, including models, scripts, and music, are stored within the bundle at `EmptyEpsilon.app/Contents/Resources/`. The [[Preferences file]] is saved to `~/.emptyepsilon/options.ini`.
+
 > **NOTE:** The compiled app still requires SFML libraries (ie. the Homebrew `sfml` package) to be installed locally. See the next section to add SFML to the app bundle.
 
 ## Targeting a minimum OS X/macOS version (optional)
