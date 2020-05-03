@@ -102,8 +102,3 @@ If you set the _startpaused_ option to `true`, run this to unpause the game:
 ```
 curl --data "unpauseGame()" http://localhost:8080/exec.lua
 ```
-
-## Simplify usage
-
-To simplify setting up and using headless servers, a user has written a step-by-step description for Linux headless server setup, and two command-line-scripts to select and start a scenario and to spawn ships.
-This can be found at: www.simple-is-better.org/ee/
