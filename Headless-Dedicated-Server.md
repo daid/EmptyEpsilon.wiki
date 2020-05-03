@@ -1,6 +1,6 @@
 A headless server doesn't display a screen and launches directly into a scenario. This lets you run the server component of EmptyEpsilon on a dedicated piece of hardware without a display, whether for better server performance or to offload server tasks onto lower-spec hardware.
 
-As with any EmptyEpsilon server, you must open port **35666** (TCP & UDP) on your firewall to allow people to connect to your server.
+As with any EmptyEpsilon server, you must open port **35666** (TCP) on your firewall to allow people to connect to your server.
 
 **NOTE:** The GM screen is inaccessible on a headless server.
 
@@ -35,10 +35,10 @@ variation=Hard
 
 ### _startpaused_ option
 
-Optionally start the scenario in a paused state by adding the _startpaused_ option and setting it to `true`:
+Optionally start the scenario in a paused state by adding the _startpaused_ option and setting it to `1`:
 
 ```
-startpaused=true
+startpaused=1
 ```
 
 If you do so, you'll need to use the `unpauseGame()` [[scripting function|HTTP Server]] to start the scenario because only the server can pause or unpause a running game.
