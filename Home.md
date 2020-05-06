@@ -42,6 +42,7 @@ For user-focused setup and gameplay instructions, see the [project website](http
     -   [[Spectator View]]
 -   [[Weapon Types]]
 -   [[Ship classes]]
+-   [[Voice chat]]
 
 ### Game lore
 
