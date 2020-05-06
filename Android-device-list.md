@@ -2,7 +2,7 @@ Report any behaviors on Android devices here, including the Android version if p
 
 ## Working with patch to disable radar blending
 
-Affected by #758, but building with the [android-blend-workaround branch of oznogon/EmptyEpsilon](https://github.com/oznogon/EmptyEpsilon/tree/android-blend-workaround) works ([binary APK build](https://oznogon.com/ee/)).
+Affected by [issue #758](https://github.com/daid/EmptyEpsilon/issues/758), but building with the [android-blend-workaround branch of oznogon/EmptyEpsilon](https://github.com/oznogon/EmptyEpsilon/tree/android-blend-workaround) works ([binary APK build](https://oznogon.com/ee/)).
 
 -   Nokia 7.1 (Android 10)
 -   Nokia 6.1 (Android 9)
