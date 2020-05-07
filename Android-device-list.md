@@ -7,6 +7,7 @@ Affected by [issue #758](https://github.com/daid/EmptyEpsilon/issues/758), but b
 -   Nokia 7.1 (Android 10)
 -   Nokia 6.1 (Android 9)
 -   Nexus 4 (Android 8/Nitrogen OS ROM)
+-   OnePlus 6 (Android 10)
 
 Affected by #758, plus random missing font glyphs on the blend workaround branch:
 
@@ -17,6 +18,7 @@ Affected by #758, plus random missing font glyphs on the blend workaround branch
 Affected by #758 plus glitching on the blend workaround branch:
 
 -   Amazon Fire HD 10 (2015) reported in #758
+-   Amazon Fire 7 (2015)
 -   Samsung Galaxy Tab 2 (?) reported in #758
 
 Untested with the blend workaround:
