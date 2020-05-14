@@ -1,3 +1,10 @@
+# Tested in March 2020
+
+On a Pi2, EE runs 20FPS on most stations at a resolution of 1024x768.
+On a Pi3, EE runs 30FPS on most stations at a resolution of 1024x768.
+Pi4 not tested yet, but someone else did: https://www.youtube.com/watch?v=KjDuZpA5W9g
+
+# OLD INFO, DATED!
 This page is going to detail what is and is not working on a Raspberry Pi 3 as of ~ 7/4/17
 
 This is going to get more updates as I have time to figure out what triggers crashes, the main use is to see what you can use a raspberry pi for. (And what you can not.)
