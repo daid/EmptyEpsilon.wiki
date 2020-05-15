@@ -17,10 +17,6 @@ cd _build
 cmake .. -G Ninja -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
 ninja
 ```
-To update language files run:
-```
-sudo ninja update_locale
-```
 
 To install globally run:
 ```
