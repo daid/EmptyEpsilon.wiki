@@ -158,6 +158,10 @@ template:setJumpDriveRange(5000, 100000)
 
 TODO
 
+Player ships also need rooms depicting the ship's interior, which are used on the engineering screen for repair crew management. Use the `addRoom`, `addRoomSystem` (to make rooms for a ship system), and `addDoor` functions to accomplish this.
+
+![An illustration depicting the relationship between the addRoom, addRoomSystem, and addDoor ship template functions.](https://i.imgur.com/3MQDnCg.png)
+
 ## Creating a Variant Ship Template
 
 TODO
