@@ -16,6 +16,12 @@ HOTKEY.ENGINEERING.DECREASE_COOLANT=Left
 JOYSTICK.AXIS.ENGINEERING.COOLANT=-Y
 ```
 
+To specify a joystick button for a hotkey, enter the button in the format of [b0] for joystick button 0, like this:
+
+```
+HOTKEY.ENGINEERING.DECREASE_COOLANT=[b0]
+```
+
 - All available options begin with HOTKEY or JOYSTICK and have default values, or no value if there is no default keybinding.
 - In the above example, ENGINEERING represents the category.
 - The function that the hotkey affects follows.
