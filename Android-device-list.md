@@ -19,7 +19,7 @@ Affected by #758 plus glitching on the blend workaround branch:
 
 -   Amazon Fire HD 10 (2015) reported in #758
 -   Amazon Fire 7 (2015)
--   Samsung Galaxy Tab 2 (?) reported in #758
+-   Samsung Galaxy Tab 2 (7" wifi-only) reported in #758
 
 Untested with the blend workaround:
 
