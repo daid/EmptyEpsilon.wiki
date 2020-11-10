@@ -26,6 +26,9 @@ Auto connection is configured in `options.ini` using these fields:
   1. damageControl (extras)
   1. powerManagement (extras)
   1. databaseView (extras)
+  1. altRelay (extras, labeled Strategic Map)
+  1. commsOnly (extras, labeled Comms)
+  1. shipLog (extras, labeled Ship's Log)
 
 ### autocontrolmainscreen 
  set to 1 to allow controlling main screen (default is 0)
