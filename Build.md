@@ -44,6 +44,8 @@ For details, see [[the Debug build page|Build\Debug]].
 
 [[Windows build instructions|Build\Windows]]
 
+If builds fail with "Fatal error: Windows.h: No such file or directory", see [discord/gamesdk-and-dispatch issue #100](https://github.com/discord/gamesdk-and-dispatch/issues/100) for workarounds.
+
 ### Linux
 
 - For any debian based distribution: [[Build from sources Debian Linux|Build\Linux\Debian]] (This includes Debian, Ubuntu, and Raspbian for the Raspberry PI)
