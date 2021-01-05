@@ -1,4 +1,6 @@
-Building EmptyEpsilon for windows can be done in 3 major different ways:
-1. Directly on windows with CMake (Not advisable, difficult to setup)
-2. [[On a linux machine, by cross compiling to windows|Build\Windows on Linux]] (Most reliable, how official releases are build)
-3. [[On windows by using the "Linux Subsystem for Windows"|Build\Windows on WSL]] (Reliable easy builds on windows)
+There are several ways to build EmptyEpsilon for Windows:
+
+1. Directly on Windows with CMake (Not advisable, difficult to setup)
+2. [[On a Linux machine, by cross-compiling to windows|Build\Windows on Linux]] (Most reliable, how official releases are built)
+3. [[On Windows by using the "Linux Subsystem for Windows"|Build\Windows on WSL]] (Reliable easy builds on Windows)
+4. [[On Windows with Visual Studio|Build\Windows with MSVC]]
