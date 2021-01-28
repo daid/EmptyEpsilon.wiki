@@ -39,6 +39,11 @@ To enable debug features in a build, add a build type define to the relevant CMa
 ```
 
 For details, see [[the Debug build page|Build\Debug]].
+An alternative to debug that could help find problems, but won't abruptly stop the server on certain conditions:
+```
+-DCMAKE_BUILD_TYPE=RelWithDebInfo
+```
+"Release with debug info" creates a release but has enough stack trace information that if an error occurs, it is a bit easier to track down. It's not quite as rigorous as plain Debug.
 
 ### Windows
 
