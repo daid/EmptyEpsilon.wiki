@@ -2,24 +2,33 @@
 
 **WORK IN PROGRESS!**
 
-### Firewalls & Port Forwarding
+## Firewalls & Port Forwarding
 
-You will need to configure port forwarding for the Server. How to configure this varies from Firewall to Firewall and is beyond the scope of this document.
+You must configure port forwarding to host a server from your own network. How to configure this varies among firewall software and router hardware, and is beyond the scope of this document.
 
-	TCP & UDP Port number:  35666
+Forward these ports to the computer running EmptyEpsilon, and make sure they aren't being blocked by your firewall:
+
+- TCP port number: 35666 (for LAN and Internet play)
+- UDP port number: 35666 (used only for LAN discovery)
+
+### Connecting the Server
+
+If you enable port forwarding in your network and choose "Start Server", then set "Server Visibility" to "Internet", your server should register itself to the master server.
 
 ### Connecting the Client
 
-**NEW FEATURE**
-If you enable port forwarding and choose Internet, you should be able to discover servers from the master server. (If any are online)
-
+If you enable port forwarding in your network and choose "Start Client", then "Internet", you should be able to discover servers registered to the master server, if any are online.
 
 ## Dedicated Servers
 
-See [Headless/Dedicated Server](Headless-Dedicated-Server) for running a dedicated server.
-These can be run on cloud based virtual machines (AWS, Google Compute, DigitalOcean, etc)
+See [Headless/Dedicated Server](Headless-Dedicated-Server) for running a dedicated server that doesn't require a graphical user interface. These can be run on cloud-based virtual machines (AWS, Google Compute, DigitalOcean, etc.) to make hosting games easier, since cloud-based servers don't require port forwarding.
 
+## Proxy Servers
 
-## Upcoming Features
+[Proxy servers](Proxy-Server) are servers that simply pass game data back and forth between clients and an EmptyEpsilon server. A proxy server requires few server resources, can make connecting across firewalls easier, and can help scale EmptyEpsilon games up for a larger number of players. See the [Proxy Server](Proxy-Server) documentation for detailed instructions.
 
-There is work to make a master server for browsing current public servers. **MASTER SERVER now available**
+## Master Server (Advanced)
+
+In addition to the official master server, you can run your own. This is an advanced task that requires you to set up and run a web server and database.
+
+See [the SeriousProton docs](https://github.com/daid/SeriousProton/tree/master/masterserver) for detailed instructions on setting up the server, and the [Preferences File](Preferences-file) document for the required `registry_list_url` and `registry_registration_url` settings.
