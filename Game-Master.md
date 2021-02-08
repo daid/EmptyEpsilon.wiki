@@ -36,3 +36,12 @@ When an object is selected:
 -   Delete (Windows) (Windows, Linux), <kbd>Fn</kbd> <kbd>delete</kbd> (macOS): Delete the selected objects
 -   Left click, or left click and drag: Select objects. The selection might be filtered by the chosen faction (top left of screen).
 -   Right click and drag: Pan the map.
+
+### CPU ships commands
+All commands works on selected CPU ships and issues command to them.
+-   Right click on map (not on object): Fly towards (attack enemies nearby)
+-   Shift+right click on map: Fly towards (ignore enemies)
+-   Right click on enemy ship/station: Attack that ship/station
+-   Right click on friendly ship: Defend that ship
+-   Right click on friendly/neutral station: Dock to that station
+-   Shift+right click on friendly/neutral station: Defend that station
