@@ -115,32 +115,20 @@ I recommend using busybox for ntp and dropbear for ssh.
 ## Sys install (persistence)
 Alpine on the Pi is a ram-based OS. We are going to make it persistent.
 
-Mount your second partition:
+To please the `setup-disk` script we need to remount the current boot partition at a place it understands.
+
 ```sh
+# Mount the second partition.
 mount /dev/mmcblk0p2 /mnt
-export FORCE_BOOTFS=1
+# Create mountpoint for the boot partition
+mkdir /mnt/boot
+mount -o remount,rw /media/mmcblk0p1
+mount /dev/mmcblk0p1 /mnt/boot
 setup-disk -m sys /mnt
 ```
 
 This should fill up the partition with your system.
-edit the `fstab` **on the *future* partition**: `/mnt/etc/fstab`:
-
-```
-/dev/mmcblk0p1 /media/mmcblk0p1 vfat defaults 0 0
-/media/mmcblk0p1 /boot none defaults,bind 0 0
-```
-We are going to need to make changes to the current boot partition.
-
-```sh
-mount -o remount,rw /media/mmcblk0p1
-cp -r /mnt/boot/* /media/mmcblk0p1/boot/
-
-rm -rf /mnt/boot
-```
-
-Edit `/media/mmcblk0p1/cmdline.txt` add `root=/dev/mmcblk0p2` to the arguments.
-
-Now `reboot`, and you should be on a system taking very little ram running from the SD card.
+Now `reboot`, and you should be on a system taking very little ram running from the SD card (~50MB).
 
 ## Setting up the system.
 Install the necessary packages to run the game:
