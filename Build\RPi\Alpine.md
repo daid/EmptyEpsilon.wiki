@@ -110,7 +110,7 @@ Eject from your host computer and boot up the Pi with it.
 Run the initial setup through `setup-alpine`.
 I recommend using busybox for ntp and dropbear for ssh.
 
-** ⚠️  Say `none` to the _last two_ questions ⚠️ **
+** ⚠️  Say `none` to the _last two_ questions (store config and apk cache) ⚠️ **
 
 ## Sys install (persistence)
 Alpine on the Pi is a ram-based OS. We are going to make it persistent.
