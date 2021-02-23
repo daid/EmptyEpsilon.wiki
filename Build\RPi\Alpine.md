@@ -74,10 +74,9 @@ cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=path/to/rpib.cmake -DSERIOUS_PROTON_DIR=..
 ninja EmptyEpsilon
 ```
 
-## Current build caveats (2021-02-10)
+## Current build caveats (2021-02-22)
 As of this writing there are a couple minor tweaks to be able to build with this setup:
   * in `EmptyEpsilon/src/hardware/serialDriver.cpp`, remove the `__THROW` on the functions somewhere around the top (it's a gcc extension)
-  * in `src/glObjects.h` add `#include <cstddef>` somewhere at the top of the file
 
 # Setting up the Pi
 
