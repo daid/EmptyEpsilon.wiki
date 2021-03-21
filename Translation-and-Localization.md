@@ -41,4 +41,5 @@ For example, `scenario_01_waves.lua` will have a translation file `locale/scenar
 
 # Note about characters in your translations:
 
-As EmptyEpsilon does not support unicode, you should be careful about the characters you are using. In theory iso-encoding can work, but the outcome is quite unpredictable. So to be safe, and to make sure the user won't see strange symbols instead of letters, you should avoid all non-ASCII characters, if possible. This basically means: if possible use no letters outside of the latin alphabet and use substitution rules if they exist for the target language.
+As EmptyEpsilon did not support unicode, you should be careful about the characters you are using. In theory iso-encoding can work, but the outcome is quite unpredictable. So to be safe, and to make sure the user won't see strange symbols instead of letters, you should have avoided all non-ASCII characters, if possible. This basically meant: if possible use no letters outside of the latin alphabet and use substitution rules if they exist for the target language.
+**Change by EE-2021.03.16:** With this release, basic Unicode support was added (for displayed text, but not for text input). So non-ASCII characters should work now. As this is a new feature, better be careful and double check before filing a pull request.
