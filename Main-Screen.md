@@ -29,4 +29,6 @@ Note that these controls are only for the main screen and not necessary to play 
 
 Since version 2020.04.09, the Main Screen can also be selected in addition to any other crew station and viewed alongside it, to help players in online matches maintain situational awareness without needing to run two copies of EmptyEpsilon. This main screen does not respond to keyboard controls, and to prevent a split screen from crowding out controls, it is visible only on wide screens.
 
+In this mode, short-range and long-range radar views will not be displayed, forward view will be used instead. 
+
 ![Main screen split with helm controls](https://i.imgur.com/26LFk4e.png)
