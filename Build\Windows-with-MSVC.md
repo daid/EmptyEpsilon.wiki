@@ -4,6 +4,7 @@
 * [Visual Studio](https://visualstudio.microsoft.com/) - The [Community Edition](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16) is free.
 * [CMake](https://cmake.org/download/)
 * [SFML](https://sfml-dev.org/) msvc binaries: Either the [32bit](https://www.sfml-dev.org/files/SFML-2.5.1-windows-vc15-32-bit.zip) or [64bit](https://www.sfml-dev.org/files/SFML-2.5.1-windows-vc15-64-bit.zip) variant (choose appropriately)
+  > Despite SFML's warning, the VS 2017 package works fine with VS 2019. You do *not* need to build from source.
 * A flavor of git tool.
 
 # Configuring (once)
