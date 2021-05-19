@@ -6,7 +6,7 @@ Be sure to check [[Build]] for generic instructions.
 
 Install XCode:
 
-```
+```sh
 xcode-select --install
 ```
 
@@ -14,7 +14,7 @@ Install the [Homebrew](http://brew.sh/) package manager to install some dependen
 
 Install `cmake` to compile your code and the `sfml` dependency that EmptyEpsilon needs. You can also install `git` via `brew` if necessary.
 
-```
+```sh
 brew install cmake sfml
 ```
 
@@ -25,7 +25,7 @@ You can also compile or install pre-compiled SFML libraries yourself. See the SF
 
 Create a new directory named `emptyepsilon` where the game sources will be fetched, and download SeriousProton (game engine) and EmptyEpsilon (the actual game).
 
-```
+```sh
 mkdir -p emptyepsilon && cd emptyepsilon
 
 git clone git@github.com:daid/SeriousProton.git
@@ -34,7 +34,7 @@ git clone git@github.com:daid/EmptyEpsilon.git
 
 > **NOTE:** To get the source anonymously (if you don't have a GitHub account), use these two commands instead:
 > 
-> ```
+> ```sh
 > git clone https://github.com/daid/SeriousProton.git
 > git clone https://github.com/daid/EmptyEpsilon.git
 > ```
@@ -43,11 +43,11 @@ git clone git@github.com:daid/EmptyEpsilon.git
 
 Go to the `EmptyEpsilon` directory and compile the game.
 
-```
+```sh
 cd EmptyEpsilon
 mkdir _build
 cd _build
-cmake .. -DSERIOUS_PROTON_DIR=../../SeriousProton/
+cmake .. -DCMAKE_INSTALL_PREFIX=. -DSERIOUS_PROTON_DIR=../../SeriousProton/
 make && make install
 ```
 
@@ -55,13 +55,13 @@ make && make install
 
 Once it's built, you can open the game normally by double-clicking the app bundle, or by running it:
 
-```
+```sh
 EmptyEpsilon.app
 ```
 
 To output log information to a terminal window, run the executable within the bundle:
 
-```
+```sh
 EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon
 ```
 
@@ -71,12 +71,12 @@ Game assets, including models, scripts, and music, are stored within the bundle 
 
 ## Targeting a minimum OS X/macOS version (optional)
 
-To aid compatibility with specific older versions of OS X/macOS, use the `MACOSX_DEPLOYMENT_TARGET` environment variable to set a minimum Mac OS X/macOS target version. Setting this lower than 10.10 (EE's default since April 2020) might cause problems when compiling with newer versions of XCode, and SFML 2.2 onward does not support targeting OS X 10.6 and older.
+To aid compatibility with specific older versions of OS X/macOS, use the `MACOSX_DEPLOYMENT_TARGET` environment variable to set a minimum Mac OS X/macOS target version. Setting this lower than 10.15 (EE's default since may 2021) might cause problems when compiling with newer versions of XCode, and SFML 2.5 onward does not support targeting OS X 10.7 and older.
 
-You can also set this in EmptyEpsilon's `CMakeLists.txt`:
+You can also set this in EmptyEpsilon's `CMakeLists.txt`, around the top:
 
-```
-set(MACOSX_DEPLOYMENT_TARGET "10.7")
+```cmake
+set(ENV{MACOSX_DEPLOYMENT_TARGET} "11.0")
 ```
 
 ## Bundling dependencies (optional)
