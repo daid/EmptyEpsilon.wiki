@@ -79,7 +79,46 @@ You can also set this in EmptyEpsilon's `CMakeLists.txt`, around the top:
 set(ENV{MACOSX_DEPLOYMENT_TARGET} "11.0")
 ```
 
-## Bundling dependencies (optional)
+## DMG packaging
+Since may 2021, EE supports DMG packaging directly through CMake.
+
+### SFML
+To generate a DMG package, you *cannot use the sfml from homebrew!*.
+Relocatable packages requires Frameworks to be fixed up properly.
+
+[Download the official release](https://www.sfml-dev.org/files/SFML-2.5.1-macOS-clang.tar.gz) and extract it in a convenient location:
+```sh
+# Downloads and extracts SFML to the current directory (thereafter <SFML_PACKAGE_DIR>)
+curl -sSL https://www.sfml-dev.org/files/SFML-2.5.1-macOS-clang.tar.gz | tar xzf -
+```
+
+### Packaging
+It follows the standard setup, with a slight twist in the CMake build command to point towards the sfml frameworks:
+```sh
+SFML_PACKAGE_DIR=where/you/extracted/sfml/see/above
+
+# Get sources
+git clone https://github.com/daid/SeriousProton
+git clone https://github.com/daid/EmptyEpsilon
+
+# Configure
+cmake -G Ninja \
+  -DCMAKE_BUILD_TYPE:STRING=RelWithDebInfo \
+  -DCPACK_GENERATOR:STRING=DragNDrop \
+  -DSFML_ROOT:PATH=$SFML_PACKAGE_DIR/Frameworks \
+  -S EmptyEpsilon -B _build
+
+# Package
+cmake --build _build --target package --parallel
+```
+
+If all goes well, you should end up with a `EmptyEpsilon*.dmg` in `_build` that is shareable.
+
+## Legacy
+The content below is old, kept for posterity.
+Dive in at your own risk!
+
+### Bundling dependencies (optional)
 
 By using the above process, end users who try to run your app bundle builds must also install `sfml` in order to play. To avoid this, you can bundle the required dependencies using [`dylibbundler`](https://github.com/auriamg/macdylibbundler), which copies the libraries into the app bundle and updates the EmptyEpsilon executable within the bundle to link them.
 
@@ -87,7 +126,7 @@ You'll need to build `dylibbundler` from source to get the `--search-path` featu
 
 If you've followed the steps to build EmptyEpsilon, you already have everything you need to build `dylibbundler`:
 
-```
+```sh
 git clone https://github.com/auriamg/macdylibbundler.git
 cd macdylibbundler
 make && make install
@@ -95,7 +134,7 @@ make && make install
 
 Once `dylibbundler` is built and installed, go to the EmptyEpsilon build directory containing your newly built `EmptyEpsilon.app` bundle and run:
 
-```
+```sh
 dylibbundler \
   --overwrite-dir \
   --bundle-deps \
@@ -106,20 +145,20 @@ dylibbundler \
 
 This will output many warnings that you can disregard. The changes this makes to `EmptyEpsilon.app` will increase the bundle's size slightly but should allow you to run the app bundle on Macs that do not have SFML libraries installed.
 
-## Packaging into a DMG disk image (optional)
+### Packaging into a DMG disk image (optional)
 
 To compress the `EmptyEpsilon.app` bundle and other useful files (such as `script_reference.html`), you can build a disk image (DMG).
 
 Copy `EmptyEpsilon.app` and any other files you want on the image into a staging directory. For example, from the directory where you built EmptyEpsilon, you can run:
 
-```
+```sh
 mkdir _staging
 cp -r EmptyEpsilon.app script_reference.html _staging
 ```
 
 Then use `hdiutil` to create a temporary image using that directory as the source:
 
-```
+```sh
 hdiutil \
   create "/tmp/tmp.dmg" \
   -ov \
@@ -130,7 +169,7 @@ hdiutil \
 
 Finally, convert the image to a read-only distributible image:
 
-```
+```sh
 hdiutil \
   convert "/tmp/tmp.dmg" \
   -format UDZO \
