@@ -11,7 +11,7 @@ Official releases are build on Debian Stretch. And this has been tested on Debia
 Execute the following command in a terminal window to install the required tools to build:
 ```
 sudo apt-get update
-sudo apt-get install build-essential cmake python3-minimal mingw-w64 ninja-build p7zip-full
+sudo apt-get install build-essential cmake python3-minimal mingw-w64 ninja-build p7zip-full zip unzip
 ```
 
 Next, execute the following to get the required source code from github:
