@@ -31,7 +31,7 @@ Please only work on a single scenario at a time.
 
 # Adding main translations
 
-Main translations are copies of  https://github.com/daid/EmptyEpsilon/blob/master/resources/locale/en.po with different filenames.
+Main translations are copies of  https://github.com/daid/EmptyEpsilon/blob/master/resources/locale/main.en.po with different filenames.
 The main english translation file can be updated with the build target "update_locale". (`make update_locale`) Please do not update the english locale file in pull requests. This will be done directly on master.
 
 # Adding scenario translations
