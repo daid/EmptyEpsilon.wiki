@@ -1,9 +1,9 @@
-## Star fighters
-Small highly maneuvrable ships with little (extended) life support systems. Usually have small cones of fire as they use their mobility to track their targets. 
+## [[Star fighters]]
+Small highly maneuverable ships with little (extended) life support systems. Usually have small cones of fire as they use their mobility to track their targets. 
 
 * Shield sections: 1 (Although exceptions with 2 exist)
 
-### Interceptors 
+### Interceptors
 * Missile tubes: 0 
 * Crew: 1 - 2 
 
@@ -11,6 +11,7 @@ Small highly maneuvrable ships with little (extended) life support systems. Usua
 - Stealth
 - Scout
 - _Examples:_ MT52 Hornet, MU52 Hornet, MP52 Hornet (player), Fighter, Player Fighter (player), Strikeship, Striker (player), Adv. Striker
+
 ### Bomber
 * Missile tubes: 1 - 3 
 * Crew: 1 - 3 
@@ -25,7 +26,7 @@ Tubes in front, ZX: small turret phaser to back and sides.
 
 Tubes and beams in front. MK6 adds beam to back
 
-## Frigates
+## [[Frigates]]
 * Shield sections: 2+ 
 * Crew: 3 - 20 
 
@@ -48,6 +49,7 @@ Roles:
 - Sniper: Ranus U, Hathcock (player)
 - Strike craft: Stalker Q7 and R7
 - Gunship: Gunship, Adv. Gunship
+
 ### Light transport
 Small transport ships used for low volume / high value cargo. Fairly popular with smugglers. 
 
@@ -64,7 +66,7 @@ Small transport ships used for low volume / high value cargo. Fairly popular wit
 * Resupply ships
 - _Examples:_ Tug, Nautilus (player, mine layer)
 
-## Corvette
+## [[Corvette]]
 * Shield sections: 4+ 
 
 ### Destroyer
@@ -86,7 +88,7 @@ Heavily armed ships, little to no transport or science capabilities (think attac
 - Drone carrier
 
 
-## Dreadnaught
+## [[Dreadnaught]]
 * Shield sections: 6+
 * Crew: 250+
 
@@ -96,3 +98,10 @@ Heavily armed ships, little to no transport or science capabilities (think attac
 - ships with no propulsion (can only rotate). Jumps in to deal out the pain. Will probably have long range weapons. 
 
 - _Examples:_ Dreadnought, Battlestation, Ender (player), Odin
+
+## [[Exuari]]
+
+## [[Ktlitan]]
+
+## [[Classless]]
+
