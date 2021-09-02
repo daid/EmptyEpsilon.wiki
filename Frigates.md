@@ -1,3 +1,8 @@
+_This is a sub-page of [[Ship Classes]]_  
+
+***
+
+
 **Advanced Gunship**  
 ![](https://i.imgur.com/RNgYYuD.jpg)
 
