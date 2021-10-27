@@ -1,3 +1,5 @@
+⚠️ Before october 2021, the project used SFML. Be sure to check the [previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CmacOS/a5a206d52678a152a02b3132e6530af841ff6d46) if building for an older version.
+
 > NOTE: In macOS/OS X 10.14 (Mojave) and earlier, Windows binaries also perform well on macOS as both clients and server, including station transparency effects, when run with [Wine 4+](https://www.winehq.org/) (`brew cask install wine-stable` if Homebrew is installed). 
 > 
 > As of macOS 10.15 (Catalina), 32-bit applications are no longer supported. As of Feb. 2020, `wine` does not run on Catalina and `wine64` will not run EmptyEpsilon.
@@ -15,13 +17,10 @@ Install the [Homebrew](http://brew.sh/) package manager to install some dependen
 Install `cmake` to compile your code and the `sfml` dependency that EmptyEpsilon needs. You can also install `git` via `brew` if necessary.
 
 ```sh
-brew install cmake sfml
+brew install cmake sdl2
 ```
 
-You can also compile or install pre-compiled SFML libraries yourself. See the SFML documentation:
-
--   With cmake: https://www.sfml-dev.org/tutorials/2.5/compile-with-cmake.php
--   With XCode: https://www.sfml-dev.org/tutorials/2.5/start-osx.php
+You can also compile or install pre-compiled SDL2 libraries yourself, refer to the official documentation.
 
 Create a new directory named `emptyepsilon` where the game sources will be fetched, and download SeriousProton (game engine) and EmptyEpsilon (the actual game).
 
@@ -67,11 +66,11 @@ EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon
 
 Game assets, including models, scripts, and music, are stored within the bundle at `EmptyEpsilon.app/Contents/Resources/`. The [[Preferences file]] is saved to `~/.emptyepsilon/options.ini`.
 
-> **NOTE:** The compiled app still requires SFML libraries (ie. the Homebrew `sfml` package) to be installed locally. See the next section to add SFML to the app bundle.
+> **NOTE:** The compiled app still requires SDL2 libraries (ie. the Homebrew `sdl2` package) to be installed locally. See the next section to add SDL2 to the app bundle.
 
 ## Targeting a minimum OS X/macOS version (optional)
 
-To aid compatibility with specific older versions of OS X/macOS, use the `MACOSX_DEPLOYMENT_TARGET` environment variable to set a minimum Mac OS X/macOS target version. Setting this lower than 10.15 (EE's default since may 2021) might cause problems when compiling with newer versions of XCode, and SFML 2.5 onward does not support targeting OS X 10.7 and older.
+To aid compatibility with specific older versions of OS X/macOS, use the `MACOSX_DEPLOYMENT_TARGET` environment variable to set a minimum Mac OS X/macOS target version. Setting this lower than 10.15 (EE's default since may 2021) might cause problems when compiling with newer versions of XCode, and SDL2 does not support targeting OS X 10.5 and older.
 
 You can also set this in EmptyEpsilon's `CMakeLists.txt`, around the top:
 
@@ -82,20 +81,30 @@ set(ENV{MACOSX_DEPLOYMENT_TARGET} "11.0")
 ## DMG packaging
 Since may 2021, EE supports DMG packaging directly through CMake.
 
-### SFML
-To generate a DMG package, you *cannot use the sfml from homebrew!*.
+### SDL2
+To generate a DMG package, you *cannot use the sdl2 from homebrew!*.
 Relocatable packages requires Frameworks to be fixed up properly.
 
-[Download the official release](https://www.sfml-dev.org/files/SFML-2.5.1-macOS-clang.tar.gz) and extract it in a convenient location:
+[Download the official  DMG release](https://libsdl.org/download-2.0.php) and mount it in a convenient location.
 ```sh
-# Downloads and extracts SFML to the current directory (thereafter <SFML_PACKAGE_DIR>)
-curl -sSL https://www.sfml-dev.org/files/SFML-2.5.1-macOS-clang.tar.gz | tar xzf -
+export SDL2_VERSION=2.0.16
+hdiutil attach SDL2-${SDL2_VERSION}
+```
+
+Then, create a `sdl2-config.cmake` file which will target the framework
+```sh
+cat <<EOF > sdl2-config.cmake
+# By default, hdiutil will attach to `/Volumes/SDL2`
+set(_SDL2_mountpoint /Volumes/SDL2)
+find_library(SDL2_LIBRARIES SDL2 PATHS "${_SDL2_mountpoint}")
+find_path(SDL2_INCLUDE_DIRS SDL.h PATHS "${SDL2_LIBRARIES}" PATH_SUFFIXES Headers)
+EOF
 ```
 
 ### Packaging
-It follows the standard setup, with a slight twist in the CMake build command to point towards the sfml frameworks:
+It follows the standard setup, with a slight twist in the CMake build command to point towards the sdl2 frameworks:
 ```sh
-SFML_PACKAGE_DIR=where/you/extracted/sfml/see/above
+SDL2_CONFIG_DIR=where/you/created/sdl2-config/above
 
 # Get sources
 git clone https://github.com/daid/SeriousProton
@@ -105,7 +114,7 @@ git clone https://github.com/daid/EmptyEpsilon
 cmake -G Ninja \
   -DCMAKE_BUILD_TYPE:STRING=RelWithDebInfo \
   -DCPACK_GENERATOR:STRING=DragNDrop \
-  -DSFML_ROOT:PATH=$SFML_PACKAGE_DIR/Frameworks \
+  -DSDL2_DIR:PATH=$SDL2_CONFIG_DIR \
   -S EmptyEpsilon -B _build
 
 # Package
