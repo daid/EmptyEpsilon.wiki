@@ -2,15 +2,45 @@
 
 # Prerequisites
 * [Visual Studio](https://visualstudio.microsoft.com/) - The [Community Edition](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16) is free.
-* [CMake](https://cmake.org/download/)
-* [SFML](https://sfml-dev.org/) msvc binaries: Either the [32bit](https://www.sfml-dev.org/files/SFML-2.5.1-windows-vc15-32-bit.zip) or [64bit](https://www.sfml-dev.org/files/SFML-2.5.1-windows-vc15-64-bit.zip) variant (choose appropriately)
-  > Despite SFML's warning, the VS 2017 package works fine with VS 2019. You do *not* need to build from source.
+* [CMake](https://cmake.org/download/), at least 3.10.
+* [SDL2 VC development librairies](https://libsdl.org/release/SDL2-devel-2.0.16-VC.zip).
 * A flavor of git tool.
 
 # Configuring (once)
 ## Setup.
 Clone both `daid/EmptyEpsilon` and `daid/SeriousProton`.
-Extract the SFML archive somewhere.
+Extract the SDL2 archive somewhere.
+
+Create a `sdl2-config.cmake` at the root of where you extracted the SDL2 archive whith the following content:
+```cmake
+# Tweak these to fit your need.
+set(_SDL2_version 2.0.16)
+# Assumes the sdl2-config.cmake is located at the root
+# of where the development libraires were extracted:
+# - <root>/
+# | - sdl2-config.cmake
+# | - SDL2-2.0.16/
+#   | - (include, docs, lib...)
+#    
+set(_SDL2_prefix "`${CMAKE_CURRENT_LIST_DIR}/SDL2-${_SDL2_version}")
+
+set(flavor x86)
+if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+    set(flavor x64)
+endif()
+
+add_library(SDL2::SDL2main STATIC IMPORTED)
+set_target_properties(SDL2::SDL2main PROPERTIES
+    IMPORTED_LOCATION "`${_SDL2_prefix}/lib/`${flavor}/SDL2main.lib"
+)
+add_library(SDL2::SDL2 SHARED IMPORTED)
+set_target_properties(SDL2::SDL2 PROPERTIES
+    IMPORTED_LOCATION "`${_SDL2_prefix}/lib/`${flavor}/SDL2.dll"
+    IMPORTED_IMPLIB "`${_SDL2_prefix}/lib/`${flavor}/SDL2.lib"
+    INTERFACE_INCLUDE_DIRECTORIES "`${_SDL2_prefix}/include"
+)
+target_link_libraries(SDL2::SDL2 INTERFACE SDL2::SDL2main)
+```
 
 1. Run the CMake GUI (`cmake-gui`)
 2. Click `Browse source...` and browse to your cloned `daid/EmptyEpsilon`
@@ -20,9 +50,9 @@ Extract the SFML archive somewhere.
     * Type: `PATH`
     * Value: Browse to your cloned `daid/SeriousProton`
 5. Click `Add Entry...` (again):
-    * Name: `SFML_ROOT`
+    * Name: `SDL2_DIR`
     * Type: `PATH`
-    * Value: Browse to where you extracted the SFML zip.
+    * Value: Browse to where you created the `sdl2-config.cmake`file.
 6. Click `Configure`
     * Select your appropriate project versions and compiler arch. The defaults are a good choice.
 7. Click `Generate`
