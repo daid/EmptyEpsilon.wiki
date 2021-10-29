@@ -20,7 +20,7 @@ cp /etc/apk/repositories /sysroot/etc/apk/
 # Get trust keys (so we don't have to 'allow untrusted' each time)
 apk --root /sysroot --allow-untrusted add alpine-keys
 # Get development packages
-apk --root /sysroot add build-base sfml-dev mesa-dev
+apk --root /sysroot add build-base sdl2-dev freetype-dev
 ```
 
 ## Host compiler
@@ -36,28 +36,43 @@ apk add clang lld git cmake ninja llvm
 Now we need a CMake toolchain for our cross-compiler.
 Create a file `rpi2b.cmake` with the following contents:
 ```cmake
-set(CMAKE_SYSROOT /sysroot)
-set(CMAKE_SYSTEM_NAME Linux)
-set(CMAKE_SYSTEM_PROCESSOR armv7)
-set(CMAKE_CROSSCOMPILING ON)
-set(triple armv7-alpine-linux-musleabihf)
-
+# Pi-specific. Adapt to yours!
 # https://en.wikipedia.org/wiki/Raspberry_Pi#Specifications
+# Pi 2B: armv7
+# Pi 2B 1.2, 3*, 4: aarch64
+set(CMAKE_SYSTEM_PROCESSOR armv7)
+
 # Pi 2B: Cortex-a7
 # Pi 2B 1.2: Cortex-a53
 # Pi 3B(+): cortex-a53
-set(arch_flags "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard")
+set(pi_cpu "cortex-a7")
+
+# Pi 2B and up: neon-vfpv4
+set(pi_fpu "neon-vfpv4")
+
+# Common for all RPi versions.
+set(CMAKE_SYSROOT /sysroot)
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_CROSSCOMPILING ON)
 
 set(CMAKE_C_COMPILER clang)
-set(CMAKE_C_COMPILER_TARGET ${triple})
 set(CMAKE_CXX_COMPILER clang++)
+
+set(pi_flags "-mcpu=${pi_cpu} -mfpu=${pi_fpu} -mfloat-abi=hard")
+
+set(triple ${CMAKE_SYSTEM_PROCESSOR}-alpine-linux-musleabihf)
+set(CMAKE_C_COMPILER_TARGET ${triple})
 set(CMAKE_CXX_COMPILER_TARGET ${triple})
 
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${arch_flags}")
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${arch_flags}")
+set(CMAKE_C_FLAGS "${pi_flags}" CACHE STRING "")
+set(CMAKE_CXX_FLAGS "${pi_flags}" CACHE STRING "")
+set(CMAKE_EXE_LINKER_FLAGS "-fuse-ld=lld" CACHE STRING "")
+set(CMAKE_SHARED_LINKER_FLAGS "-fuse-ld=lld" CACHE STRING "")
 
-set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fuse-ld=lld")
-set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -fuse-ld=lld")
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
 ```
 
 # Building
@@ -70,11 +85,11 @@ git clone https://github.com/daid/EmptyEpsilon
 git clone https://github.com/daid/SeriousProton
 mkdir build_pi
 cd build_pi
-cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=path/to/rpib.cmake -DSERIOUS_PROTON_DIR=../SeriousProton -DCMAKE_BUILD_TYPE=Release ../EmptyEpsilon
-ninja EmptyEpsilon
+cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=path/to/rpib.cmake -DCPACK_GENERATOR=TGZ -DSERIOUS_PROTON_DIR=../SeriousProton -DCMAKE_BUILD_TYPE=Release ../EmptyEpsilon
+ninja package
 ```
 
-## Current build caveats (2021-02-22)
+## Current build caveats (2021-10-29)
 As of this writing there are a couple minor tweaks to be able to build with this setup:
   * in `EmptyEpsilon/src/hardware/serialDriver.cpp`, remove the `__THROW` on the functions somewhere around the top (it's a gcc extension)
 
@@ -97,7 +112,7 @@ dtparam=audio=on
 
 # 3D hardware acceleration
 dtoverlay=vc4-fkms-v3d
-gpu_mem=128
+gpu_mem=256
 
 # If you need this, ymmv:
 #disable_overscan=1
@@ -135,7 +150,7 @@ Install the necessary packages to run the game:
 ```sh
 # The following to run the game
 setup-xorg-base
-apk add mesa-dri-vc4 mesa-egl sfml alsa-utils alsaconf alsa-lib
+apk add mesa-dri-vc4 mesa-egl sdl2 alsa-utils alsaconf alsa-lib
 
 # This to copy the build over SSH
 apk add dropbear-scp
@@ -152,7 +167,7 @@ Remember the cross-compiler host?
 From it, you can scp the necessary files:
 ```sh
 # Assuming you're in the `build_pi` folder.
-scp -r EmptyEpsilon ../EmptyEpsilon/packs ../EmptyEpsilon/resources ../EmptyEpsilon/scripts eescreen@<pi_address>:
+cat EmptyEpsilon.tar.gz | ssh eescreen@<pi_address> tar xzf -
 ```
 
 ## Running the game
