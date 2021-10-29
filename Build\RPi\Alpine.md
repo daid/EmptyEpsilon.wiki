@@ -20,7 +20,7 @@ cp /etc/apk/repositories /sysroot/etc/apk/
 # Get trust keys (so we don't have to 'allow untrusted' each time)
 apk --root /sysroot --allow-untrusted add alpine-keys
 # Get development packages
-apk --root /sysroot add build-base sdl2-dev freetype-dev
+apk --root /sysroot add build-base sdl2-dev freetype-dev opus-dev
 ```
 
 ## Host compiler
@@ -29,7 +29,7 @@ First off download the necessary packages
 
 ```sh
 # Run as root
-apk add clang lld git cmake ninja llvm
+apk add clang lld git cmake ninja llvm pkgconf
 ```
 
 ## CMake toolchain
@@ -73,6 +73,11 @@ set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+
+# https://stackoverflow.com/a/9234452
+set(ENV{PKG_CONFIG_DIR} "")
+set(ENV{PKG_CONFIG_LIBDIR} "${CMAKE_SYSROOT}/usr/lib/pkgconfig:${CMAKE_SYSROOT}/usr/share/pkgconfig")
+set(ENV{PKG_CONFIG_SYSROOT_DIR} ${CMAKE_SYSROOT})
 ```
 
 # Building
@@ -85,7 +90,7 @@ git clone https://github.com/daid/EmptyEpsilon
 git clone https://github.com/daid/SeriousProton
 mkdir build_pi
 cd build_pi
-cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=path/to/rpib.cmake -DCPACK_GENERATOR=TGZ -DSERIOUS_PROTON_DIR=../SeriousProton -DCMAKE_BUILD_TYPE=Release ../EmptyEpsilon
+cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=path/to/rpib.cmake -DCPACK_GENERATOR=TGZ -DWITH_OPUS=system -DCMAKE_BUILD_TYPE=Release ../EmptyEpsilon
 ninja package
 ```
 
@@ -150,7 +155,7 @@ Install the necessary packages to run the game:
 ```sh
 # The following to run the game
 setup-xorg-base
-apk add mesa-dri-vc4 mesa-egl sdl2 alsa-utils alsaconf alsa-lib
+apk add mesa-dri-vc4 mesa-egl sdl2 alsa-utils alsaconf alsa-lib opus
 
 # This to copy the build over SSH
 apk add dropbear-scp
