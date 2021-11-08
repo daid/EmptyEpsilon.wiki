@@ -22,7 +22,7 @@ set(_SDL2_version 2.0.16)
 # | - SDL2-2.0.16/
 #   | - (include, docs, lib...)
 #    
-set(_SDL2_prefix "`${CMAKE_CURRENT_LIST_DIR}/SDL2-${_SDL2_version}")
+set(_SDL2_prefix "${CMAKE_CURRENT_LIST_DIR}/SDL2-${_SDL2_version}")
 
 set(flavor x86)
 if(CMAKE_SIZEOF_VOID_P EQUAL 8)
@@ -31,13 +31,13 @@ endif()
 
 add_library(SDL2::SDL2main STATIC IMPORTED)
 set_target_properties(SDL2::SDL2main PROPERTIES
-    IMPORTED_LOCATION "`${_SDL2_prefix}/lib/`${flavor}/SDL2main.lib"
+    IMPORTED_LOCATION "${_SDL2_prefix}/lib/${flavor}/SDL2main.lib"
 )
 add_library(SDL2::SDL2 SHARED IMPORTED)
 set_target_properties(SDL2::SDL2 PROPERTIES
-    IMPORTED_LOCATION "`${_SDL2_prefix}/lib/`${flavor}/SDL2.dll"
-    IMPORTED_IMPLIB "`${_SDL2_prefix}/lib/`${flavor}/SDL2.lib"
-    INTERFACE_INCLUDE_DIRECTORIES "`${_SDL2_prefix}/include"
+    IMPORTED_LOCATION "${_SDL2_prefix}/lib/${flavor}/SDL2.dll"
+    IMPORTED_IMPLIB "${_SDL2_prefix}/lib/${flavor}/SDL2.lib"
+    INTERFACE_INCLUDE_DIRECTORIES "${_SDL2_prefix}/include"
 )
 target_link_libraries(SDL2::SDL2 INTERFACE SDL2::SDL2main)
 ```
