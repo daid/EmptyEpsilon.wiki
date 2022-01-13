@@ -141,6 +141,34 @@ cmake --build _build --target package --parallel
 
 If all goes well, you should end up with a `EmptyEpsilon*.dmg` in `_build` that is shareable.
 
+### Troubleshooting
+
+If the build fails with an error about the freetype framework being missing:
+
+```
+CMake Error at /usr/local/Cellar/cmake/3.22.1/share/cmake/Modules/BundleUtilities.cmake:458 (message):
+  otool -l failed: 1
+
+  error: /Library/Developer/CommandLineTools/usr/bin/otool-classic: can't
+  open file: @rpath/../Frameworks/freetype.framework/Versions/A/freetype (No
+  such file or directory)
+```
+
+You may need to install it using homebrew, and also manually link it to a path being searched during the build:
+
+```sh
+brew install freetype
+ln -s /usr/local/lib/freetype.framework /Library/Frameworks/
+```
+
+If this still doesn't work, you may need to specify the homebrew path as a `CMAKE_PREFIX_PATH` when running the `cmake --build` command:
+
+```sh
+CMAKE_PREFIX_PATH=/usr/local/lib/freetype.framework cmake --build _build --target package --parallel
+```
+
+This might build the DMG, but the resulting app might still fail with a missing freetype library error, in which case ?? please help
+
 ## Legacy
 
 The content below is old, kept for posterity. Dive in at your own risk!
