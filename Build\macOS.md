@@ -1,4 +1,4 @@
-⚠️ Before october 2021, the project used SFML. Be sure to check the [previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CmacOS/a5a206d52678a152a02b3132e6530af841ff6d46) if building for an older version.
+⚠️ Before October 2021, the project used SFML. Be sure to check the [previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CmacOS/a5a206d52678a152a02b3132e6530af841ff6d46) if building for an older version.
 
 > NOTE: In macOS/OS X 10.14 (Mojave) and earlier, Windows binaries also perform well on macOS as both clients and server, including station transparency effects, when run with [Wine 4+](https://www.winehq.org/) (`brew cask install wine-stable` if Homebrew is installed). 
 > 
@@ -16,10 +16,10 @@ Install the [Homebrew](http://brew.sh/) package manager to install some dependen
 
 > **NOTE:** If you intend to build a DMG for distribution, *do not continue*. Use the instructions in the "DMG packaging" section instead.
 
-Install `cmake` and `ninja` to compile your code, and the `sdl2` dependency that EmptyEpsilon needs. You can also install `git` via `brew` if necessary.
+Install `cmake` to compile your code, and the `sdl2` dependency that EmptyEpsilon needs. You can also install `git` via `brew` if necessary.
 
 ```sh
-brew install cmake ninja sdl2
+brew install cmake sdl2
 ```
 
 You can also compile or install pre-compiled SDL2 libraries yourself, refer to the [official documentation](https://wiki.libsdl.org/Installation#macos).
@@ -82,7 +82,11 @@ set(ENV{MACOSX_DEPLOYMENT_TARGET} "11.0")
 
 ## DMG packaging
 
-Since may 2021, EE supports DMG packaging directly through CMake.
+Since May 2021, EE supports DMG packaging directly through CMake. This requires `cmake` and `ninja` to be installed, which you can do via homebrew:
+
+```sh
+brew install cmake ninja
+```
 
 ### SDL2
 
