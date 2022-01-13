@@ -16,10 +16,10 @@ Install the [Homebrew](http://brew.sh/) package manager to install some dependen
 
 > **NOTE:** If you intend to build a DMG for distribution, *do not continue*. Use the instructions in the "DMG packaging" section instead.
 
-Install `cmake` to compile your code and the `sdl2` dependency that EmptyEpsilon needs. You can also install `git` via `brew` if necessary.
+Install `cmake` and `ninja` to compile your code, and the `sdl2` dependency that EmptyEpsilon needs. You can also install `git` via `brew` if necessary.
 
 ```sh
-brew install cmake sdl2
+brew install cmake ninja sdl2
 ```
 
 You can also compile or install pre-compiled SDL2 libraries yourself, refer to the [official documentation](https://wiki.libsdl.org/Installation#macos).
