@@ -14,13 +14,15 @@ xcode-select --install
 
 Install the [Homebrew](http://brew.sh/) package manager to install some dependencies before compiling EmptyEpsilon.
 
-Install `cmake` to compile your code and the `sfml` dependency that EmptyEpsilon needs. You can also install `git` via `brew` if necessary.
+> **NOTE:** If you intend to build a DMG for distribution, *do not continue*. Use the instructions in the "DMG packaging" section instead.
+
+Install `cmake` to compile your code and the `sdl2` dependency that EmptyEpsilon needs. You can also install `git` via `brew` if necessary.
 
 ```sh
 brew install cmake sdl2
 ```
 
-You can also compile or install pre-compiled SDL2 libraries yourself, refer to the official documentation.
+You can also compile or install pre-compiled SDL2 libraries yourself, refer to the [official documentation](https://wiki.libsdl.org/Installation#macos).
 
 Create a new directory named `emptyepsilon` where the game sources will be fetched, and download SeriousProton (game engine) and EmptyEpsilon (the actual game).
 
@@ -79,19 +81,29 @@ set(ENV{MACOSX_DEPLOYMENT_TARGET} "11.0")
 ```
 
 ## DMG packaging
+
 Since may 2021, EE supports DMG packaging directly through CMake.
 
 ### SDL2
-To generate a DMG package, you *cannot use the sdl2 from homebrew!*.
-Relocatable packages requires Frameworks to be fixed up properly.
 
-[Download the official  DMG release](https://libsdl.org/download-2.0.php) and mount it in a convenient location.
+To generate a DMG package, you *cannot use the sdl2 from homebrew!*.
+Relocatable packages require Frameworks to be installed, which homebrew does not install.
+
+> **Note:** Frameworks and homebrew-installed libraries for SDL2 should not be installed simultaneously. However, brew's `sdl2` package might be installed as a dependency of other homebrew packages, particularly `ffmpeg`. If you have issues building EmptyEpsilon, you might need to remove all such homebrew package dependencies so you can remove the `sdl2` package.
+
+[Download the official DMG release](https://libsdl.org/download-2.0.php) and mount it in a convenient location. The SDL2 website has separate links for runtime binaries and development libraries, but the mac OS DMG images for each are identical.
+
+Run the following from the directory where you downloaded the SDL2 DMG:
+
 ```sh
-export SDL2_VERSION=2.0.16
-hdiutil attach SDL2-${SDL2_VERSION}
+export SDL2_VERSION=2.0.20
+hdiutil attach SDL2-${SDL2_VERSION}.dmg
 ```
 
-Then, create a `sdl2-config.cmake` file which will target the framework
+If your version of SDL2 isn't 2.0.20, change the value of `SDL2_VERSION` above to match.
+
+Next, create a `sdl2-config.cmake` file which targets the framework.
+
 ```sh
 cat <<EOF > sdl2-config.cmake
 # By default, hdiutil will attach to `/Volumes/SDL2`
@@ -102,7 +114,9 @@ EOF
 ```
 
 ### Packaging
-It follows the standard setup, with a slight twist in the CMake build command to point towards the sdl2 frameworks:
+
+Follow the standard setup process, but change the CMake build command to point toward the sdl2 frameworks, modifying the `SDL2_CONFIG_DIR` path below to point to the `sdl2-config.cmake` you created:
+
 ```sh
 SDL2_CONFIG_DIR=where/you/created/sdl2-config/above
 
@@ -124,8 +138,8 @@ cmake --build _build --target package --parallel
 If all goes well, you should end up with a `EmptyEpsilon*.dmg` in `_build` that is shareable.
 
 ## Legacy
-The content below is old, kept for posterity.
-Dive in at your own risk!
+
+The content below is old, kept for posterity. Dive in at your own risk!
 
 ### Bundling dependencies (optional)
 
