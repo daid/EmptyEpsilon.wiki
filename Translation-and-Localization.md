@@ -54,4 +54,5 @@ Depending on the scenario, it is sometimes more judicious to place the 1st part 
 
 Xansta's scenarios --> Translators can also copy and paste the common text "database" that Xansta sometimes uses in these scenarios (in DefenderHunter, 400 sentences to translate already exist in other scenarios), which saves a lot of time. 
 
-list of contexts:
+List of contexts:
+![](ftp.fmahora.fr/EE/trad1.jpg)
