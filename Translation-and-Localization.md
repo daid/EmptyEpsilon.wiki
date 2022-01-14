@@ -55,15 +55,10 @@ Depending on the scenario, it is sometimes more judicious to place the 1st part 
 Xansta's scenarios --> Translators can also copy and paste the common text "database" that Xansta sometimes uses in these scenarios (in DefenderHunter, 400 sentences to translate already exist in other scenarios), which saves a lot of time. 
 
 List of contexts:
-![fichier1](https://1fichier.com/?xalab0se9bpi75uwfvlz)
+
 https://1fichier.com/?xalab0se9bpi75uwfvlz
-[https://1fichier.com/?xalab0se9bpi75uwfvlz](file1)
-
 https://1fichier.com/?p5cajaagfmdhprn8ckt4
-
 https://1fichier.com/?ozipjh6np5nxjbz0pfba
-
 https://1fichier.com/?p7w50vzdbukzxgfmy5uk
-
 https://1fichier.com/?q4be49rb7hffiipa1doc
 
