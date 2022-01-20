@@ -36,3 +36,35 @@ To build a `.deb` package:
 ```
 ninja package
 ```
+
+### Additional Information
+Note: these instructions are user beware. I'm not a Linux expert and these could hose your system. Use at your own risk.  
+If you're running on an older operating system such as Ubuntu 18, you may need to upgrade your compiler:
+```
+sudo apt-get install gcc-8
+sudo apt-get install g++-8
+```
+when you issue the cmake command, use prefixes to direct cmake to the updated compiler:
+```
+CC=gcc-8 CXX=g++-8 cmake .. -G Ninja -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
+```
+You may also have to update your cmake to version 3.11. To check your cmake version:
+`cmake --version`
+To update your cmake, you first have to remove the previous version.
+`sudo apt remove --purge cmake`
+Then install 3.11 or later. These instructions are for 3.20.2. I replaced that with 3.11.0 on my machine because I did not know what the newer version might require.
+```
+sudo apt install build-essential libssl-dev
+wget https://github.com/Kitware/CMake/releases/download/v3.20.2/cmake-3.20.2.tar.gz
+tar -zxvf cmake-3.20.2.tar.gz
+cd cmake-3.20.2
+./bootstrap
+make 
+sudo make install 
+```
+I found that I also needed to make a soft link to the new cmake:
+```
+cd /usr/bin
+sudo ln -s /usr/local/bin/cmake cmake
+```
+...because cmake decided to go to /usr/local/bin instead of usr/bin
