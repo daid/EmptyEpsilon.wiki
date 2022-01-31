@@ -110,7 +110,7 @@ Next, create a `sdl2-config.cmake` file which targets the framework.
 
 ```sh
 cat <<EOF > sdl2-config.cmake
-# By default, hdiutil will attach to `/Volumes/SDL2`
+# By default, hdiutil will attach to /Volumes/SDL2
 set(_SDL2_mountpoint /Volumes/SDL2)
 find_library(SDL2_LIBRARIES SDL2 PATHS "${_SDL2_mountpoint}")
 find_path(SDL2_INCLUDE_DIRS SDL.h PATHS "${SDL2_LIBRARIES}" PATH_SUFFIXES Headers)
