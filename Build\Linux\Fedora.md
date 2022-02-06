@@ -1,4 +1,7 @@
+**Current as of 2022-02-06 on Fedora 35**
+
 Be sure to check [[Build]] for generic instructions.
+
 
 SDL2 (Current version) Builds:
 ```
