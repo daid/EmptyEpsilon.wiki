@@ -1,6 +1,11 @@
-**These instructions have not been tested in a long time and might not be up to date**
-
 Be sure to check [[Build]] for generic instructions.
+
+SDL2 (Current version) Builds:
+```
+dnf install SDL2_gfx-devel SDL2_image-devel SDL2_mixer-devel SDL2_ttf-devel SDL2-devel SDL2_net-devel
+```
+
+For Older Versions:  
 
 A compatible version of SFML is available in the main Fedora repositories. Pulling in the SFML-devel and GLU-devel packages seems to bring in the necessary dependencies:
 
