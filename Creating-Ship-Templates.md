@@ -166,7 +166,7 @@ Player ships also need rooms depicting the ship's interior, which are used on th
 
 ### Non-Player ships
 
-Find a template to base your new ship on. I usually go by the 3D model first since that's something you cannot change when you are creating a variant. You'll want to consider the size of what you're creating, too. Let's look at one of the commonest models, the Adder MK5.  
+Find a template to base your new ship on. I usually go by the 3D model since that's something you cannot change when you are creating a variant. You'll want to consider the size of what you're creating, too. Let's look at one of the commonest models, the Adder MK5.  
 ![Screen Shot 2022-02-23 at 4 41 30 PM](https://user-images.githubusercontent.com/35241832/155421840-36fb2768-2733-4f2b-9794-484fc068abcc.png)  
 You can find it in the shipTemplates_StarFighters.lua file. The first line of the definition has the model name:
 `template = ShipTemplate():setName("Adder MK5"):setLocaleName(_("Adder MK5")):setClass(_("Starfighter"), _("Gunship")):setModel("AdlerLongRangeScoutYellow")`
@@ -198,9 +198,86 @@ Notice that all the beam weapon parameters were required to be entered. I usuall
 | Parameter Position| Short comment name | Example Value | Description |
 |---|---|---|---|
 | 1 | Index  | 0    | Which beam. Starts numbering at zero |
-| 2 | Arc    | 20   | Beam coverage in degrees. 360 is full coverage |
-| 3 | Dir    | 0    | Direction the beam points. 0 is forward, 180 is behind |
-| 4 | Range  | 1000 | How far the beam reaches. 1000 is one unit |
-| 5 | Cycle  | 5.0  | How long the beam takes to recharge in seconds at 100% power |
-| 6 | Damage | 2.0  | How much damage the beam inflicts when it hits |
+| 2 | Arc    | 20   | Beam coverage in degrees. 360=full coverage |
+| 3 | Dir    | 0    | Beam facing direction. 0=forward, 180=back |
+| 4 | Range  | 1000 | How far the beam reaches. 1000=one unit |
+| 5 | Cycle  | 5.0  | Recharge time in seconds at 100% power |
+| 6 | Damage | 2.0  | How much damage the beam inflicts when it hits |  
 
+#### Missile Weapons  
+
+##### Number of missile tubes
+
+Use `setWeaponTubeCount(number_of_tubes)` to change the number of missile tubes. For example, to add two tubes to the Adder MK5's standard one tube would look like this:
+
+```
+local ship = CpuShip():setTemplate("Adder MK5")
+ship:setWeaponTubeCount(3)	--more (vs 1)
+```
+
+##### Missile Tube Facing Direction
+
+By default, a tube points in direction 0 or forward. Use `setWeaponTubeDirection(index,direction)` to change the direction a tube faces. For example, if we add two tubes to the Adder MK5's standard one tube and we want them to be slightly angle from pointing straight forward, we might do something like this:
+
+```
+local ship = CpuShip():setTemplate("Adder MK5")
+ship:setWeaponTubeCount(3)        --more (vs 1)
+ship:setWeaponTubeDirection(1, 5)
+ship:setWeaponTubeDirection(1,-5)
+```
+
+This example leaves the first tube (index 0) pointing straight forward, points the second tube 5 degrees to the right and the third tube 5 degrees to the left.
+
+Be sure to follow the model placement when you make your variant. The current Phobos templates run counter to the tube placement on the model. From model_data.lua for the AtlasHeavyFighter... model used by the Phobos:
+
+```
+-- Visual positions of the beams/missiletubes (blender: -X, Y, Z)
+model:addBeamPosition(2.4, 0.1, -0.25)
+model:addBeamPosition(2.4,-0.1, -0.25)
+model:addTubePosition(1, 0.4, 0)
+model:addTubePosition(1,-0.4, 0)
+model:addTubePosition(-1, 0, 0)
+```
+
+Notice that the first tube has a positive Y value and the second tube has a negative Y value. The following is the tube definitions for the Phobos T3 from shipTemplates_Frigates.lua:
+
+```
+template:setTubeDirection(0, -1)
+template:setTubeDirection(1,  1)
+```
+
+Notice that the negative value (-1) is defined for tube zero where the model places the tube on the positive side. Similarly, the positive value (1) is defined for the second tube which the model places on the negative side. This has the effect of having the missiles cross each other in front of the Phobos when they fire. You can see this when you board the Phobos M3P as a player, load up missiles and see the projected missile paths cross in front of the ship. I'm not sure if this is intentional or not, but I suggest you avoid the crossover effect and match the tube definition with the visual placement of the model.
+
+##### More Missiles
+
+The template defines how many missiles are loaded onto a ship. Use `setWeaponStorageMax(type, `amount)` and `setWeaponStorage(type, amount)` to change the default amount. For example, to give the Adder MK5 more HVLIs, you could do this:
+
+```
+local ship = CpuShip():setTemplate("Adder MK5")
+ship:setWeaponStorageMax("HVLI", 20)        --more (vs 4)
+ship:setWeaponStorage("HVLI", 20)
+```
+
+> _Note:_ The section says more missiles, but you can put fewer missiles on your variation using the same functions
+
+##### More Missile Types
+
+The template defines what kind of missiles a tube can shoot. By default a tube can shoot any kind of missile. So the simplest way to add a missile type to your variant is to add load those missiles on just like when you added more missiles of a type already in use on the base template:
+
+```
+local ship = CpuShip():setTemplate("Adder MK5")
+ship:setWeaponStorageMax("Homing", 4)        --more (vs 0)
+ship:setWeaponStorage("Homing", 4)
+```
+
+However, the template may restrict certain tubes to certain missile types or you may want your newly defined tubes to only shoot certain types of missiles. Why? The AI loads missiles in tubes in a particular order. By constraining a tube to a limited number of missile types, you can essentially change that order and get a mixture of missile types flying simultaneously. In the previous example, where we added homing missiles to the Adder MK5, those homing missiles would get loaded and fired first, then the HVLIs would get loaded and fired after the variant ran out of homing missiles. 
+
+To limit or expand the types of missiles a tube can fire, use `setWeaponTubeExclusiveFor(index, type)` or `weaponTubeAllowMissle(index, type)`. If you wanted your variant to fire two kinds of missiles simultaneously, you might, for example, define your variant this way:
+
+```
+local ship = CpuShip():setTemplate("Adder MK5")
+ship:setWeaponTubeCount(3)                  --more (vs 1)
+ship:setWeaponTubeExclusiveFor(0,"HVLI")
+ship:setWeaponStorageMax("Homing", 4)       --more (vs 0)
+ship:setWeaponStorage("Homing", 4)
+```
