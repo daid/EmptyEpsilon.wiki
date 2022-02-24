@@ -93,9 +93,9 @@ Each of these lines extends the template with a new feature.
 -   `template:setHull(100)` sets the ship's hull value.
 -   `template:setShields(200, 100, 200, 100)` sets the ship's shields. A ship's shields are arranged like equal-sized slices of a pie chart, with the first value representing the front shields and proceeding in clockwise order. For instance, in this example the ship has front, right, rear, and left shields, with stronger front and rear shields (200) than left and right shields (100). If a ship template has a single shield value, shields of ships with that template are reduced equally when attacked from any angle.
 -   `template:setSpeed(30, 3.5, 5)` sets the ship's impulse speed and maneuverability.
-    -   The first value (30) is the ship's maximum impulse speed.
-    -   The second value (3.5) is the ship's rotation rate.
-    -   The third value (5) is the ship's acceleration rate. (TODO: Define these rates better.)
+    -   The first value (30) is the ship's maximum impulse speed. 30 * 60 / 1000 = 1.8 units per minute as shown on Helm and in the Science database
+    -   The second value (3.5) is the ship's rotation rate in degrees per second.
+    -   The third value (5) is the ship's acceleration rate - how rapidly the ship changes between speeds.
 
 This gives us a minimally functional ship. If you'd like, you can save this ship template script file, load the game, enter a scenario, and enter the Game Master screen. You should be able to add an "NX-01 Initiative" Corvette to the scenario, give it orders, and watch it fly around.
 
@@ -159,23 +159,34 @@ template:setJumpDriveRange(5000, 100000)
 
 ### Creating Player Ships
 
-TODO
+All the same things apply when creating player ships as when creating non-player ships. There are additional things that player ships require. 
 
-Player ships also need rooms depicting the ship's interior, which are used on the engineering screen for repair crew management. Use the `addRoom`, `addRoomSystem` (to make rooms for a ship system), and `addDoor` functions to accomplish this.
+#### Required Template Entries for Player Ships
+
+One is the `setType("playership")` entry on the template.
+
+Player ships also need rooms depicting the ship's interior, which are used on the engineering screen for repair crew management. Use the `addRoom(horizontal coordinate, vertical coordinate, horizontal size, vertical size)`, `addRoomSystem(horizontal coordinate, vertical coordinate, horizontal size, vertical size, system name)` (to make rooms for a ship system), and `addDoor(horizontal coordinate, vertical coordinate, horizontal door)` functions to accomplish this.
 
 ![An illustration depicting the relationship between the addRoom, addRoomSystem, and addDoor ship template functions.](https://i.imgur.com/3MQDnCg.png)
 
+#### Optional Template Entries for Player Ships
+
+Player ships default to three repair crew. If you want a different number, you need to use `setRepairCrewCount(number)` on the template.  
+Most player ships are stronger than their non-player ship counterpart, it it exists. So you'll probably want to set the hull and the shields stronger if you're based off of a non-player ship template. Also, player ships can only support one or two shield arcs. Change the number of shields arcs if your base template has a different number. Player ships almost always have combat maneuver. If so, set the values using `setCombatManeuver(boost, strafe)`
+
 ## Creating a Variant Ship Template
 
-This section describes how to create a ship template on the fly in a scenario script without having to update any of the shipTemplate... files. This allows you to put "new" ships in the game without requiring all the clients to have identical copies of the shipTemplate... files.
+This section describes how to create a ship template on the fly in a scenario script without having to update any of the ship template files. This allows you to put "new" ships in the game without requiring all the clients to have identical copies of the ship template files.
 
 ### Non-Player ships
 
 Find a template to base your new ship on. I usually go by the 3D model since that's something you cannot change when you are creating a variant. You'll want to consider the size of what you're creating, too. Let's look at one of the commonest models, the Adder MK5.  
 ![Screen Shot 2022-02-23 at 4 41 30 PM](https://user-images.githubusercontent.com/35241832/155421840-36fb2768-2733-4f2b-9794-484fc068abcc.png)  
-You can find it in the shipTemplates_StarFighters.lua file. The first line of the definition has the model name:
+You can find it in the shipTemplates_StarFighters.lua file in the scripts folder. The first line of the definition has the model name:
 `template = ShipTemplate():setName("Adder MK5"):setLocaleName(_("Adder MK5")):setClass(_("Starfighter"), _("Gunship")):setModel("AdlerLongRangeScoutYellow")`
 ... AdlerLongRangeScoutYellow
+
+> _Note:_ The file name is accurate for release 2021.06.23. For subsequent releases the file was moved to the shipTemplates folder under the scripts folder and the name was changed to starFighters.lua
 
 To get the best from your variant design, it's a good idea to look at the model entry, too. You'll find it in the model_data.lua file. If you search for "AdlerLongRangeScoutYellow" you won't find it. That's because there are several model groups that vary only by color. Search for "AdlerLongRangeScout" instead. The lines we are particularly interested in are these:
 
@@ -187,7 +198,7 @@ model:addBeamPosition(1.8,-0.13, 0.03)
 model:addTubePosition(1.8, 0, 0.03)
 ```
 
-These tell us that the model assumes that beams and tubes will appear in a particular place when defined in a particular order. The non-3D screens (eg Helm, Weapons) rely heavily on the Y value. Zero represents the front, center of the ship. Notice that for the beams, the X and Z values are all the same. The first Y value is zero, the second Y value is positive and the third Y value is negative. If all of these values were zero or they were not defined, the beams would come out of the middle of the ship model. These Y values tell us that the first beam defined (index zero) will come out in the center, the second beam defined (index 1) will come out on the positive side of the ship (starboard, angle 5 to 45 would look good) and the third beam defined (index 2) will come out on the negative side of the ship (port, angle 315 to 35 or -5 to -45 would look good). So, when we define the direction of the beams, we should keep these beam positions in mind. The tube exit is in the same position as the first beam exit.
+These tell us that the model assumes that beams and tubes will appear in a particular place when defined in a particular order. The non-3D screens (eg Helm, Weapons) rely heavily on the Y value. Zero represents the front, center of the ship. Notice that for the beams, the X and Z values are all the same. The first Y value is zero, the second Y value is positive and the third Y value is negative. If all of these values were zero or they were not defined, the beams would come out of the middle of the ship model. These Y values tell us that the first beam defined (index zero) will come out in the center, the second beam defined (index 1) will come out on the positive side of the ship (starboard, angle 5 to 45 would look good) and the third beam defined (index 2) will come out on the negative side of the ship (port, angle 315 to 355 or -5 to -45 would look good). So, when we define the direction of the beams, we should keep these beam positions in mind. The tube exit is in the same position as the first beam exit.
 
 #### Beam Weapons
 
@@ -232,7 +243,8 @@ Change parameters on selected beam:
 Change selected beam (numbering starts at 1): 
 ![Screen Shot 2022-02-24 at 10 40 55 AM](https://user-images.githubusercontent.com/35241832/155568314-54ad03a3-0241-4b38-ab5f-89e30017bd54.png)  
 Watch the graphic change with the visual parameter changes: 
-![Screen Shot 2022-02-24 at 10 44 03 AM](https://user-images.githubusercontent.com/35241832/155568842-8ddd0ba0-5d18-4190-83dc-d9af506eb9d0.png)
+![Screen Shot 2022-02-24 at 10 44 03 AM](https://user-images.githubusercontent.com/35241832/155568842-8ddd0ba0-5d18-4190-83dc-d9af506eb9d0.png)  
+> _Note:_ Turrets are atypical for non-player ships. See the create player ship variant section for details
 
 #### Missile Weapons  
 
@@ -247,7 +259,7 @@ ship:setWeaponTubeCount(3)	--more (vs 1)
 
 ##### Missile Tube Facing Direction
 
-By default, a tube points in direction 0 or forward. Use `setWeaponTubeDirection(index,direction)` to change the direction a tube faces. For example, if we add two tubes to the Adder MK5's standard one tube and we want them to be slightly angle from pointing straight forward, we might do something like this:
+By default, a tube points in direction 0 or forward. Use `setWeaponTubeDirection(index,direction)` to change the direction a tube faces. For example, if we add two tubes to the Adder MK5's standard one tube and we want them to be slightly angled from pointing straight forward, we might do something like this:
 
 ```
 local ship = CpuShip():setTemplate("Adder MK5")
@@ -276,11 +288,15 @@ template:setTubeDirection(0, -1)
 template:setTubeDirection(1,  1)
 ```
 
-Notice that the negative value (-1) is defined for tube zero where the model places the tube on the positive side. Similarly, the positive value (1) is defined for the second tube which the model places on the negative side. This has the effect of having the missiles cross each other in front of the Phobos when they fire. You can see this when you board the Phobos M3P as a player on Weapons, load up missiles and see the projected missile paths cross in front of the ship. I'm not sure if this is intentional or not, but I suggest you avoid the crossover effect and match the tube definition with the visual placement of the model.
+> _Note:_ shipTemplates_Frigates.lua is accurate for release 2021.06.23 and before. Subsequent releases moved the ship template files into the shipTemplates folder under the scripts folder. The name was shortened to frigates.lua
+
+Notice that the negative value (-1) is defined for tube zero where the model places the tube on the positive side. Similarly, the positive value (1) is defined for the second tube which the model places on the negative side. This has the effect of having the missiles cross each other in front of the Phobos when they fire. You can see this when you board the Phobos M3P as a player on Weapons, load up missiles and see the projected missile paths cross in front of the ship.  
+![Screen Shot 2022-02-24 at 11 46 31 AM](https://user-images.githubusercontent.com/35241832/155579245-387cb652-afa5-4be3-82b0-854e0ca38c53.png)  
+I'm not sure if this is intentional or not, but I suggest you avoid the crossover effect and match the tube definition with the visual placement of the model.
 
 ##### More Missiles
 
-The template defines how many missiles are loaded onto a ship. Use `setWeaponStorageMax(type, `amount)` and `setWeaponStorage(type, amount)` to change the default amount. For example, to give the Adder MK5 more HVLIs, you could do this:
+The template defines how many missiles are loaded onto a ship. Use `setWeaponStorageMax(type, amount)` and `setWeaponStorage(type, amount)` to change the default amount. For example, to give the Adder MK5 more HVLIs, you could do this:
 
 ```
 local ship = CpuShip():setTemplate("Adder MK5")
@@ -292,7 +308,7 @@ ship:setWeaponStorage("HVLI", 20)
 
 ##### More Missile Types
 
-The template defines what kind of missiles a tube can shoot. By default a tube can shoot any kind of missile. So the simplest way to add a missile type to your variant is to add load those missiles on just like when you added more missiles of a type already in use on the base template:
+The template defines what kind of missiles a tube can shoot. By default a tube can shoot any kind of missile. So the simplest way to add a missile type to your variant is to add those missiles on just like when you added more missiles of a type already in use on the base template:
 
 ```
 local ship = CpuShip():setTemplate("Adder MK5")
@@ -300,7 +316,7 @@ ship:setWeaponStorageMax("Homing", 4)        --more (vs 0)
 ship:setWeaponStorage("Homing", 4)
 ```
 
-However, the template may restrict certain tubes to certain missile types or you may want your newly defined tubes to only shoot certain types of missiles. Why? The AI loads missiles in tubes in a particular order. By constraining a tube to a limited number of missile types, you can essentially change that order and get a mixture of missile types flying simultaneously. In the previous example, where we added homing missiles to the Adder MK5, those homing missiles would get loaded and fired first, then the HVLIs would get loaded and fired after the variant ran out of homing missiles. 
+However, the base template may restrict certain tubes to certain missile types or you may want your newly defined tubes to only shoot certain types of missiles. Why? The AI loads missiles in tubes in a particular order. By constraining a tube to a limited number of missile types, you can essentially change that order and get a mixture of missile types flying simultaneously. In the previous example, where we added homing missiles to the Adder MK5, those homing missiles would get loaded and fired first, then the HVLIs would get loaded and fired after the variant ran out of homing missiles. 
 
 To limit or expand the types of missiles a tube can fire, use `setWeaponTubeExclusiveFor(index, type)` or `weaponTubeAllowMissle(index, type)`. If you wanted your variant to fire two kinds of missiles simultaneously, you might, for example, define your variant this way:
 
@@ -318,7 +334,7 @@ Remember, when you change the number of tubes, the base template definitions sti
 
 ##### Different Missile Sizes
 
-The base template tube zero is defined to shoot small missiles. The default for tubes is to shoot medium sized missiles. Thus, in our previous example, we added two tubes to shoot medium sized homing missiles. Use `setTubeSize(index, size)` to change the size of missile a tube fires. Based on our previous example, if we wanted the new tubes to also shoot small missiles, we might define our variant like this:
+The Adder MK5 base template tube index zero is defined to shoot small missiles. The default for tubes is to shoot medium sized missiles. Thus, in our previous example, we added two tubes to shoot medium sized homing missiles. Use `setTubeSize(index, size)` to change the size of missile a tube fires. Based on our previous example, if we wanted the new tubes to also shoot small missiles, we might define our variant like this:
 
 ```
 local ship = CpuShip():setTemplate("Adder MK5")
@@ -330,14 +346,43 @@ ship:setWeaponStorageMax("Homing", 4)       --more (vs 0)
 ship:setWeaponStorage("Homing", 4)
 ```
 
-The three valid values for missile sizes are small, medium and large.
+The three valid values for missile sizes are small, medium and large. Small missiles fly twice as fast as medium sized missiles, but do half the damage. Large missiles fly twice as slow as medium sized missiles, but do twice the damage.
 
 ##### Different Tube Loading Time
 
-The base template defines one tube loading time for all tubes. Use `setTubeLoadTime(index, seconds)` to change a tube's load time. If you wanted to a tube to your Adder MK5 variant that shot medium sizes missiles instead of small sized missiles, but you wanted it to take longer to load, you might do something like this:
+The base template defines one tube loading time for all tubes. Use `setTubeLoadTime(index, seconds)` to change a tube's load time. If you wanted to add a tube to your Adder MK5 variant that shot medium sizes missiles instead of small sized missiles, but you wanted it to take longer to load, you might do something like this:
 
 ```
 local ship = CpuShip():setTemplate("Adder MK5")
 ship:setWeaponTubeCount(2)    --more (vs 1)
 ship:setTubeLoadTime(1, 20)   --longer (vs 15)
 ```
+
+#### Defensive Characteristics
+
+##### Hull
+
+Change the number of points the hull can take before the ship is destroyed via `setHullMax(number)` and `setHull(number)`
+
+##### Shields
+
+Change the number of points the hull can take via `setShieldsMax(number, number, number, ...)` and `setShields(number, number, number, ...)`. The number of numbers used determines the number of shield arcs the ship has.
+
+#### Engines and Speeds
+
+The base template defines three speeds in one function: `setSpeed(max impulse, rotate, acceleration)`. You can change each of these in your variation:  
+- `setImpulseMaxSpeed(number)`
+- `setRotationMaxSpeed(number)`
+- `setAcceleration(number)`
+
+##### Jump Drive
+
+You can add a jump drive to your variation. Use `setJumpDrive(true)` to enable the jump drive functionality on your variation. By default, the minimum jump range will be 5 units and the maximum jump range will be 50 units. If you want different values, use `setJumpDriveRange(min range, max range)`. For player ships, you'll want to consider using the `setJumpDriveCharge(charge value)` to match the maximum range.
+
+To disable a jump drive, use `setJumpDrive(false)`.
+
+##### Warp Drive
+
+You can add a warp drive to your variation. Use `setWarpDrive(true)` to enable the warp drive functionality on your variation. By default, warp drives giva a maximum speed of 1000. Set your warp drive top speed with `setWarpSpeed(number)`.
+
+To diable a warp drive, use `setWarpDrive(false)`
