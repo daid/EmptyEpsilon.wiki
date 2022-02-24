@@ -22,6 +22,8 @@ Each of these files are loaded by the base `shipTemplates.lua` file. Any modific
 >
 > Ships in the OLD file are deprecated and might be moved or removed in a future version. When making scenarios, avoid using ships in this file as they might not be available in future versions of EmptyEpsilon.
 
+> _Another Note:_ the described location and name of the ship template files is accurate for release 2021.06.23 and before. The subsequent releases reorganize and rename the ship template files into the shiptemplates folder under the scripts folder. The names have been shortened to remove the "shipTemplates_" part.
+
 ## Adding a ship template script file
 
 The easiest way to add new ship templates to EmptyEpsilon is to create a new ship template script file, then add that file to the `shipTemplates.lua` list.
