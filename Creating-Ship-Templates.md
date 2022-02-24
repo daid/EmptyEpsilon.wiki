@@ -164,4 +164,43 @@ Player ships also need rooms depicting the ship's interior, which are used on th
 
 ## Creating a Variant Ship Template
 
-TODO
+### Non-Player ships
+
+Find a template to base your new ship on. I usually go by the 3D model first since that's something you cannot change when you are creating a variant. You'll want to consider the size of what you're creating, too. Let's look at one of the commonest models, the Adder MK5.  
+![Screen Shot 2022-02-23 at 4 41 30 PM](https://user-images.githubusercontent.com/35241832/155421840-36fb2768-2733-4f2b-9794-484fc068abcc.png)  
+You can find it in the shipTemplates_StarFighters.lua file. The first line of the definition has the model name:
+`template = ShipTemplate():setName("Adder MK5"):setLocaleName(_("Adder MK5")):setClass(_("Starfighter"), _("Gunship")):setModel("AdlerLongRangeScoutYellow")`
+... AdlerLongRangeScoutYellow
+
+To get the best from your variant design, it's a good idea to look at the model entry, too. You'll find it in the model_data.lua file. If you search for "AdlerLongRangeScoutYellow" you won't find it. That's because there are several model groups that vary only by color. Search for "AdlerLongRangeScout" instead. The lines we are particularly interested in are these:
+
+```
+-- Visual positions of the beams/missiletubes (blender: -X, Y, Z)
+model:addBeamPosition(1.8, 0, 0.03)
+model:addBeamPosition(1.8, 0.13, 0.03)
+model:addBeamPosition(1.8,-0.13, 0.03)
+model:addTubePosition(1.8, 0, 0.03)
+```
+
+These tell us that the model assumes that beams and tubes will appear in a particular place when defined in a particular order. The non-3D screens (eg Helm, Weapons) rely heavily on the Y value. Zero represents the front, center of the ship. Notice that for the beams, the X and Z values are all the same. The first Y value is zero, the second Y value is positive and the third Y value is negative. If all of these values were zero or they were not defined, the beams would come out of the middle of the ship model. These numbers tell us that the first beam defined (index zero) will come out in the center, the second beam defined (index 1) will come out on the positive side of the ship (starboard, angle 5 to 45 would look good) and the third beam defined (index 2) will come out on the negative side of the ship (port, angle 315 to 35 or -5 to -45 would look good). So, when we define the direction of the beams, we should keep these beam positions in mind. The tube exit is in the same position as the first beam exit.
+
+#### Beam Weapons
+
+Let's modify the Adder MK5 to have a longer, narrower center beam.
+
+```
+local ship = CpuShip():setTemplate("Adder MK5")
+--             Index,  Arc, Dir, Range, Cycle, Damage
+ship:setBeamWeapon(0,   20,   0,  1000,   5.0, 2.0)	--narrower (vs 35) and longer (vs 800)
+```
+Before ![Screen Shot 2022-02-23 at 5 06 16 PM](https://user-images.githubusercontent.com/35241832/155424801-4e9a7b1a-269d-4d0c-ad0c-ab455b19ddbc.png) After ![Screen Shot 2022-02-23 at 5 06 56 PM](https://user-images.githubusercontent.com/35241832/155424839-7dc4eda5-7244-4f68-aaa8-a4a971104547.png)  
+Notice that all the beam weapon parameters were required to be entered. I usually have the original specifications nearby so I can reference the numbers and have an idea of what the results of my changes will be. I also like adding a comment out to the side noting the original value(s). The comment line preceding the setting of the beam weapon values helps me remember which values go in which slots:  
+| Parameter Position| Short comment name | Example Value | Description |
+|---|---|---|---|
+| 1 | Index  | 0    | Which beam. Starts numbering at zero |
+| 2 | Arc    | 20   | Beam coverage in degrees. 360 is full coverage |
+| 3 | Dir    | 0    | Direction the beam points. 0 is forward, 180 is behind |
+| 4 | Range  | 1000 | How far the beam reaches. 1000 is one unit |
+| 5 | Cycle  | 5.0  | How long the beam takes to recharge in seconds at 100% power |
+| 6 | Damage | 2.0  | How much damage the beam inflicts when it hits |
+
