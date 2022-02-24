@@ -164,6 +164,8 @@ Player ships also need rooms depicting the ship's interior, which are used on th
 
 ## Creating a Variant Ship Template
 
+This section describes how to create a ship template on the fly in a scenario script without having to update any of the shipTemplate... files. This allows you to put "new" ships in the game without requiring all the clients to have identical copies of the shipTemplate... files.
+
 ### Non-Player ships
 
 Find a template to base your new ship on. I usually go by the 3D model since that's something you cannot change when you are creating a variant. You'll want to consider the size of what you're creating, too. Let's look at one of the commonest models, the Adder MK5.  
@@ -182,7 +184,7 @@ model:addBeamPosition(1.8,-0.13, 0.03)
 model:addTubePosition(1.8, 0, 0.03)
 ```
 
-These tell us that the model assumes that beams and tubes will appear in a particular place when defined in a particular order. The non-3D screens (eg Helm, Weapons) rely heavily on the Y value. Zero represents the front, center of the ship. Notice that for the beams, the X and Z values are all the same. The first Y value is zero, the second Y value is positive and the third Y value is negative. If all of these values were zero or they were not defined, the beams would come out of the middle of the ship model. These numbers tell us that the first beam defined (index zero) will come out in the center, the second beam defined (index 1) will come out on the positive side of the ship (starboard, angle 5 to 45 would look good) and the third beam defined (index 2) will come out on the negative side of the ship (port, angle 315 to 35 or -5 to -45 would look good). So, when we define the direction of the beams, we should keep these beam positions in mind. The tube exit is in the same position as the first beam exit.
+These tell us that the model assumes that beams and tubes will appear in a particular place when defined in a particular order. The non-3D screens (eg Helm, Weapons) rely heavily on the Y value. Zero represents the front, center of the ship. Notice that for the beams, the X and Z values are all the same. The first Y value is zero, the second Y value is positive and the third Y value is negative. If all of these values were zero or they were not defined, the beams would come out of the middle of the ship model. These Y values tell us that the first beam defined (index zero) will come out in the center, the second beam defined (index 1) will come out on the positive side of the ship (starboard, angle 5 to 45 would look good) and the third beam defined (index 2) will come out on the negative side of the ship (port, angle 315 to 35 or -5 to -45 would look good). So, when we define the direction of the beams, we should keep these beam positions in mind. The tube exit is in the same position as the first beam exit.
 
 #### Beam Weapons
 
@@ -204,9 +206,34 @@ Notice that all the beam weapon parameters were required to be entered. I usuall
 | 5 | Cycle  | 5.0  | Recharge time in seconds at 100% power |
 | 6 | Damage | 2.0  | How much damage the beam inflicts when it hits |  
 
+It is useful to get visuals for the beams from the GM screen. I recommend the Empty Space scenario in this case.  
+Select the GM screen via the Game master button: ![Screen Shot 2022-02-24 at 9 54 48 AM](https://user-images.githubusercontent.com/35241832/155559862-22d6f1a5-0465-43ad-990f-654665044cc1.png)  
+Spawn your base template with the Create... button: ![Screen Shot 2022-02-24 at 9 56 49 AM](https://user-images.githubusercontent.com/35241832/155560190-5f0d6d75-b3f1-43d7-9799-9f6092a7a21d.png)  
+Choose template, scroll if necessary: ![Screen Shot 2022-02-24 at 10 01 12 AM](https://user-images.githubusercontent.com/35241832/155561242-987bc244-70a3-4d8b-9684-252531b29200.png)  
+Click in an open area to create an instance of your base template. After it's been created clicking the Cancel button to stop creating additional instances: 
+![Screen Shot 2022-02-24 at 10 13 58 AM](https://user-images.githubusercontent.com/35241832/155563386-e80be4ea-1450-48ba-ae4d-635765f878c1.png)  
+Select ship. I recommend a box drag: 
+![Screen Shot 2022-02-24 at 10 19 47 AM](https://user-images.githubusercontent.com/35241832/155564994-a1f9c7d1-1dd3-459e-b7a5-1ec067f3eac8.png)  
+Idle ship with the Idle button so that it does not move around: 
+![Screen Shot 2022-02-24 at 10 24 54 AM](https://user-images.githubusercontent.com/35241832/155565654-0c2b6331-6396-4fd0-923b-bfbfd653a4a9.png)  
+Tweak the ship with the Tweak button: 
+![Screen Shot 2022-02-24 at 10 24 08 AM](https://user-images.githubusercontent.com/35241832/155565783-f5ea070a-f411-46aa-b2cb-e8f4a8adcc71.png)  
+Chose the Base tweak options: 
+![Screen Shot 2022-02-24 at 10 28 35 AM](https://user-images.githubusercontent.com/35241832/155566527-247d2f29-7a9c-46aa-9326-8aca0498ceb0.png)  
+Set heading to 360 (0 = 360): 
+![Screen Shot 2022-02-24 at 10 29 08 AM](https://user-images.githubusercontent.com/35241832/155566692-8fe03e1d-e347-486e-a241-c5f703068496.png)  
+Choose the beams tweak options: 
+![Screen Shot 2022-02-24 at 10 34 48 AM](https://user-images.githubusercontent.com/35241832/155567518-c07cd0fb-afa9-4a26-bf96-2ef9eb4778c5.png)  
+Change parameters on selected beam: 
+![Screen Shot 2022-02-24 at 10 35 20 AM](https://user-images.githubusercontent.com/35241832/155568062-f50ded1f-d467-4b25-bbc7-a0ba4834f6c4.png)  
+Change selected beam (numbering starts at 1): 
+![Screen Shot 2022-02-24 at 10 40 55 AM](https://user-images.githubusercontent.com/35241832/155568314-54ad03a3-0241-4b38-ab5f-89e30017bd54.png)  
+Watch the graphic change with the visual parameter changes: 
+![Screen Shot 2022-02-24 at 10 44 03 AM](https://user-images.githubusercontent.com/35241832/155568842-8ddd0ba0-5d18-4190-83dc-d9af506eb9d0.png)
+
 #### Missile Weapons  
 
-##### Number of missile tubes
+##### Number of Missile Tubes
 
 Use `setWeaponTubeCount(number_of_tubes)` to change the number of missile tubes. For example, to add two tubes to the Adder MK5's standard one tube would look like this:
 
@@ -239,14 +266,14 @@ model:addTubePosition(1,-0.4, 0)
 model:addTubePosition(-1, 0, 0)
 ```
 
-Notice that the first tube has a positive Y value and the second tube has a negative Y value. The following is the tube definitions for the Phobos T3 from shipTemplates_Frigates.lua:
+Notice that the first tube has a positive Y value and the second tube has a negative Y value. The following lines are the tube definitions for the Phobos T3 from shipTemplates_Frigates.lua:
 
 ```
 template:setTubeDirection(0, -1)
 template:setTubeDirection(1,  1)
 ```
 
-Notice that the negative value (-1) is defined for tube zero where the model places the tube on the positive side. Similarly, the positive value (1) is defined for the second tube which the model places on the negative side. This has the effect of having the missiles cross each other in front of the Phobos when they fire. You can see this when you board the Phobos M3P as a player, load up missiles and see the projected missile paths cross in front of the ship. I'm not sure if this is intentional or not, but I suggest you avoid the crossover effect and match the tube definition with the visual placement of the model.
+Notice that the negative value (-1) is defined for tube zero where the model places the tube on the positive side. Similarly, the positive value (1) is defined for the second tube which the model places on the negative side. This has the effect of having the missiles cross each other in front of the Phobos when they fire. You can see this when you board the Phobos M3P as a player on Weapons, load up missiles and see the projected missile paths cross in front of the ship. I'm not sure if this is intentional or not, but I suggest you avoid the crossover effect and match the tube definition with the visual placement of the model.
 
 ##### More Missiles
 
@@ -277,7 +304,37 @@ To limit or expand the types of missiles a tube can fire, use `setWeaponTubeExcl
 ```
 local ship = CpuShip():setTemplate("Adder MK5")
 ship:setWeaponTubeCount(3)                  --more (vs 1)
-ship:setWeaponTubeExclusiveFor(0,"HVLI")
+ship:setWeaponTubeExclusiveFor(0,"HVLI")    --only HVLI (vs any)
 ship:setWeaponStorageMax("Homing", 4)       --more (vs 0)
 ship:setWeaponStorage("Homing", 4)
+```
+
+This example does not show the use of `weaponTubeAllowMissle(index, type)` but you might use that to allow a missile type for a tube that the base template currently restricts that type, or you may want a newly defined tube to shoot two and only two types of missiles while other tubes shoot other types of missiles. Those are the typical use cases for `weaponTubeAllowMissle(index, type)`. 
+
+Remember, when you change the number of tubes, the base template definitions still apply. You will need to change those definitions if you want your variant's tubes to behave differently.
+
+##### Different Missile Sizes
+
+The base template tube zero is defined to shoot small missiles. The default for tubes is to shoot medium sized missiles. Thus, in our previous example, we added two tubes to shoot medium sized homing missiles. Use `setTubeSize(index, size)` to change the size of missile a tube fires. Based on our previous example, if we wanted the new tubes to also shoot small missiles, we might define our variant like this:
+
+```
+local ship = CpuShip():setTemplate("Adder MK5")
+ship:setWeaponTubeCount(3)                  --more (vs 1)
+ship:setTubeSize(1, "small")
+ship:setTubeSize(2, "small")
+ship:setWeaponTubeExclusiveFor(0,"HVLI")    --only HVLI (vs any)
+ship:setWeaponStorageMax("Homing", 4)       --more (vs 0)
+ship:setWeaponStorage("Homing", 4)
+```
+
+The three valid values for missile sizes are small, medium and large.
+
+##### Different Tube Loading Time
+
+The base template defines one tube loading time for all tubes. Use `setTubeLoadTime(index, seconds)` to change a tube's load time. If you wanted to a tube to your Adder MK5 variant that shot medium sizes missiles instead of small sized missiles, but you wanted it to take longer to load, you might do something like this:
+
+```
+local ship = CpuShip():setTemplate("Adder MK5")
+ship:setWeaponTubeCount(2)    --more (vs 1)
+ship:setTubeLoadTime(1, 20)   --longer (vs 15)
 ```
