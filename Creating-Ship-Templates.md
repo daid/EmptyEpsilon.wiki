@@ -86,7 +86,8 @@ template:setSpeed(30, 3.5, 5)
 
 Each of these lines extends the template with a new feature.
 
--   `template:setRadarTrace("radar_dread.png")` sets the image that represents this ship on radar screens. This file should be in EmptyEpsilon's `resources` folder.
+-   `template:setRadarTrace("radar_dread.png")` sets the image that represents this ship on radar screens. This file should be in EmptyEpsilon's `resources` folder.  
+> _Note:_ This is true for release 2021.06.23 and before. The subsequent releases reorganize and rename the radar trace files to be in a sub-folder of resources. So, in this example, `template:setRadarTrace("radar/dread.png")` would be more accurate.
 -   `template:setHull(100)` sets the ship's hull value.
 -   `template:setShields(200, 100, 200, 100)` sets the ship's shields. A ship's shields are arranged like equal-sized slices of a pie chart, with the first value representing the front shields and proceeding in clockwise order. For instance, in this example the ship has front, right, rear, and left shields, with stronger front and rear shields (200) than left and right shields (100). If a ship template has a single shield value, shields of ships with that template are reduced equally when attacked from any angle.
 -   `template:setSpeed(30, 3.5, 5)` sets the ship's impulse speed and maneuverability.
