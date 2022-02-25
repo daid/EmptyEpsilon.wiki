@@ -438,7 +438,7 @@ ship:setWeaponStorageMax("Homing", 4)                --more (vs 0)
 ship:setWeaponStorage("Homing", 4)
 ship:setTubeLoadTime(1, 20)                          --longer (vs 15)
 ship:setTubeLoadTime(2, 20)                          --longer (vs 15)
---  The following lines are examples of how to add the variation to the science database
+--  The following lines are an example of how to add the variation to the science database
 local adder_mk2_db = queryScienceDatabase("Ships","Starfighter","Adder MK2")  
 if adder_mk2_db == nil then               --only add the database entry if it is not already present
     local starfighter_db = queryScienceDatabase("Ships","Starfighter")       --get starfighter db reference
