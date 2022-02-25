@@ -415,17 +415,17 @@ You have finely crafted your variation and you would like for it to become part 
 ```
 local ship = CpuShip():setTemplate("Adder MK5")
 ship:setTypeName("Adder MK2")
-ship:setRadarTrace("radar/exuari_fighter.png")       --change radar/ to radar_ for release 2021.06.23 and before
-ship:setShieldsMax(15)                               --weaker (vs 30)
+ship:setRadarTrace("radar/exuari_fighter.png")  --change radar/ to radar_ for release 2021.06.23 and before
+ship:setShieldsMax(15)                          --weaker (vs 30)
 ship:setShields(15)
-ship:setHullMax(30)                                  --weaker (vs 50)
+ship:setHullMax(30)                             --weaker (vs 50)
 ship:setHull(30)
-ship:setShortRangeRadarRange(6000)                   --longer (vs 5000)
-ship:setJumpDrive(true)                              --add jump drive
-ship:setJumpDriveRange(2500,25000)                   --shorter than typical 5000,50000
-ship:setImpulseMaxSpeed(90)                          --faster (vs 80)
-ship:setRotationMaxSpeed(25)                         --slower (vs 28)
-ship:setAcceleration(30)                             --faster (vs 25)
+ship:setShortRangeRadarRange(6000)              --longer (vs 5000)
+ship:setJumpDrive(true)                         --add jump drive
+ship:setJumpDriveRange(2500,25000)              --shorter than typical 5000,50000
+ship:setImpulseMaxSpeed(90)                     --faster (vs 80)
+ship:setRotationMaxSpeed(25)                    --slower (vs 28)
+ship:setAcceleration(30)                        --faster (vs 25)
 --             Index,  Arc, Dir, Range, Cycle, Damage
 ship:setBeamWeapon(0,   20,   0,  1000,   5.0, 2.0)  --narrower (vs 35) and longer (vs 800)
 ship:setWeaponTubeCount(3)	                     --more (vs 1)
@@ -439,13 +439,13 @@ ship:setWeaponStorage("Homing", 4)
 ship:setTubeLoadTime(1, 20)                          --longer (vs 15)
 ship:setTubeLoadTime(2, 20)                          --longer (vs 15)
 --  The following lines are examples of how to add the variation to the science database
-local adder_mk2_db = queryScienceDatabase("Ships","Starfighter","Adder MK2")  --check to see if database entry is already present
-if adder_mk2_db == nil then  --only add the database entry if it is not already present
-    local starfighter_db = queryScienceDatabase("Ships","Starfighter")       --get reference to the current starfighter database
-    starfighter_db:addEntry("Adder MK2")                                     --add entry for variation template Adder MK2
-    adder_mk2_db = queryScienceDatabase("Ships","Starfighter","Adder MK2")   --get reference to the new Adder MK2 database entry
-    local base_db = queryScienceDatabase("Ships","Starfighter","Adder MK5")  --the base template is the Adder MK5
-    --the next 4 lines adds a description to the science database
+local adder_mk2_db = queryScienceDatabase("Ships","Starfighter","Adder MK2")  
+if adder_mk2_db == nil then               --only add the database entry if it is not already present
+    local starfighter_db = queryScienceDatabase("Ships","Starfighter")       --get starfighter db reference
+    starfighter_db:addEntry("Adder MK2")                                     --add variation entry
+    adder_mk2_db = queryScienceDatabase("Ships","Starfighter","Adder MK2")   --get new variant db reference
+    local base_db = queryScienceDatabase("Ships","Starfighter","Adder MK5")  --get base template db reference
+    --the next 4 lines add a description to the science database
     adder_mk2_db:setLongDescription([[The Adder MK2 was the second in the Adder line. Now highly valued as an antique.
 
 The manufacturer was almost sued out of business due to the frail nature of these ships. The defensive systems were not strong enough 
@@ -454,21 +454,21 @@ for even the most basic of combat missions. Future iterations improved those at 
     adder_mk2_db:setKeyValue("Class",base_db:getKeyValue("Class"))          --set class from base
     adder_mk2_db:setKeyValue("Sub-class",base_db:getKeyValue("Sub-class"))  --set sub-class from base
     adder_mk2_db:setKeyValue("Size",base_db:getKeyValue("Size"))            --set size from base
-    adder_mk2_db:setKeyValue("Shield",string.format("%i",math.floor(ship:getShieldMax(0))))               --set shield strength
-    adder_mk2_db:setKeyValue("Hull",string.format("%i",math.floor(ship:getHullMax())))                    --set hull strength
+    adder_mk2_db:setKeyValue("Shield",string.format("%i",math.floor(ship:getShieldMax(0))))           --set shield strength
+    adder_mk2_db:setKeyValue("Hull",string.format("%i",math.floor(ship:getHullMax())))                  --set hull strength
     adder_mk2_db:setKeyValue("Move speed",string.format("%.1f u/min",ship:getImpulseMaxSpeed()*60/1000))  --set move speed
-    adder_mk2_db:setKeyValue("Turn speed",string.format("%.1f deg/sec",ship:getRotationMaxSpeed()))       --set turn speed
-    adder_mk2_db:setKeyValue("Jump range","2.5 - 25 u")                                                   --set jump range
+    adder_mk2_db:setKeyValue("Turn speed",string.format("%.1f deg/sec",ship:getRotationMaxSpeed()))     --set turn speed
+    adder_mk2_db:setKeyValue("Jump range","2.5 - 25 u")                                               --set jump range
     for bi=0,2 do  --loop through beam weapons
         local key = string.format("Beam weapon %.1f:%i",ship:getBeamWeaponDirection(bi),ship:getBeamWeaponArc(bi))     --set beam key
         local val = string.format("%.1f Dmg / %.1f sec",ship:getBeamWeaponDamage(bi),ship:getBeamWeaponCycleTime(bi))  --set beam val
-        adder_mk2_db:setKeyValue(key,val)  --set beam info
+        adder_mk2_db:setKeyValue(key,val)  --set beam info from recently prepared key and val variables
     end
-    adder_mk2_db:setKeyValue("Small Tube 0","15 Sec / HVLI")                 --set forward tube info
-    adder_mk2_db:setKeyValue("Small Tube 5","20 Sec / Homing, HVLI")                 --set right angled tube info
-    adder_mk2_db:setKeyValue("Small Tube -5","20 Sec / Homing, HVLI")                --set left angled tube info
-    adder_mk2_db:setKeyValue("Storage HVLI",4)                  --set HVLI storage count
-    adder_mk2_db:setKeyValue("Storage Homing",4)                --set homing storage count
-    adder_mk2_db:setModelDataName("AdlerLongRangeScoutYellow")  --set model
+    adder_mk2_db:setKeyValue("Small Tube 0","15 Sec / HVLI")           --set forward tube info
+    adder_mk2_db:setKeyValue("Small Tube 5","20 Sec / Homing, HVLI")   --set slight right angled tube info
+    adder_mk2_db:setKeyValue("Small Tube -5","20 Sec / Homing, HVLI")  --set slight left angled tube info
+    adder_mk2_db:setKeyValue("Storage HVLI",4)                         --set HVLI storage count
+    adder_mk2_db:setKeyValue("Storage Homing",4)                       --set homing storage count
+    adder_mk2_db:setModelDataName("AdlerLongRangeScoutYellow")         --set model
 end
 ```
