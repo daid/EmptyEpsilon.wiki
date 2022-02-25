@@ -383,7 +383,7 @@ To disable a jump drive, use `setJumpDrive(false)`.
 
 ##### Warp Drive
 
-You can add a warp drive to your variation. Use `setWarpDrive(true)` to enable the warp drive functionality on your variation. By default, warp drives give a maximum speed of 1000. Set your warp drive top speed with `setWarpSpeed(number)`.
+You can add a warp drive to your variation. Use `setWarpDrive(true)` to enable the warp drive functionality on your variation. By default, warp drives give a base speed of 1000. Set your warp drive speed with `setWarpSpeed(number)`.
 
 To disable a warp drive, use `setWarpDrive(false)`
 
