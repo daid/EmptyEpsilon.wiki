@@ -264,8 +264,8 @@ By default, a tube points in direction 0 or forward. Use `setWeaponTubeDirection
 ```
 local ship = CpuShip():setTemplate("Adder MK5")
 ship:setWeaponTubeCount(3)        --more (vs 1)
-ship:setWeaponTubeDirection(1, 5)
-ship:setWeaponTubeDirection(1,-5)
+ship:setWeaponTubeDirection(1,  5)
+ship:setWeaponTubeDirection(2, -5)
 ```
 
 This example leaves the first tube (index 0) pointing straight forward, points the second tube 5 degrees to the right and the third tube 5 degrees to the left.
@@ -385,4 +385,90 @@ To disable a jump drive, use `setJumpDrive(false)`.
 
 You can add a warp drive to your variation. Use `setWarpDrive(true)` to enable the warp drive functionality on your variation. By default, warp drives giva a maximum speed of 1000. Set your warp drive top speed with `setWarpSpeed(number)`.
 
-To diable a warp drive, use `setWarpDrive(false)`
+To disable a warp drive, use `setWarpDrive(false)`
+
+#### Short Range Sensors
+
+The default range for for short range radar is 5 units. You can change this with `setShortRangeRadarRange(number)`. This may alter how the ship behaves. If a player ship is friendly with the non-player ship, short range radar information is shared.
+
+#### Presentation
+
+When you've gone to the trouble to create a significantly different non-player ship, you may want your variation to be distinctive in ways other than through strictly performance characteristics. 
+
+##### Radar Trace
+
+Empty Epsilon uses the radar trace to depict the ship on Helm, Weapons, Science, Relay, etc. Change your variation's radar trace with `setRadarTrace(other radar trace filename)`. For example, to change the radar trace of the Adder MK5:
+
+```
+local ship = CpuShip():setTemplate("Adder MK5")
+ship:setRadarTrace("radar/exuari_fighter.png")    --different radar trace (vs fighter.png)
+```
+
+##### Alternate Type Name
+
+When the player scans your variation, it shows up as an Adder MK5. You can change that with `setTypeName(other type name)`. However, there won't be a science database entry to describe your variation unless you also make the changes discussed next...
+
+##### Science Database Entry
+
+You have finely crafted your variation and you would like for it to become part of the lore associated to your scenario. For this, you should consider adding your variation to the science database. I will make an example using the Adder MK5 as the base template with the things covered so far. This might be easier than going into details on all the science database commands. Hopefully, the comments explain what's going on.
+
+```
+local ship = CpuShip():setTemplate("Adder MK5")
+ship:setTypeName("Adder MK2")
+ship:setRadarTrace("radar/exuari_fighter.png")       --change radar/ to radar_ for release 2021.06.23 and before
+ship:setShieldsMax(15)                               --weaker (vs 30)
+ship:setShields(15)
+ship:setHullMax(30)                                  --weaker (vs 50)
+ship:setHull(30)
+ship:setShortRangeRadarRange(6000)                   --longer (vs 5000)
+ship:setJumpDrive(true)                              --add jump drive
+ship:setJumpDriveRange(2500,25000)                   --shorter than typical 5000,50000
+ship:setImpulseMaxSpeed(90)                          --faster (vs 80)
+ship:setRotationMaxSpeed(25)                         --slower (vs 28)
+ship:setAcceleration(30)                             --faster (vs 25)
+--             Index,  Arc, Dir, Range, Cycle, Damage
+ship:setBeamWeapon(0,   20,   0,  1000,   5.0, 2.0)  --narrower (vs 35) and longer (vs 800)
+ship:setWeaponTubeCount(3)	                     --more (vs 1)
+ship:setWeaponTubeDirection(1,  5)
+ship:setWeaponTubeDirection(2, -5)
+ship:setTubeSize(1, "small")
+ship:setTubeSize(2, "small")
+ship:setWeaponTubeExclusiveFor(0,"HVLI")             --only HVLI (vs any)
+ship:setWeaponStorageMax("Homing", 4)                --more (vs 0)
+ship:setWeaponStorage("Homing", 4)
+ship:setTubeLoadTime(1, 20)                          --longer (vs 15)
+ship:setTubeLoadTime(2, 20)                          --longer (vs 15)
+--  The following lines are examples of how to add the variation to the science database
+local adder_mk2_db = queryScienceDatabase("Ships","Starfighter","Adder MK2")  --check to see if database entry is already present
+if adder_mk2_db == nil then  --only add the database entry if it is not already present
+    local starfighter_db = queryScienceDatabase("Ships","Starfighter")       --get reference to the current starfighter database
+    starfighter_db:addEntry("Adder MK2")                                     --add entry for variation template Adder MK2
+    adder_mk2_db = queryScienceDatabase("Ships","Starfighter","Adder MK2")   --get reference to the new Adder MK2 database entry
+    local base_db = queryScienceDatabase("Ships","Starfighter","Adder MK5")  --the base template is the Adder MK5
+    --the next 4 lines adds a description to the science database
+    adder_mk2_db:setLongDescription([[The Adder MK2 was the second in the Adder line. Now highly valued as an antique.
+
+The manufacturer was almost sued out of business due to the frail nature of these ships. The defensive systems were not strong enough 
+for even the most basic of combat missions. Future iterations improved those at the price of speed and the homing missiles.]])
+    adder_mk2_db:setImage("radar/exuari_fighter.png")  --change radar/ to radar_ in release 2021.06.23 and before
+    adder_mk2_db:setKeyValue("Class",base_db:getKeyValue("Class"))          --set class from base
+    adder_mk2_db:setKeyValue("Sub-class",base_db:getKeyValue("Sub-class"))  --set sub-class from base
+    adder_mk2_db:setKeyValue("Size",base_db:getKeyValue("Size"))            --set size from base
+    adder_mk2_db:setKeyValue("Shield",string.format("%i",math.floor(ship:getShieldMax(0))))               --set shield strength
+    adder_mk2_db:setKeyValue("Hull",string.format("%i",math.floor(ship:getHullMax())))                    --set hull strength
+    adder_mk2_db:setKeyValue("Move speed",string.format("%.1f u/min",ship:getImpulseMaxSpeed()*60/1000))  --set move speed
+    adder_mk2_db:setKeyValue("Turn speed",string.format("%.1f deg/sec",ship:getRotationMaxSpeed()))       --set turn speed
+    adder_mk2_db:setKeyValue("Jump range","2.5 - 25 u")                                                   --set jump range
+    for bi=0,2 do  --loop through beam weapons
+        local key = string.format("Beam weapon %.1f:%i",ship:getBeamWeaponDirection(bi),ship:getBeamWeaponArc(bi))     --set beam key
+        local val = string.format("%.1f Dmg / %.1f sec",ship:getBeamWeaponDamage(bi),ship:getBeamWeaponCycleTime(bi))  --set beam val
+        adder_mk2_db:setKeyValue(key,val)  --set beam info
+    end
+    adder_mk2_db:setKeyValue("Small Tube 0","15 Sec / HVLI")                 --set forward tube info
+    adder_mk2_db:setKeyValue("Small Tube 5","20 Sec / Homing, HVLI")                 --set right angled tube info
+    adder_mk2_db:setKeyValue("Small Tube -5","20 Sec / Homing, HVLI")                --set left angled tube info
+    adder_mk2_db:setKeyValue("Storage HVLI",4)                  --set HVLI storage count
+    adder_mk2_db:setKeyValue("Storage Homing",4)                --set homing storage count
+    adder_mk2_db:setModelDataName("AdlerLongRangeScoutYellow")  --set model
+end
+```
