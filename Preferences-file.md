@@ -93,3 +93,9 @@ All settable hotkey and joystick options are written when EmptyEpsilon is closed
 These two engine parameters correspond to this in-game configuration:  
 ![Screen Shot 2022-03-27 at 10 08 00 AM](https://user-images.githubusercontent.com/35241832/160288093-b8faf8a4-8af0-4091-94a0-4a524285de80.png)
 
+## Graphical User Interface (GUI) options
+
+### Fonts
+If you want to use a different font, be sure it's in resources/gui/fonts
+- font_bold: Allows you to select the bold font used. default: `font_bold=gui/fonts/BigShouldersDisplay-ExtraBold.ttf`  
+- font_regular: Allows you to select the regular font used. default: `font_regular=gui/fonts/BigShouldersDisplay-SemiBold.ttf`
