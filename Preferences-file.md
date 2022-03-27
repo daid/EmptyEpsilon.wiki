@@ -36,6 +36,7 @@ All settable hotkey and joystick options are written when EmptyEpsilon is closed
 - fsaa: Enable full-screen anti-aliasing. A value of 2 or more represents the multiplier in use.
 - fullscreen: Enable fullscreen mode. If disabled, run in windowed mode.
 - ship_window_flags: Values for `ship_window_flags` are spacedust (1), headings (2), callsigns (4). Sum them to set more than one value. Example: `ship_window_caption=7` enables all three.
+- multimonitor: Enable or disable experimental multiple monitor support. Default is disabled. Set value to 1 to enable: `multimonitor=1`
 
 ## Interface settings
 
