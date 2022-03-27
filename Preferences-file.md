@@ -88,4 +88,8 @@ All settable hotkey and joystick options are written when EmptyEpsilon is closed
 - music_enabled: If the value is 0, disable background music. If the value is 1, enable music on this client. If the value is 2, enable music on this client only if it is the main screen.
 - music_volume: Percentage (from 0.00 to 100.00) of music volume.
 - sound_volume: Percentage (from 0.00 to 100.00) of sound volume.
+- engine_enabled: impulse engine sounds enabled or not and where they come from: 0 = disabled, 1 enabled, 2 enabled for main screen only.   
 - engine_volume: Percentage (from 0.00 to 100.00) of impulse engine sound volume
+These two engine parameters correspond to this in-game configuration:  
+![Screen Shot 2022-03-27 at 10 08 00 AM](https://user-images.githubusercontent.com/35241832/160288093-b8faf8a4-8af0-4091-94a0-4a524285de80.png)
+
