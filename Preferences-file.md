@@ -73,6 +73,7 @@ _Note:_ The science radar lock option in game sets both science_radar_lock and o
   - server_config_use_system_damage: Enabled/disabled
   - server_config_allow_main_screen_long_range_radar: Enabled/disabled
   - server_config_allow_main_screen_tactical_radar: Enabled/disabled  
+  - server_config_gm_control_code: Set a password for GM screen access
 
 ## Networking options
 
