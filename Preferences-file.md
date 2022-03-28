@@ -53,6 +53,7 @@ The interface options for the consoles that have a view of nearby space such as 
 - science_radar_lock
 - tactical_radar_lock
 - operations_radar_lock  
+- single_pilot_radar_lock  
 
 This setting corresponds to this portion of the in-game configuration option:  
 ![Screen Shot 2022-03-27 at 10 30 00 AM](https://user-images.githubusercontent.com/35241832/160293631-f754856d-6640-4e12-9a61-7c8b54ebf223.png)  
