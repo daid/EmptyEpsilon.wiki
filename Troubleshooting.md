@@ -33,6 +33,23 @@ This is just a warning; however, if there are issues with graphics quality, stab
 
 ## OS compatibility
 
+
+### Problems with multi-monitor setups when first starting the game on Linux
+
+If you try to start the game on Linux (confirmed on Ubuntu, but might be the same for other Linux distros), you might get an error message like this:
+
+```
+X Error of failed request:  BadMatch (invalid parameter attributes)
+  Major opcode of failed request:  139 (RANDR)
+  Minor opcode of failed request:  21 (RRSetCrtcConfig)
+  Serial number of failed request:  126
+  Current serial number in output stream:  126
+AL lib: (EE) alc_cleanup: 1 device not closed
+```
+
+If you are using more than one display, it helps to disable all of them except one (probably the internal display if you're on a laptop) and start the game once. After the first start, the game remembers whatever it needed to learn from your one monitor, and you can enable the other monitors again, the game just needs to be started one time with only one display. Setting the game to windowed mode is recommended so you can easily move it to your other monitor(s).
+
+
 ### "Symbol not found: chkstk_darwin" on macOS
 
 If this error appears when attempting to run on older versions of macOS:
