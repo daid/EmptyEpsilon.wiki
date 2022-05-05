@@ -10,6 +10,8 @@ For user-focused setup and gameplay instructions, see the [project website](http
 -   [[Internet Play]]
 -   [[Preferences file]]
 
+-   [[Android device list]]
+
 ### Playing the game
 
 -   Player stations
@@ -59,6 +61,5 @@ For user-focused setup and gameplay instructions, see the [project website](http
 -   [[Adding 3D Models]]
 -   [[Translation and Localization]]
 
-### [[Troubleshooting]]
-
--   [[Android device list]]
+### Troubleshooting
+-   [[Troubleshooting]]
