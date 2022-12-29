@@ -117,7 +117,7 @@ Relocatable packages require Frameworks, which homebrew does not install.
 
 ### Packaging
 
-Follow the [basic app build](#basic-app-build) process, but change the CMake build command to point toward the `sdl2` frameworks by modifying the `SDL2_CONFIG_DIR` path to point to the `sdl2-config.cmake` you created:
+Follow the [basic app target](#basic-app-target) process, but change the CMake build command to point toward the `sdl2` frameworks by modifying the `SDL2_CONFIG_DIR` path to point to the `sdl2-config.cmake` you created:
 
    ```sh
    SDL2_CONFIG_DIR=where/you/created/sdl2-config/above
