@@ -1,8 +1,29 @@
 Report any behaviors on Android devices here, including the Android version if possible.
 
-## Working with patch to disable radar blending
+## Known working devices
 
-Affected by [issue #758](https://github.com/daid/EmptyEpsilon/issues/758), but building with the [android-blend-workaround branch of oznogon/EmptyEpsilon](https://github.com/oznogon/EmptyEpsilon/tree/android-blend-workaround) works ([binary APK build](https://oznogon.com/ee/)).
+_As of the 2022-10-28 release_
+
+- Google Pixel 6a (Android 13)
+- Google Pixel 3a (Android 12)
+- Nokia 7.1 (Android 10)
+- OnePlus 6 (Android 10)
+- Amazon Fire HD 8 (2018; Android 9)
+- Nokia 6.1 (Android 9)
+- Google Nexus 4 (Android 8/Nitrogen OS ROM)
+- Samsung Galaxy S6 (Android 7)
+
+## Not known to work
+
+-   Galaxy Tab (1) 10.1 reported in #234
+
+## Deprecated content
+
+Older versions of EmptyEpsilon that used SFML instead of SDL2 required workarounds to render radars correctly. These sections refer to those workarounds, which should no longer be necessary.
+
+### Patch to disable radar blending
+
+Affected by [issue #758](https://github.com/daid/EmptyEpsilon/issues/758), but building with the [android-blend-workaround branch of oznogon/EmptyEpsilon](https://github.com/oznogon/EmptyEpsilon/tree/android-blend-workaround) worked.
 
 -   Nokia 7.1 (Android 10)
 -   Nokia 6.1 (Android 9)
@@ -13,7 +34,7 @@ Affected by #758, plus random missing font glyphs on the blend workaround branch
 
 -   Samsung Galaxy Note 10.1 Wi-Fi (SM-P600, 2014, Android 5.1.1)
 
-## Starts, but some stations are glitchy
+### Starts, but some stations are glitchy
 
 Affected by #758 plus glitching on the blend workaround branch:
 
@@ -26,6 +47,3 @@ Untested with the blend workaround:
 -   Huawei P10 (2017) reported in #499
 -   Nexus 5 (Android 6.0.1) reported in #393
 
-## Not known to work
-
--   Galaxy Tab (1) 10.1 reported in #234
