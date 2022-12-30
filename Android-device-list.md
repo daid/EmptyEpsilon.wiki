@@ -1,5 +1,7 @@
 Report any behaviors on Android devices here, including the Android version if possible.
 
+You can also [search for Android-related issues](https://github.com/daid/EmptyEpsilon/issues?q=is%3Aissue+android+).
+
 ## Known working devices
 
 _As of the 2022-10-28 release_
