@@ -97,7 +97,7 @@ For example, if you have `curl` installed and _httpserver_ enabled on port 8080,
 curl --data "PlayerSpaceship():setFaction('Human Navy'):setTemplate('Atlantis')" http://localhost:8080/exec.lua
 ```
 
-If you set the _startpaused_ option to `true`, run this to unpause the game:
+If you set the _startpaused_ option to `1` (the equivalent of true), run this to unpause the game:
 
 ```
 curl --data "unpauseGame()" http://localhost:8080/exec.lua
