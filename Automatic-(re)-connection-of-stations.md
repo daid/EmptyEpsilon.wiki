@@ -30,7 +30,7 @@ Auto connection is configured in `options.ini` using these fields:
   1. commsOnly (extras, labeled Comms)
   1. shipLog (extras, labeled Ship's Log)
 
- set to -1 for main screen
+ set to 65535 for main screen
 
 ### autocontrolmainscreen 
  set to 1 to allow controlling main screen (default is 0)
