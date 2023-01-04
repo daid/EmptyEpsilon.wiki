@@ -91,7 +91,7 @@ The easiest solution is to include at least one player ship in the scenario befo
 
 If you enable the [[httpserver option|HTTP-Server]] (using `httpserver=8080` in `options.ini` or on the command line), you can use an [[exec.lua API command|HTTP-Server#execlua]] to spawn a player ship.
 
-For example, if you have `curl` installed and _httpserver_ enabled on port 8080, you can spawn an Atlantis into the active scenario by running:
+For example, if you have `curl` installed and _httpserver_ enabled on port 8080, you can spawn an Atlantis into the active scenario by running from the server:
 
 ```
 curl --data "PlayerSpaceship():setFaction('Human Navy'):setTemplate('Atlantis')" http://localhost:8080/exec.lua
@@ -102,3 +102,5 @@ If you set the _startpaused_ option to `1` (the equivalent of true), run this to
 ```
 curl --data "unpauseGame()" http://localhost:8080/exec.lua
 ```
+
+> **Note:** Exposing the HTTP API port to the public internet is _not_ recommended and potentially dangerous.
