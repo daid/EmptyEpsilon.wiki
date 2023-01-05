@@ -25,7 +25,7 @@ See [Headless/Dedicated Server](Headless-Dedicated-Server) for running a dedicat
 
 ## Virtual Private Server
 
-You can also host a dedicated server with a graphical user interface, for example to host a game that uses the Game Master screen available only on the server. For instructions, see [[Internet Play\Setting up a VPS]].
+You can also host a dedicated server with a graphical user interface, for example to host a game that uses the Game Master screen available only on the server. For instructions, see [[Internet Play\Setting up a VPS host]].
 
 ## Proxy Servers
 
