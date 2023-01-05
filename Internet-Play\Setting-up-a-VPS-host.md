@@ -130,13 +130,13 @@ If you provided an SSH public key during server creation, you can login from any
    ```
 
    replacing `EmptyEpsilon` with whatever name you gave the server during creation, or a random hostname.
-   1. Download the EmptyEpsilon installation package. Run:
+1. Download the EmptyEpsilon installation package. Run:
 
-      ```
-      wget https://github.com/daid/EmptyEpsilon/releases/download/EE-2022.10.28/Linux_EmptyEpsilon_EE-2022.10.28.deb
-      ```
+   ```
+   wget https://github.com/daid/EmptyEpsilon/releases/download/EE-2022.10.28/Linux_EmptyEpsilon_EE-2022.10.28.deb
+   ```
 
-      replacing `2022.10.28` in both places with the EmptyEpsilon version number you want to download.
+   replacing `2022.10.28` in both places with the EmptyEpsilon version number you want to download.
 1. Install EmptyEpsilon and its dependencies. Run:
 
    ```
