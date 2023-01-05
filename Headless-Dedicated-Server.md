@@ -14,6 +14,8 @@ As with any EmptyEpsilon server, you must open port **35666** (TCP) on your fire
 
 EmptyEpsilon clients who can reach your system over the network should now be able to connect to your server.
 
+For a more detailed guide on setting up a headless host on a virtual private server, see [[Internet Play\Setting up a VPS host]].
+
 ## _headless_ option
 
 To run a scenario as a headless server, use the _headless_ option and set its value to one of the Lua scenario scripts in EmptyEpsilon's `scripts` directory.
