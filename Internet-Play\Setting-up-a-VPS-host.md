@@ -123,7 +123,7 @@ If you provided an SSH public key during server creation, you can login from any
      1. If prompted for a password, enter the root password from the server's "Overview" tab.
      1. Enter the root password if prompted.
 
-   After connecting, the server will output a welcome message and end with a prompt that looks liek this:
+   After connecting, the server will output a welcome message and end with a prompt that looks like:
 
    ```
    root@EmptyEpsilon:~#
