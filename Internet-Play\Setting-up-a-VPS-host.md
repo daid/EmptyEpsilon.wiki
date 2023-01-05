@@ -150,7 +150,7 @@ If you provided an SSH public key during server creation, you can login from any
    ```
    ufw allow 35666
    ```
-1. Run EmptyEpsilon. Run:
+1. Run EmptyEpsilon:
 
    ```
    EmptyEpsilon headless=scenario_10_empty.lua
