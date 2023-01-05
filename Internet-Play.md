@@ -23,6 +23,10 @@ If you enable port forwarding in your network and choose "Start Client", then "I
 
 See [Headless/Dedicated Server](Headless-Dedicated-Server) for running a dedicated server that doesn't require a graphical user interface. These can be run on cloud-based virtual machines (AWS, Google Compute, DigitalOcean, etc.) to make hosting games easier, since cloud-based servers don't require port forwarding.
 
+## Virtual Private Server
+
+You can also host a dedicated server with a graphical user interface, for example to host a game that uses the Game Master screen available only on the server. For instructions, see [[Internet Play\Setting up a VPS]].
+
 ## Proxy Servers
 
 [Proxy servers](Proxy-Server) are servers that simply pass game data back and forth between clients and an EmptyEpsilon server. A proxy server requires few server resources, can make connecting across firewalls easier, and can help scale EmptyEpsilon games up for a larger number of players. See the [Proxy Server](Proxy-Server) documentation for detailed instructions.
