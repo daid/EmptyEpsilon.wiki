@@ -47,16 +47,24 @@ An alternative to debug that could help find problems, but won't abruptly stop t
 
 ### Windows
 
-[[Windows build instructions|Build\Windows]]
+Build from source for a Windows target:
+
+- [[Windows|Build\Windows]]
+- [[Windows Subsystem for Linux|Build\Windows-on-WSL]]
+- [[Debian Linux|Build\Windows-on-Linux]]
 
 If builds fail with "Fatal error: Windows.h: No such file or directory", see [discord/gamesdk-and-dispatch issue #100](https://github.com/discord/gamesdk-and-dispatch/issues/100) for workarounds.
 
 ### Linux
 
-- For any debian based distribution: [[Build from sources Debian Linux|Build\Linux\Debian]] (This includes Debian, Ubuntu, and Raspbian for the Raspberry PI)
-- [[Fedora Linux Instructions|Build\Linux\Fedora]]
-- [[OpenSuSE Linux Instructions|Build\Linux\OpenSuSE]]
-- [[Nix/NixOS Instructions|Build\Linux\Nix]] for systems with [[Nix|https://nixos.org/nix]] (package manager) installed or for NixOS
+Build from source for a Linux target:
+
+- [[Debian Linux|Build\Linux\Debian]] for any Debian-based distribution, including Debian, Ubuntu, and Raspbian for the Raspberry Pi
+- [[Alpine Linux for Raspberry Pi|Build\RPi\Alpine]]
+- [[Alpine Linux (general)|Build\Alpine]]
+- [[Fedora Linux|Build\Linux\Fedora]]
+- [[OpenSuSE Linux|Build\Linux\OpenSuSE]]
+- [[Nix/NixOS|Build\Linux\Nix]] for systems with [[Nix|https://nixos.org/nix]] (package manager) installed or for NixOS
 
 ### Android
 
