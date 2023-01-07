@@ -50,6 +50,7 @@ An alternative to debug that could help find problems, but won't abruptly stop t
 Build from source for a Windows target:
 
 - [[Windows|Build\Windows]]
+- [[Windows using MSVC|Build\Windows-with-MSVC]]
 - [[Windows Subsystem for Linux|Build\Windows-on-WSL]]
 - [[Debian Linux|Build\Windows-on-Linux]]
 
