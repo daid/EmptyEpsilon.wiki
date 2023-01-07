@@ -34,7 +34,7 @@ git pull
 # Build the source:
 mkdir -p _build
 cd _build
-cmake .. -G Ninja -DCMAKE_MAKE_PROGRAM=ninja -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
+cmake .. -G Ninja -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
 ninja
 ```
 
