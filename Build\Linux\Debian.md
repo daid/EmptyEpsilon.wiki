@@ -1,4 +1,4 @@
-⚠️ Before october 2021, the project relied on SFML: Check [the previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CLinux%5CDebian/f8caf2ec64f3fc0e1635418f21a17c8da279f97b) if you're building for an older version.
+⚠️ Before October 2021, the project relied on SFML: Check [the previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CLinux%5CDebian/f8caf2ec64f3fc0e1635418f21a17c8da279f97b) if you're building for an older version.
 
 Be sure to check [[Build]] for generic instructions.
 
