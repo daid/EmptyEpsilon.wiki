@@ -1,36 +1,53 @@
-**Current as of 2022-02-06 on Fedora 35**
-
 Be sure to check [[Build]] for generic instructions.
 
+**Current as of 2023-01-07 on Fedora 37**
 
-SDL2 (Current version) Builds:
-```
-dnf install SDL2_gfx-devel SDL2_image-devel SDL2_mixer-devel SDL2_ttf-devel SDL2-devel SDL2_net-devel
-```
+⚠️ Before October 2021, the project relied on SFML. Check [the previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CLinux%5CFedora/9bf9d25da630157e5369de20bf96a52d30fea250) if you're building for an older version.
 
-For Older Versions:  
+## Requirements
 
-A compatible version of SFML is available in the main Fedora repositories. Pulling in the SFML-devel and GLU-devel packages seems to bring in the necessary dependencies:
+Install the prerequisite packages:
 
 ```
-dnf install SFML-devel mesa-libGLU-devel
+dnf install git gcc gcc-c++ cmake python3 ninja-build SDL2-devel SDL2_gfx-devel SDL2_image-devel SDL2_mixer-devel SDL2_ttf-devel SDL2_net-devel
 ```
 
-Otherwise, proceeding as above will work. It might also help to set additional variables (See "A Note About Version Numbers")
+Clone the repositories:
 
 ```
-mkdir -p emptyepsilon && cd emptyepsilon
+git clone https://github.com/daid/SeriousProton.git
+git clone https://github.com/daid/EmptyEpsilon.git
+```
 
-git clone git@github.com:daid/SeriousProton.git
-git clone git@github.com:daid/EmptyEpsilon.git
+## Build latest version
 
-cd EmptyEpsilon
+Update the repositories to the latest versions of the `master` branch:
 
+```
+cd SeriousProton
+git checkout master
+git pull
+cd ../EmptyEpsilon
+git checkout master
+git pull
+
+# Build the source:
 mkdir -p _build
 cd _build
-cmake .. -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/ -DCPACK_PACKAGE_VERSION="2016.05.07" -DCPACK_PACKAGE_VERSION_MAJOR=2016 -DCPACK_PACKAGE_VERSION_MINOR=05 -DCPACK_PACKAGE_VERSION_PATCH=07
-make
-sudo make install
+cmake .. -G Ninja -DCMAKE_MAKE_PROGRAM=ninja -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
+ninja
 ```
 
-(If setting these variables doesn't set the package version, see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798).)
+Create the `.deb` package by running `ninja package`.
+
+To build from a different git tag or ref, replace `master` in `git checkout master`.
+
+To set the EmptyEpsilon version, set the values of the `-DCPACK_PACKAGE_VERSION_MAJOR=2022 -DCPACK_PACKAGE_VERSION_MINOR=10 -DCPACK_PACKAGE_VERSION_PATCH=19` variables as described in the [[Build]] doc.
+
+## Troubleshooting
+
+If the `cmake` command fails with a message about Ninja support for `RPATH`, add the `-DCMAKE_BUILD_WITH_INSTALL_RPATH=true` flag:
+
+```
+cmake .. -G Ninja -DCMAKE_MAKE_PROGRAM=ninja -DCMAKE_BUILD_WITH_INSTALL_RPATH=true -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
+```
