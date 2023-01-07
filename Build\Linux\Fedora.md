@@ -21,7 +21,7 @@ git clone https://github.com/daid/EmptyEpsilon.git
 
 ## Build latest version
 
-Update the repositories to the latest versions of the `master` branch:
+Update the repositories to the latest versions of the `master` branch, then build the source:
 
 ```
 cd SeriousProton
