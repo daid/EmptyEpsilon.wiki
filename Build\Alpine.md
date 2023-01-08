@@ -2,6 +2,8 @@ Be sure to check [[Build]] for generic instructions.
 
 **Current as of 2023-01-07 on Alpine latest**
 
+Tested on an x64 device.
+
 ## Requirements
 
 Install the prerequisite packages:
