@@ -9,7 +9,7 @@ Be sure to check [[Build]] for generic instructions.
 Install the prerequisite packages:
 
 ```
-dnf install git gcc gcc-c++ cmake python3 ninja-build SDL2-devel SDL2_gfx-devel SDL2_image-devel SDL2_mixer-devel SDL2_ttf-devel SDL2_net-devel
+dnf install git gcc gcc-c++ cmake python3 ninja-build SDL2-devel SDL2_gfx-devel SDL2_image-devel SDL2_mixer-devel SDL2_ttf-devel SDL2_net-devel rpm-build
 ```
 
 Clone the repositories:
@@ -34,11 +34,13 @@ git pull
 # Build the source:
 mkdir -p _build
 cd _build
-cmake .. -G Ninja -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
+cmake .. -G Ninja -DCPACK_GENERATOR="RPM" -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
 ninja
 ```
 
-Create the `.deb` package by running `ninja package`.
+To create a `.rpm` package, run `ninja package`.
+
+To create a `.deb` package with `ninja package`, remove `-DCPACK_GENERATOR="RPM"` from the `cmake` line.
 
 To build from a different git tag or ref, replace `master` in `git checkout master`.
 
