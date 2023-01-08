@@ -6,7 +6,7 @@ Be sure to check [[Build]] for generic instructions.
 
 You can build and run EmptyEpsilon on a ChromeOS device if it supports the [Linux development environment](https://sites.google.com/a/chromium.org/dev/chromium-os/chrome-os-systems-supporting-linux). This includes devices using Intel, AMD, or ARM processors.
 
-If it does, then you mustu first [set up Linux on your ChromeOS device](https://support.google.com/chromebook/answer/9145439?hl=en):
+If it does, then you must first [set up Linux on your ChromeOS device](https://support.google.com/chromebook/answer/9145439?hl=en):
 
 1. Open the Settings app.
 1. Under the Advanced settings heading, select Developers.
@@ -21,7 +21,7 @@ Follow the instructions in [[Build\Linux\Debian]].
 
 ## Troubleshooting
 
-To use the ChromeOS device as an EmptyEpsilon server, you must [set up port forwarding](https://chromeos.dev/en/web-environment/port-forwarding) on the ChromeOS device.
+To use the ChromeOS device as an EmptyEpsilon server, you must [set up port forwarding](https://chromeos.dev/en/web-environment/port-forwarding) on it.
 
 1. Start the Linux development environment by opening the Terminal app and selecting `penguin`.
 1. Open the Settings app.
