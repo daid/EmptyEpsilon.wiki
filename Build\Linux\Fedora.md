@@ -38,7 +38,7 @@ cmake .. -G Ninja -DCPACK_GENERATOR="RPM" -DSERIOUS_PROTON_DIR=$PWD/../../Seriou
 ninja
 ```
 
-To create a `.rpm` package, run `ninja package`.
+To create a `.rpm` package, run `ninja package`. The resulting RPM requires the `freetype` and `SDL2` packages as dependencies.
 
 To create a `.deb` package with `ninja package`, remove `-DCPACK_GENERATOR="RPM"` from the `cmake` line.
 
