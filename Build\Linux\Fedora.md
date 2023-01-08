@@ -1,6 +1,6 @@
 Be sure to check [[Build]] for generic instructions.
 
-**Current as of 2023-01-07 on Fedora 37**
+**Current as of 2023-01-08 on Fedora 37**
 
 ⚠️ Before October 2021, the project relied on SFML. Check [the previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CLinux%5CFedora/9bf9d25da630157e5369de20bf96a52d30fea250) if you're building for an older version.
 
