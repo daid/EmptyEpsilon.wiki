@@ -2,7 +2,7 @@ Be sure to check [[Build]] for generic instructions.
 
 **Current as of 2023-01-07 on Alpine latest**
 
-Tested on an x64 device.
+Tested on an x64 device. For detailed instructions for building with Alpine on a Raspberry Pi, see [[Build\RPi\Alpine]].
 
 ## Requirements
 
