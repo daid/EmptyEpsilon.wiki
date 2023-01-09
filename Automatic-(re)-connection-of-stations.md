@@ -61,7 +61,7 @@ autoconnectship=solo;faction=Human Navy;callsign=Maverick;type=Atlantis
 
 autoconnects to the first Human Navy Atlantis with the callsign Maverick that the server reports to the client.
 
-## autoconnect_address
+### autoconnect_address
 
 Optionally sets the IP address to connect to. If omitted, the client searches for a server on the same network.
 
