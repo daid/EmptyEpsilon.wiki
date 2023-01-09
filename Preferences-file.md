@@ -41,7 +41,7 @@ All settable hotkey and joystick options are written when EmptyEpsilon is closed
 
 ## Interface settings
 
-- autoconnect, autocontrolmainscreen, autoconnectship: See [[Automatic (re) connection of stations]].
+- autoconnect, autocontrolmainscreen, autoconnectship, autoconnect_address: See [[Automatic (re) connection of stations]].
 - language: The preferred interface and scenario language. Defaults to `en` (English). Other options include cz, de, fr, it. More may be added as collaborators add translation files.
 - touchscreen: Enable touchscreen mode. See [[Touchscreens]] for details.
   - touchcalib: Enable use of a custom touchscreen calibration data file.
