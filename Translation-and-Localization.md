@@ -13,7 +13,7 @@ There are five major aspects that need to be worked on:
 EmptyEpsilon was not designed for translation or localization, and many parts still need to be updated.
 
 Most translation patches look like this:
-https://github.com/daid/EmptyEpsilon/commit/90fbe46dcf9256b7267bfc3e32a6911a53fe5000
+https://github.com/daid/EmptyEpsilon/pull/1732/commits/3bfbc7deb2f720a677d85f232a9605ba8e95b563
 
 The `tr()` function is added around static strings in the code so they can be translated. The function can be used with either one or two parameters.
 
@@ -25,13 +25,13 @@ Pull requests to add translation contexts are welcome, but try to make small cha
 
 To update common Lua-language content shared across scenarios and game features, such as ship templates, science database, and main comms scripts, use the `_()` function.
 
-Just like the `tr()` function in C++, the `_()` function in Lua can accept either one or two parameters, with the first parameter in two-parameter usage providing the context.
+Just like the `tr()` function in C++, the `_()` function in Lua can accept either one or two parameters, with the first parameter in two-parameter usage providing the context. ([Example](https://github.com/daid/EmptyEpsilon/pull/1396/files))
 
 Some strings that replace a part of the content with a dynamic value might require the `string.format()` function instead of simple string concatenation (`"" .. ""`). Take care when adding or translating strings that use the `string.format()` function, because the replacement value might unexpectedly change the translation context.
 
 ## Updating scenarios to allow for translations
 
-Like shared Lua code, Lua-language scenarios use `_()` function calls to provide translation contexts. However, scenarios often contain more `string.format()` functions than shared Lua scripts.
+Like shared Lua code, Lua-language scenarios use `_()` function calls to provide translation contexts. However, scenarios often contain more `string.format()` functions than shared Lua scripts. ([Example](https://github.com/daid/EmptyEpsilon/pull/1705/files))
 
 To reduce the burden of maintenance, please work on only a single scenario at a time and per pull request.
 
@@ -41,11 +41,11 @@ Translations of the EmptyEpsilon interface and non-scenario game text are stored
 
 After someone changes or adds a feature in the EmptyEpsilon user interface involving a string, the game's main English translation file must be updated first. Copies can then be made for other language translations to update.
 
-To update the main English translation file, run the Makefile target "update_locale" (`make update_locale`). However, please do not update the main English locale file in pull requests. This will be done by a project maintainer directly on the `master` branch. ([Example commit](https://github.com/daid/EmptyEpsilon/commit/8b6ed3a796a5277f0f71b95ee11ff3e5c83aad0c))
+To update the main English translation file, run the Makefile target "update_locale" (`make update_locale`). However, please do not update the main English locale file in pull requests. This will be done by a project maintainer directly on the `master` branch. ([Example](https://github.com/daid/EmptyEpsilon/commit/8b6ed3a796a5277f0f71b95ee11ff3e5c83aad0c))
 
 ## Adding translations of shared Lua script and scenario text
 
-Each scenario file, including the tutorials, and shared Lua script file should also have a corresponding `.po` translation file in the `scripts/locale` directory. For example, the translation file for `scripts/scenario_01_waves.lua` is located at `scripts/locale/scenario_01_waves.fr.po`.
+Each scenario file, including the tutorials, and shared Lua script file should also have a corresponding `.po` translation file in the `scripts/locale` directory. For example, the French translation file for [`scripts/scenario_03_waves.lua`](https://github.com/aBlueShadow/EmptyEpsilon/blob/master/scripts/scenario_03_waves.lua) is located at [`scripts/locale/scenario_03_waves.fr.po`](https://github.com/aBlueShadow/EmptyEpsilon/blob/master/scripts/locale/scenario_03_waves.fr.po).
 
 While EmptyEpsilon loads translations automatically if present, no script generates the initial translation file.
 
@@ -66,11 +66,11 @@ In a translation context, there are two distinct components separated by a dash 
 1. The place where the text to be translated is found in the game, such as the `shipLog`, `science`, `comms`, etc. This sometimes helps to indicate that the available space for text is limited, such as for `button`, `Tab`, and `msgMainscreen` text. For example, French translations often result in longer text than the original English, so this context helps French translators use more concise or abbreviated text.
 2. Contextualizing the text in the scenario's plot, which allows translators to better understand the text's meaning and avoid off-topic or mistaken translations of expressions with no equivalent in the translated language. This particularly helps translators who do not know the scenario well.
 
-In translation software like Poedit, translators can sort by context. Depending on the scenario, it is sometimes more judicious to reorder these components for sorting.
+In translation software like Poedit, translators can sort by context. Depending on the scenario, it is sometimes more judicious to reorder these components for sorting. ([Example](https://github.com/daid/EmptyEpsilon/commit/8dfd7767ad62447ac38d8f6abb48c7e4d4f05fea))
 
 ### Reusing common text in scenarios
 
-To save time when translating scenarios authored by [@Xansta](https://github.com/Xansta), translators can also copy and paste from the common text "database" that Xansta sometimes uses in these scenarios. For example, in DefenderHunter, 400 translatable sentences are used in other scenarios.
+To save time when translating scenarios authored by [@Xansta](https://github.com/Xansta), translators can also copy and paste from the common text "database" that Xansta sometimes uses in these scenarios. For example, in [`scenario_55_defenderHunter.lua`](https://github.com/daid/EmptyEpsilon/blob/master/scripts/scenario_55_defenderHunter.lua), 400 translatable strings are also used in other scenarios.
 
 ## List of contexts
 
