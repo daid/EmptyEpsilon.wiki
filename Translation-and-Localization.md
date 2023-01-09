@@ -1,68 +1,87 @@
-This page documents the ongoing effort of setting up EmptyEpsilon for different languages.
+This page documents the ongoing effort of facilitating the translation of EmptyEpsilon for different languages.
 
-There are 5 major aspects that need to be worked on:
+There are five major aspects that need to be worked on:
 
 1. Updating the C++ code to allow for translations
-2. Updating the shared lua code to allow for translations
+2. Updating shared Lua code to allow for translations
 3. Updating scenarios to allow for translations
-4. Adding main translations
-5. Adding scenario translations
+4. Adding translations of game text
+5. Adding translations of shared Lua script and scenario text
 
-# Updating the C++ code to allow for translations
-The code was originally not written to account for translations. This means many parts still need to be updated to allow for translations.
+## Updating the C++ code to allow for translations
 
-Most patches will look like this:
+EmptyEpsilon was not designed for translation or localization, and many parts still need to be updated.
+
+Most translation patches look like this:
 https://github.com/daid/EmptyEpsilon/commit/90fbe46dcf9256b7267bfc3e32a6911a53fe5000
 
-Where the `tr()` function is put around static strings in the code so they can be translated. The function has 2 forms, with 1 or with 2 parameters. The one with two parameters is to give the string context. For example translating the string "Both" can be hard without context. But with the context "jump/warp" it indicates that this is about jump/warp selection.
+The `tr()` function is added around static strings in the code so they can be translated. The function can be used with either one or two parameters.
 
-Pull requests are welcome. But try to do small sections at once. As mistakes might happen, and some parts will require more complex changes to properly setup formatting instead of adding parts of strings together to make a whole.
+Using `tr()` with two parameters provides context for the string in the first parameter. This context can help clarify the string's translation. For example, translating the string "Both" can be difficult without context, but the context "jump/warp" indicates that this is about jump/warp selection, which helps translators use the correct word for their language.
 
-# Updating the shared lua code to allow for translations
+Pull requests to add translation contexts are welcome, but try to make small changes in order to make reviews easier and avoid introducing bugs. Some updates are more complex than simply combining translation contexts or strings and require more complex changes to properly format or implement.
 
-The lua ship templates, science database and main comms scripts can simply be updated. In lua the `_()` function will handle translation. Just like the `tr()` function in C++ a single parameter marks that string for translation, and two parameters will setup the first parameter as context.
-Some places might need the `string.format()` function instead of string concatenation (`"" .. ""`)
+## Updating shared Lua code to allow for translations
 
-# Updating scenarios to allow for translations
+To update common Lua-language content shared across scenarios and game features, such as ship templates, science database, and main comms scripts, use the `_()` function.
 
-Same as the previous item. Just need `_()` function calls. However, this will be a lot of work, as there are many strings that need to be updated to use the `string.format()` function.
+Just like the `tr()` function in C++, the `_()` function in Lua can accept either one or two parameters, with the first parameter in two-parameter usage providing the context.
 
-Please only work on a single scenario at a time.
+Some strings that replace a part of the content with a dynamic value might require the `string.format()` function instead of simple string concatenation (`"" .. ""`). Take care when adding or translating strings that use the `string.format()` function, because the replacement value might unexpectedly change the translation context.
 
-# Adding main translations
+## Updating scenarios to allow for translations
 
-Main translations are copies of  https://github.com/daid/EmptyEpsilon/blob/master/resources/locale/main.en.po with different filenames.
-The main english translation file can be updated with the build target "update_locale". (`make update_locale`) Please do not update the english locale file in pull requests. This will be done directly on master.
+Like shared Lua code, Lua-language scenarios use `_()` function calls to provide translation contexts. However, scenarios often contain more `string.format()` functions than shared Lua scripts.
 
-# Adding scenario translations
+To reduce the burden of maintenance, please work on only a single scenario at a time and per pull request.
 
-Scenario translations will be kept next to the scenario script.
-For example, `scenario_01_waves.lua` will have a translation file `locale/scenario_01_waves.fr.po`. Currently these will be properly loaded already. But no scripts have been setup to generate the initial translation file yet.
+## Adding translations of game text
 
-# Note about characters in your translations:
+Translations of the EmptyEpsilon interface and non-scenario game text are stored in gettext catalog (`.po`) files in the `resources/locale` directory, currently copies of https://github.com/daid/EmptyEpsilon/blob/master/resources/locale/main.en.po with different filenames for each translated language. You can use [Poedit](https://poedit.net/), a free and [open-source](https://github.com/vslavik/poedit) translation editor, to add and edit translations in such files.
 
-As EmptyEpsilon did not support unicode, you should be careful about the characters you are using. In theory iso-encoding can work, but the outcome is quite unpredictable. So to be safe, and to make sure the user won't see strange symbols instead of letters, you should have avoided all non-ASCII characters, if possible. This basically meant: if possible use no letters outside of the latin alphabet and use substitution rules if they exist for the target language.
+After someone changes or adds a feature in the EmptyEpsilon user interface involving a string, the game's main English translation file must be updated first. Copies can then be made for other language translations to update.
 
-**Change by EE-2021.03.16:** By this release, basic Unicode support was added (for text labels, but not for text input boxes). So non-ASCII characters should work now. As this is a new feature, better be careful and double check before filing a pull request.
+To update the main English translation file, run the Makefile target "update_locale" (`make update_locale`). However, please do not update the main English locale file in pull requests. This will be done by a project maintainer directly on the `master` branch. ([Example commit](https://github.com/daid/EmptyEpsilon/commit/8b6ed3a796a5277f0f71b95ee11ff3e5c83aad0c))
 
-# Standardization of translation contexts:
+## Adding translations of shared Lua script and scenario text
 
-The contexts of the translation tags of the scenarios included in EE have been standardized in order to facilitate the work of the translators but also to allow the authors of the future scenarios to add the tags themselves. A lot of retroactive work has been done on the translations of the scenarios for 1 year, but ideally, the authors could add the tags to the writing of the scenario.
+Each scenario file, including the tutorials, and shared Lua script file should also have a corresponding `.po` translation file in the `scripts/locale` directory. For example, the translation file for `scripts/scenario_01_waves.lua` is located at `scripts/locale/scenario_01_waves.fr.po`.
 
-In a context, there are now 2 very distinct parts separated by a dash "-": A 1st part indicating the place where this text to be translated is found in the game (shipLog, science, comms ...), indicating sometimes the limited in size (button, Tab, msgMainscreen ... the Fr language is longer than the EN language per example), and a second part situating this text in the story of the scenario, allowing to better understand its meaning and avoid off-topic in translations or translate expressions that do not necessarily have the same meaning from one language to another. Even more if you don't know the scenario well.
-Depending on the scenario, it is sometimes more judicious to place the 1st part in front and sometimes behind because in translation software like Poedit, you can sort by context.
+While EmptyEpsilon loads translations automatically if present, no script generates the initial translation file.
 
-Xansta's scenarios --> Translators can also copy and paste the common text "database" that Xansta sometimes uses in these scenarios (in DefenderHunter, 400 sentences to translate already exist in other scenarios), which saves a lot of time. 
+## Best practices
 
-List of contexts:
+### Non-Latin characters in translations
 
-https://1fichier.com/?jxm739p04y25z19uoasa
+EmptyEpsilon has basic Unicode support for text labels, but not text input boxes, since version 2021.03.16. Non-ASCII characters should work. Test changes that introduce non-ASCII characters before filing a pull request.
 
-https://1fichier.com/?p6y0t2agmarp55r5ybuq
+Earlier versions of EmptyEpsilon did not support Unicode or ISO-encoding. If you are translating scenarios for older versions of EmptyEpsilon, if possible use no letters outside of the Latin alphabet and use substitution rules if they exist for the target language.
 
-https://1fichier.com/?3kk2r6wuzr6r9z5iem65
+### Standardization of translation contexts
 
-https://1fichier.com/?wdrwfe3jnn87pyrx9sbm
+The contexts of translation tags in scenarios included in EmptyEpsilon are standardized in order to facilitate translation, but also to demonstrate to authors of future scenarios how to add the tags themselves. A lot of retroactive work has been done on translations of scenarios, but ideally scenario authors can add translation tags when writing a scenario.
 
-https://1fichier.com/?slmomqqzpe6b9pt0lpuv
+In a translation context, there are two distinct components separated by a dash "-":
 
+1. The place where the text to be translated is found in the game, such as the `shipLog`, `science`, `comms`, etc. This sometimes helps to indicate that the available space for text is limited, such as for `button`, `Tab`, and `msgMainscreen` text. For example, French translations often result in longer text than the original English, so this context helps French translators use more concise or abbreviated text.
+2. Contextualizing the text in the scenario's plot, which allows translators to better understand the text's meaning and avoid off-topic or mistaken translations of expressions with no equivalent in the translated language. This particularly helps translators who do not know the scenario well.
+
+In translation software like Poedit, translators can sort by context. Depending on the scenario, it is sometimes more judicious to reorder these components for sorting.
+
+### Reusing common text in scenarios
+
+To save time when translating scenarios authored by [@Xansta](https://github.com/Xansta), translators can also copy and paste from the common text "database" that Xansta sometimes uses in these scenarios. For example, in DefenderHunter, 400 translatable sentences are used in other scenarios.
+
+## List of contexts
+
+<!-- TODO: Please convert this to text. -->
+
+![trad1](https://user-images.githubusercontent.com/19192104/211232824-110b1586-8f02-4e81-a6aa-e0ac221e8d89.jpg)
+
+![trad2](https://user-images.githubusercontent.com/19192104/211232830-51f92a48-a83d-4613-a93c-39430199519b.jpg)
+
+![trad3](https://user-images.githubusercontent.com/19192104/211232886-7db03c8f-909f-452d-a12a-8ddf80a189b1.jpg)
+
+![trad4](https://user-images.githubusercontent.com/19192104/211232919-435ccaef-fc7b-4bd5-8099-19b7a411b5e8.jpg)
+
+![trad5](https://user-images.githubusercontent.com/19192104/211232930-745dbb43-28b8-4eb7-8fde-ee8d5d1a0e7f.jpg)
