@@ -1,16 +1,20 @@
-# autoconnect
-It is possible to configure each station to connect to the game automatically. Moreover, a station that is configured for automatic connection that gets disconnected from the game for any reason, will automatically attempt to re-connect. This is the ideal method of handling network disconnections, game resets, server resets etc. without typing IP addresses or going station-to-station to re-join the game. 
+You can configure each crew position to connect to EmptyEpsilon automatically upon launch. Moreover, if any such crew position is disconnected from the game for any reason, it will automatically attempt to re-connect. This is the ideal method of handling network disconnections, game resets, server resets, etc., without typing IP addresses or going from device to device and re-joining the game manually.
 
-### example
-Adding the following line to `options.ini` will make the station connect to single pilot screen, with control over main screen, of any un-manned bomber ship
+## Example
+
+Adding the following lines to the [[Preferences File]] (`options.ini`) on a device will make it automatically connect to Single Pilot crew position, with control over main screen, of any un-crewed bomber-type ship upon launch:
+
 ```
 autoconnect=9
 autocontrolmainscreen=1
 autoconnectship=solo;type=bomber
 ```
-The server will automatically be discovered, assuming it is in the same network as the station. 
 
-Auto connection is configured in `options.ini` using these fields:
+The client attempts to automatically discover the server, assuming that the server is on the same network as the client. You can also specify the IP address for autoconnection with [`autoconnect_address`](#autoconnect_address).
+
+## Autoconnection parameters
+
+You can configure autoconnection settings in the Preferences File (or, like all preferences, as command-line flags) using these parameters:
 
 ### autoconnect
 
@@ -32,20 +36,22 @@ Value should be the screen number (based on [ECrewPosition](https://github.com/d
 1. commsOnly (extras, labeled Comms)
 1. shipLog (extras, labeled Ship's Log)
 
-Set to 65535 for main screen.
+Set this to 65535 to autoconnect the device to the Main Screen.
 
 ### autocontrolmainscreen 
 
-Set to 1 to allow controlling main screen (default is 0)
+Set to 1 to allow the crew position to also control the main screen. Defaults to 0.
 
 ### autoconnectship
 
-Definition of the ship to connect to (ship filter made of a list of criteria of form `a=b;c=d...`) Defaults to `'solo'`. This connects to the first matching ship. The criteria are of the form:
+Defines a filter to select the ship to connect this device to. A ship filter is comprised of a list of criteria in the form of `parameter1=value1;parameter2=value2;...`). Defaults to `'solo'`. This connects to the first matching ship.
 
-* `solo` don't join ship if the crew position is already taken
-* `faction={faction name}` only join a ship of the specified faction 
-* `callsign={call sign}` only join a ship with that call sign (case insensitive) 
-* `type={ship type}` only join a ship of that type (case insensitive)
+The available criteria are:
+
+* `solo`: Don't join a ship if the specified crew position is already taken
+* `faction={faction name}`: Join a ship only of the specified faction 
+* `callsign={call sign}`: Join a ship only with the given callsign (case insensitive) 
+* `type={ship type}`: Join a ship only of the given type (case insensitive)
 
 For example:
 
@@ -53,11 +59,21 @@ For example:
 autoconnectship=solo;faction=Human Navy;callsign=Maverick;type=Atlantis
 ```
 
-autocconnects to the first Human Navy Atlantis with the callsign Maverick it finds.
+autoconnects to the first Human Navy Atlantis with the callsign Maverick that the server reports to the client.
 
-### Troubleshooting
+## autoconnect_address
 
-EmptyEpsilon's log, and its console window on Windows or STDOUT output on Linux and macOS, records autoconnect parameters as "Auto connect filters":
+Optionally sets the IP address to connect to. If omitted, the client searches for a server on the same network.
+
+For example, to autoconnect to a server at 192.168.50.2:
+
+```
+autoconnect_address=192.168.50.2
+```
+
+## Troubleshooting
+
+EmptyEpsilon.log on Windows, or STDOUT output on Linux and macOS, records and confirms autoconnect parameters as "Auto connect filters":
 
 ```
 INFO: Switching to local server scanning
@@ -67,6 +83,6 @@ INFO: Auto connect filter: callsign = Maverick
 INFO: Auto connect filter: type = Atlantis
 ```
 
-If the server's running with a ship that matches the parameters, but autoconnect still isn't connecting, make sure the server is on the same Wi-Fi or wired LAN network, and that its firewall allows connections over TCP port 35666.
+If the server is running a scenario that has a player ship matching the parameters, but autoconnect still isn't connecting, make sure the server is on the same Wi-Fi or wired LAN network, and that its firewall allows connections over TCP port 35666.
 
-To change a ship to match the parameters - for instance, to change its callsign - you can use the GM screen Tweak menu on the server. The autoconnect client frequently retries connections and should connect to a modified ship quickly after changing its properties.
+To change a ship to match the parameters - for instance, to change a ship's callsign - you can use the GM screen's Tweak menu on the server. The autoconnect client frequently retries connections and should connect to a modified ship quickly after changing its properties.
