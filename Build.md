@@ -10,25 +10,49 @@
 
 In order to communicate with each other, the server and all clients need to share the same version number. Servers and clients whose version numbers are `0` bypass this check. In any case, they might not function properly with each other if built from different codebases.
 
-If you intend to play using the official builds, for example, ensure that you're on the same codebase by checking out the release tag. You can see these tags [here](https://github.com/daid/EmptyEpsilon/tags) or by typing `git tag --sort -v:refname`. You also should override the version numbering in the build scripts, as by default the current **compile** date (not the tag/release/etc.) is used to generate the version number.
+If you intend to play using the official builds, for example, ensure that you're on the same codebase by checking out the release tag. You can see these tags [here](https://github.com/daid/EmptyEpsilon/tags) or by running `git tag --sort -v:refname`. You also should override the version numbering in the build scripts, as by default the current **compile** date (not the tag/release/etc.) is used to generate the version number.
 
-For example, to create builds which share the same codebase with the February 18th 2020 official builds, check out the corresponding release tag, being in the SeriousProton and EmptyEpsilon directory:
+For example, to create builds which share the same codebase with the October 28, 2022, official builds, check out the corresponding release tag, being in the SeriousProton and EmptyEpsilon directories:
+
 ```
 cd SeriousProton
-git checkout EE-2020.02.18
+git checkout EE-2022.10.28
 cd ../EmptyEpsilon
-git checkout EE-2020.02.18
+git checkout EE-2022.10.28
 ```
 
-It is easy enough, regardless of which platform/OS you are using, to add some defines to the end of the CMake command in the build process and override the version number which will be generated.
+To define the version number for CMake in the build process and override the automatic version number:
 
-Following the example above, add the following defines to the end of the relevant CMake line (after a space):
+#### Using a CMAKE_PROJECT include file
+
+The preferred method of setting a version number is to define the version in a CMake-syntax file and include it using the `-DCMAKE_PROJECT_EmptyEpsilon_INCLUDE` flag.
+
+This file should contain CMake `set` statements for each version variable. For our October 28, 2022, example, the file's contents would be
 
 ```
--DCPACK_PACKAGE_VERSION_MAJOR=2020 -DCPACK_PACKAGE_VERSION_MINOR=02 -DCPACK_PACKAGE_VERSION_PATCH=18
+set(PROJECT_VERSION 2022.10.28)
+set(PROJECT_VERSION_MAJOR 2022)
+set(PROJECT_VERSION_MINOR 10)
+set(PROJECT_VERSION_PATCH 28)
 ```
 
-Those who wish to explore other options for setting the version number should see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798) for further discussion.
+Assuming this file is named `version.cmake` and is located in `~/git/daid/EmptyEpsilon/`, the cmake command you run from your build directory might resemble:
+
+```
+cmake .. -G Ninja -DSERIOUS_PROTON_DIR=../../SeriousProton -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=~/git/daid/EmptyEpsilon/version.cmake
+```
+
+To change the version number, update the contents of the `version.cmake` file, then re-run cmake. (Building with `ninja` re-runs cmake automatically.)
+
+#### Using CPACK version numbers
+
+A deprecated, but still working, method of setting the version number is to add the following defines to the end of the relevant CMake command, after a space:
+
+```
+-DCPACK_PACKAGE_VERSION_MAJOR=2022 -DCPACK_PACKAGE_VERSION_MINOR=10 -DCPACK_PACKAGE_VERSION_PATCH=28
+```
+
+For an older discussion of options to set the version number, see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798).
 
 ### Debug builds
 
@@ -39,10 +63,13 @@ To enable debug features in a build, add a build type define to the relevant CMa
 ```
 
 For details, see [[the Debug build page|Build\Debug]].
+
 An alternative to debug that could help find problems, but won't abruptly stop the server on certain conditions:
+
 ```
 -DCMAKE_BUILD_TYPE=RelWithDebInfo
 ```
+
 "Release with debug info" creates a release but has enough stack trace information that if an error occurs, it is a bit easier to track down. It's not quite as rigorous as plain Debug.
 
 ### Windows
