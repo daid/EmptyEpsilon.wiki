@@ -27,7 +27,7 @@ To define the version number for CMake in the build process and override the aut
 
 The preferred method of setting a version number is to define the version in a CMake-syntax file and include it using the `-DCMAKE_PROJECT_EmptyEpsilon_INCLUDE` flag.
 
-This file should contain CMake `set` statements for each version variable. For our October 28, 2022, example, the file's contents would be
+This file should contain CMake `set` statements for each version variable, and should be located somewhere in the project. For our October 28, 2022, example, the file's contents would be
 
 ```
 set(PROJECT_VERSION 2022.10.28)
@@ -36,10 +36,10 @@ set(PROJECT_VERSION_MINOR 10)
 set(PROJECT_VERSION_PATCH 28)
 ```
 
-Assuming this file is named `version.cmake` and is located in `~/git/daid/EmptyEpsilon/`, the cmake command you run from your build directory might resemble:
+When running cmake, the path to the file is relative to the project (repository) root. Assuming you saved the file as `version.cmake` and it's located in `~/git/daid/EmptyEpsilon/`, and you're running cmake from `~/git/daid/EmptyEpsilon/_build`, the cmake command you run from your build directory might resemble:
 
 ```
-cmake .. -G Ninja -DSERIOUS_PROTON_DIR=../../SeriousProton -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=~/git/daid/EmptyEpsilon/version.cmake
+cmake .. -G Ninja -DSERIOUS_PROTON_DIR=../../SeriousProton -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=./version.cmake
 ```
 
 To change the version number, update the contents of the `version.cmake` file, then re-run cmake. (Building with `ninja` re-runs cmake automatically.)
