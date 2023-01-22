@@ -1,3 +1,5 @@
+For general internet play information, see [[Internet Play]].
+
 If port forwarding doesn't work for you, you can create an inexpensive virtual private server (VPS) and run your EmptyEpsilon host on it. The game's low system requirements mean you can run games for less than US$0.01/hour.
 
 You can use several VPS hosts to host an EmptyEpsilon game, such as:
