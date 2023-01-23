@@ -25,7 +25,7 @@ HOTKEY.ENGINEERING.DECREASE_COOLANT=[b0]
 - All available options begin with HOTKEY or JOYSTICK and have default values, or no value if there is no default keybinding.
 - In the above example, ENGINEERING represents the category.
 - The function that the hotkey affects follows.
-- The key value, if any, is last. For possible hotkey values, see the [SFML documentation](https://www.sfml-dev.org/documentation/2.5.1/classsf_1_1Keyboard.php#acb4cacd7cc5802dec45724cf3314a142). For joystick axis values, see the [SFML documentation](https://www.sfml-dev.org/documentation/2.5.1/classsf_1_1Joystick.php#a48db337092c2e263774f94de6d50baa7).
+- The key value, if any, is last.
 
 All settable hotkey and joystick options are written when EmptyEpsilon is closed.
 
@@ -57,7 +57,9 @@ The interface options for the consoles that have a view of nearby space such as 
 - single_pilot_radar_lock  
 
 This setting corresponds to this portion of the in-game configuration option:  
+
 ![Screen Shot 2022-03-27 at 10 30 00 AM](https://user-images.githubusercontent.com/35241832/160293631-f754856d-6640-4e12-9a61-7c8b54ebf223.png)  
+
 _Note:_ The science radar lock option in game sets both science_radar_lock and operations_radar_lock in options.ini
 
 ## Gameplay settings
@@ -93,7 +95,7 @@ _Note:_ The science radar lock option in game sets both science_radar_lock and o
 
 ## Data options
 
-- game_logs: Enable logging of game events to JSON in the `logs` directory, if it exists. See [the repository's logs directory](https://github.com/daid/EmptyEpsilon/tree/master/logs) for an example visualization of these logs.
+- game_logs: Enable [[logging of game state|Game state logs]] to JSON in the `logs` directory, if it exists, of your running path. See [the repository's logs directory](https://github.com/daid/EmptyEpsilon/tree/master/logs) for an example visualization of these logs.
 - instance_name: Label this client with a name that appears on the main menu screen and the window's title bar.
 - mod: Adds resources from the given subdirectory within `resources/mods/` (or `~/.emptyepsilon/resources/mods/`) to the game.
 
