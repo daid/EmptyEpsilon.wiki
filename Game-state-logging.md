@@ -67,19 +67,19 @@ Each `state` entry contains three arrays:
 
 `objects` contains JSON object representations of things in the game at that time, and their properties.
 
-All objects reporting basic properties like:
+All objects report some basic properties:
 
 - `type`, representing its object type
 - `id`, containing its unique multiplayer ID
 - `position`, containing its x and y coordinates in the game space
 - `rotation`, containing its rotation in degrees from pointing right ("east") on player views
 
-Many space objects also report:
+Many SpaceObjects also report:
 
 - `callsign`, as shown on player radars
 - `faction`, as its string representation ("Independent", "Human Navy", etc.)
 
-Other properties are specific to the type. For example, in the station example above we see its current `hull` and `shields` segment values, followed by a `config` object containing its maximum values. We also see the `station_type`.
+Other properties are specific to the object type. For example, in the station example above we see its current `hull` and `shields` segment values, followed by a `config` object containing its maximum values. We also see the `station_type`.
 
 > _Note:_ Not all of a scenario's state is captured by the game state logger. For example, scenario-defined variables that aren't SpaceObjects aren't recorded.
 
