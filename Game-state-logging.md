@@ -57,7 +57,7 @@ The output JSON lacks whitespace between objects and properties, but when reform
   ...
 ```
 
-Each line in the log is a `"type": "state" with a unique, sequential `time` value in seconds equal to the scenario's mission clock.
+Each line in the log is a `"type": "state"` with a unique, sequential `time` value in seconds equal to the scenario's mission clock.
 
 Each `state` entry contains three arrays:
 
