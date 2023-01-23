@@ -95,7 +95,7 @@ _Note:_ The science radar lock option in game sets both science_radar_lock and o
 
 ## Data options
 
-- game_logs: Enable [[logging of game state|Game state logs]] to JSON in the `logs` directory, if it exists, of your running path. See [the repository's logs directory](https://github.com/daid/EmptyEpsilon/tree/master/logs) for an example visualization of these logs.
+- game_logs: Enable [[logging of game state|Game state logging]] to JSON in the `logs` directory, if it exists, of your running path. See [the repository's logs directory](https://github.com/daid/EmptyEpsilon/tree/master/logs) for an example visualization of these logs.
 - instance_name: Label this client with a name that appears on the main menu screen and the window's title bar.
 - mod: Adds resources from the given subdirectory within `resources/mods/` (or `~/.emptyepsilon/resources/mods/`) to the game.
 
