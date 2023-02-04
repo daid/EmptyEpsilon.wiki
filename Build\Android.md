@@ -32,7 +32,7 @@ cmake .. -G Ninja -DSERIOUS_PROTON_DIR=../../SeriousProton -DCMAKE_TOOLCHAIN_FIL
 ninja
 ```
 
-This might fail with an error due to a missing `__builtin_rotateleft64` (zeux/meshoptimizer#534). If so, try setting `ANDROID_NDK_VERSION` in `cmake/android.toolchain` to a newer version, such as NDK 23c:
+This might fail with an error due to a missing `__builtin_rotateleft64` ([zeux/meshoptimizer#534](https://github.com/zeux/meshoptimizer/issues/534)). If so, try setting `ANDROID_NDK_VERSION` in `cmake/android.toolchain` to a newer version, such as NDK 23c:
 
 ```diff
 -set(ANDROID_NDK_VERSION "19.2.5345600" CACHE STRING "NDK version to use. Be mindful, this is brittle across SDL2/CMake/NDK configurations.")
