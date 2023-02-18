@@ -221,7 +221,7 @@ Conditions for states, or triggers for events can be based of the following prop
 | `Shield0`               | 0 to 100 shield percentage. Same as Front shield.                        | `0..100`  |
 | `Shield1`               | 0 to 100 shield percentage. Same as Rear shield.                         | `0..100`  |
 | `Shield[2-7]`           | 0 to 100 shield percentage. Additional shields, not yet supported.       | `0..100`  |
-| `Energy`                | Amount of energy your ship has. Up to 1000 for most player ships.        | `float`   |
+| `Energy`                | 0 to 100 energy percentage your ship has.                                | `0..100`  |
 | `ShieldsUp`             | 1 when your shields are up, 0 when they are down.                        | `0` / `1` |
 | `Impulse`               | Amount of impulse output in -1 (full reverse) to 1 (full forward)        | `-1..1`   |
 | `Warp`                  | Amount of warp, from 0 to 4                                              | `0..4`    |
