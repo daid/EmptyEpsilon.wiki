@@ -241,7 +241,6 @@ Conditions for states, or triggers for events can be based of the following prop
 | `TubeFiring[0-16]`            | When firing a tube, this property is 1. Else it is 0.                    | `0` / `1` |
 | `SelfDestruct`                | When Self Destruct is activated, this property is 1. Else it is 0.       | `0` / `1` |
 | `SelfDestructCountdown`       | Self destruct countdown is happening, this property is 1. Else it is 0.  | `0` / `1` |
-| `FrontShieldGeneratorHealth`  | 0 to 100 shield percentage. Additional shields, not yet supported.       | `0..100`  | 
 | `ReactorHealth`               | 0 to 100 Reactor health level                                            | `0..100`  |
 | `ReactorPower`                | 0 to 100 Reactor Power Level                                             | `0..100`  |
 | `ReactorHeat`                 | 0 to 100 Reactor heat level                                              | `0..100`  |
