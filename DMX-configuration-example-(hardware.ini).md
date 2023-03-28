@@ -1,8 +1,9 @@
+**For general information about DMX and hardware configuration, including where to put hardware.ini and a description of its contents, see [[DMX Configuration]].**
 
 This is a working example hardware.ini for reference. Nothing fancy just some basic things to work on.
 You should not use it as it is. It just won't work like that. You need to do the effort.
 
-```
+```ini
 # You need to do some research with hardware config. Firstly you need to find out what driver your device uses.
 # Secondly you need to find what is its port name in your operating system.
 
