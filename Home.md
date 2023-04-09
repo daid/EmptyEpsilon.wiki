@@ -4,6 +4,7 @@ For user-focused setup and gameplay instructions, see the [project website](http
 
 ### Installing and configuring the game
 
+-   [[Install official releases]]
 -   [[Build from sources|Build]]
 -   [[Touchscreens]]
 -   [[Proxy Server]]
