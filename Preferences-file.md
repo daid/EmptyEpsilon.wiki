@@ -13,17 +13,26 @@ Unless otherwise noted, settings with on/off values use 1 to represent enabled a
 - first_person: Whether to default to first-person view in [[Main Screen]] and [[Single Pilot]] stations.
 - fsaa: Enable full-screen anti-aliasing. A value of 2 or more represents the multiplier in use.
 - fullscreen: Enable fullscreen mode. If disabled, run in windowed mode.
-- ship_window_flags: Values for `ship_window_flags` are spacedust (1), headings (2), callsigns (4). Sum them to set more than one value. Example: `ship_window_caption=7` enables all three.
+- gl_debug: Enables [OpenGL debug output](https://www.khronos.org/opengl/wiki/Debug_Output). Defaults to disabled.
+- gl_debug_synchronous: If enabled, OpenGL debug messages are produced synchronously if possible. Defaults to disabled, and has no effect if gl_debug is not enabled.
+- main_screen_camera_fov: Sets the field of view, in degrees, for the main screen view. Defaults to `60`.
+- main_screen_flags: Sets the visibility of spacedust, headings, and callsigns on the main screen as additive flags.
+
+  For example, to enable only spacedust and disable the rest, use the value `1`. To enable headings, use `2`. To enable callsigns, use `4`.
+
+  Add those values together to enable any combination. For example, `ship_window_flags=7` enables all three.
 - multimonitor: Enable or disable experimental multiple monitor support. Default is disabled. Set value to 1 to enable: `multimonitor=1`
+- ship_window_flags: Values for `ship_window_flags` are spacedust (1), headings (2), callsigns (4). Sum them to set more than one value. Example: `ship_window_caption=7` enables all three.
 - warp_post_processor_disable: Enable or disable warp post processor. The warp post processor gives some platforms fits. Disabling it with a value of 1 can fix some graphical problems on those platforms.
 
 ## Interface settings
 
 - autoconnect, autocontrolmainscreen, autoconnectship, autoconnect_address: See [[Automatic (re) connection of stations]].
 - language: The preferred interface and scenario language. Defaults to `en` (English). Other options include cz, de, fr, it. More may be added as collaborators add translation files.
+- guitheme: Defines the [[GUI theming]] file to apply. Defaults to `gui/default.theme.txt` in a resource path, such as `resources/gui/default.theme.txt`.
 - touchscreen: Enable touchscreen mode. See [[Touchscreens]] for details.
-  - touchcalib: Enable use of a custom touchscreen calibration data file.
-  - touchcalibfile: The path to a file containing touchscreen calibration data.
+  - touchcalib: _Deprecated._ Enable use of a custom touchscreen calibration data file.
+  - touchcalibfile: _Deprecated._ The path to a file containing touchscreen calibration data.
 - tutorial: Launch EmptyEpsilon in the tutorial mission.  
 
 ### Radar lock
@@ -37,14 +46,25 @@ The interface options for the consoles that have a view of nearby space such as 
 - operations_radar_lock  
 - single_pilot_radar_lock  
 
-This setting corresponds to this portion of the in-game configuration option:  
+This setting corresponds to this portion of the in-game configuration options:  
 
 ![Screen Shot 2022-03-27 at 10 30 00 AM](https://user-images.githubusercontent.com/35241832/160293631-f754856d-6640-4e12-9a61-7c8b54ebf223.png)  
 
-**Note:** The science radar lock option in game sets both science_radar_lock and operations_radar_lock in options.ini.
+**Note:** The science radar lock option in the options menu sets both science_radar_lock and operations_radar_lock settings in the Preferences file.
+
+### Fonts (older versions only)
+
+> **Note: Newer versions of EmptyEpsilon define fonts in the [[GUI theming]] file instead of the Preferences file.**
+
+To use a different font, make sure it's in the `gui/fonts/` subdirectory of a resource path, such as `resources/gui/fonts/`. 
+
+- font_bold: Allows you to select the bold font used. Defaults to `gui/fonts/BigShouldersDisplay-ExtraBold.ttf`
+- font_regular: Allows you to select the regular font used. Defaults to `gui/fonts/BigShouldersDisplay-SemiBold.ttf`
 
 ## Gameplay settings
 
+- script_cycle_limit: Sets a limit on the number of cycles a loop in a Lua script can run. Defaults to `0` (unlimited). Set this when troubleshooting Lua scripts that cause the game to lock up.
+- self_destruct_countdown: Sets the self-destruct countdown, in seconds. Defaults to `10`. This setting is effective only when set on the server.
 - Options beginning with `server_config` configure the game server's scenario settings.
   - server_config_warp_jump_drive_setting: 0 is Ship Default, 1 is Warp Drive, 2 is Jump Drive, 3 is Both, 4 is Neither
   <!-- Removed around 20200321 in favor of ship settings / setLongRangeRadarRange() scripting function
@@ -67,8 +87,9 @@ This setting corresponds to this portion of the in-game configuration option:
   - headless_password: The headless game server's password.
   - headless_internet: Whether to register the headless game server on the internet.
   - variation: The mission variation to use.
+  - startpaused: If `1`, start the game paused, which requires the server to unpause the game via HTTP API. Defaults to not pausing the game on launch.
 - server_scenario: Similar to headless, but launches the scenario with the given filename with a user interface, skipping the main menu and server configuration screens and using the scenario's default variation or options.
-- httpserver: The port number for EmptyEpsilon's built in HTTP server, both for use with its API and to serve content from the `www` directory. Omitting the value disables the server. See [[HTTP Server]] for details.
+- httpserver: The port number for EmptyEpsilon's built in HTTP server, both for use with its API and to serve content from the directory configured by the www_directory setting (defaults to `www`). Omitting the value disables the server. See [[HTTP Server]] for details.
 - last_server: The previous game server's IP address.
 - proxy: The IP address of a game server that this client should serve as a proxy of, or the word `listen` to act as a reverse proxy. See [[Proxy Server]] for details.
 - registry_list_url, registry_registration_url: URL to the master registry server's list and registry endpoints. See [the SeriousProton masterserver README](https://github.com/daid/SeriousProton/blob/master/masterserver/README.md) for an example master registry server.
@@ -79,24 +100,21 @@ This setting corresponds to this portion of the in-game configuration option:
 
 - game_logs: Enable [[logging of game state|Game state logging]] to JSON in the `logs` directory, if it exists, of your running path. See [the repository's logs directory](https://github.com/daid/EmptyEpsilon/tree/master/logs) for an example visualization of these logs.
 - instance_name: Label this client with a name that appears on the main menu screen and the window's title bar.
-- mod: Adds resources from the given subdirectory within `resources/mods/` (or `~/.emptyepsilon/resources/mods/`) to the game.
+- mod: Adds resources to the game from the given subdirectory within the `mods/` subdirectory of a resource path. For example, `mod=example` would load resources from `resources/mods/example/`, `scripts/mods/example/`, or `~/.emptyepsilon/resources/mods/example/`.
 
 ## Audio options
 
-- music_enabled: If the value is 0, disable background music. If the value is 1, enable music on this client. If the value is 2, enable music on this client only if it is the main screen.
+- impulse_sound_enabled: Defines whether impulse engine sounds are enabled, and where they're played. 0 = disabled, 1 enabled, 2 enabled for main screen only. Defaults to `2`.
+- impulse_sound_volume: Percentage (from 0.00 to 100.00) of impulse engine sound volume. Defaults to `50`.
+
+  These parameters correspond to this in-game configuration:  
+
+  ![Screen Shot 2022-03-27 at 10 08 00 AM](https://user-images.githubusercontent.com/35241832/160288093-b8faf8a4-8af0-4091-94a0-4a524285de80.png)
+
+  Older versions of EmptyEpsilon used the names engine_enabled and engine_volume for these settings.
+- music_enabled: If the value is 0, disable background music. If the value is 1, enable music on this client. If the value is 2, enable music on this client only if it is the main screen. Defaults to `2`.
 - music_volume: Percentage (from 0.00 to 100.00) of music volume.
 - sound_volume: Percentage (from 0.00 to 100.00) of sound volume.
-- engine_enabled: impulse engine sounds enabled or not and where they come from: 0 = disabled, 1 enabled, 2 enabled for main screen only.   
-- engine_volume: Percentage (from 0.00 to 100.00) of impulse engine sound volume
-These two engine parameters correspond to this in-game configuration:  
-![Screen Shot 2022-03-27 at 10 08 00 AM](https://user-images.githubusercontent.com/35241832/160288093-b8faf8a4-8af0-4091-94a0-4a524285de80.png)
-
-## Graphical User Interface (GUI) options
-
-### Fonts
-If you want to use a different font, be sure it's in resources/gui/fonts
-- font_bold: Allows you to select the bold font used. default: `font_bold=gui/fonts/BigShouldersDisplay-ExtraBold.ttf`
-- font_regular: Allows you to select the regular font used. default: `font_regular=gui/fonts/BigShouldersDisplay-SemiBold.ttf`
 
 ## Control settings (older versions only)
 
