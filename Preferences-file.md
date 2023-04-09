@@ -11,19 +11,18 @@ Unless otherwise noted, settings with on/off values use 1 to represent enabled a
 
 - disable_shaders: Disable postprocessing shaders, such as jump, wormhole, and warp glitch effects. A value of 1 disables the shaders. The default value depends on the platform.
 - fsaa: Enable full-screen anti-aliasing. A value of 2 or more represents the multiplier in use.
-- first_person: Whether to default to first-person view in [[Main Screen]] and [[Single Pilot]] stations.
+- first_person: Whether to default to first-person view in [[Main Screen]] and [[Single Pilot]] stations. Defaults to `1` (enabled).
 - fullscreen: Enable fullscreen mode. If disabled, run in windowed mode.
 - gl_debug: Enables [OpenGL debug output](https://www.khronos.org/opengl/wiki/Debug_Output). Defaults to disabled except in debug builds (see [[Build\Debug]]).
   - gl_debug_synchronous: If enabled, OpenGL debug messages are produced synchronously if possible. Defaults to disabled except in debug builds, and has no effect if gl_debug is not enabled.
 - main_screen_camera_fov: Sets the field of view, in degrees, for the main screen view. Defaults to `60`.
-- main_screen_flags: Sets the visibility of spacedust, headings, and callsigns on the main screen as additive flags.
+- main_screen_flags, ship_window_flags: Sets the visibility of spacedust, headings, and callsigns on the main screen and ship window views, respectively. These are additive flags, and the sum of the values determines which features are enabled. Defaults to `7`.
 
-  For example, to enable only spacedust and disable the rest, use the value `1`. To enable headings, use `2`. To enable callsigns, use `4`.
+  For example, to enable only spacedust and disable the rest, use the value `1`. To enable only headings, use `2`. To enable only callsigns, use `4`.
 
-  Add those values together to enable any combination. For example, `ship_window_flags=7` enables all three.
+  Add those values together to enable any combination of features. For example, `ship_window_flags=7` enables all three.
 - multimonitor: Enable or disable experimental multiple monitor support. Default is disabled. Set value to 1 to enable: `multimonitor=1`
-- ship_window_flags: Values for `ship_window_flags` are spacedust (1), headings (2), callsigns (4). Sum them to set more than one value. Example: `ship_window_caption=7` enables all three.
-- warp_post_processor_disable: Enable or disable warp post processor. The warp post processor gives some platforms fits. Disabling it with a value of 1 can fix some graphical problems on those platforms.
+- warp_post_processor_disable: Disable the warp post processor when set to `1`. Disabling this processor can fix graphical problems on some platforms.
 
 ## Interface settings
 
