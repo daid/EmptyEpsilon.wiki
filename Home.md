@@ -9,7 +9,6 @@ For user-focused setup and gameplay instructions, see the [project website](http
 -   [[Proxy Server]]
 -   [[Internet Play]]
 -   [[Preferences file]]
-
 -   [[Android device list]]
 
 ### Playing the game
@@ -62,4 +61,5 @@ For user-focused setup and gameplay instructions, see the [project website](http
 -   [[Translation and Localization]]
 
 ### Troubleshooting
+
 -   [[Troubleshooting]]
