@@ -41,6 +41,10 @@ This might fail with an error due to a missing `__builtin_rotateleft64` ([zeux/m
 
 ## Troubleshooting
 
+### Testing Android ARM builds on x86 devices
+
+The official Android Emulator supports ARM ABIs on system images for Android 11 and newer, which allows you to install and test the APKs built by these processes without an Android device. For details, see the [Android Developers Blog](https://android-developers.googleblog.com/2020/03/run-arm-apps-on-android-emulator.html). Note that the emulator will _not_ necessarily match the behavior of a real device, especially regarding OpenGL ES limitations.
+
 ### "CMAKE_MAKE_PROGRAM is not set"
 
 If you encounter a `CMAKE_MAKE_PROGRAM is not set` error, make sure you've installed `make`. If you've installed it, ensure it's in your `$PATH`/`%PATH%`; if it is and it still fails, add `-DCMAKE_MAKE_PROGRAM=$(which make)` to manually specify its location.
