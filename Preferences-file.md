@@ -10,8 +10,8 @@ Unless otherwise noted, settings with on/off values use 1 to represent enabled a
 ## Graphical settings
 
 - disable_shaders: Disable postprocessing shaders, such as jump, wormhole, and warp glitch effects. A value of 1 disables the shaders. The default value depends on the platform.
-- first_person: Whether to default to first-person view in [[Main Screen]] and [[Single Pilot]] stations.
 - fsaa: Enable full-screen anti-aliasing. A value of 2 or more represents the multiplier in use.
+- first_person: Whether to default to first-person view in [[Main Screen]] and [[Single Pilot]] stations.
 - fullscreen: Enable fullscreen mode. If disabled, run in windowed mode.
 - gl_debug: Enables [OpenGL debug output](https://www.khronos.org/opengl/wiki/Debug_Output). Defaults to disabled except in debug builds (see [[Build\Debug]]).
   - gl_debug_synchronous: If enabled, OpenGL debug messages are produced synchronously if possible. Defaults to disabled except in debug builds, and has no effect if gl_debug is not enabled.
@@ -28,8 +28,8 @@ Unless otherwise noted, settings with on/off values use 1 to represent enabled a
 ## Interface settings
 
 - autoconnect, autocontrolmainscreen, autoconnectship, autoconnect_address: See [[Automatic (re) connection of stations]].
-- language: The preferred interface and scenario language. Defaults to `en` (English). Other options include cz, de, fr, it. More may be added as collaborators add translation files.
 - guitheme: Defines the [[GUI theming]] file to apply. Defaults to `gui/default.theme.txt` in a resource path, such as `resources/gui/default.theme.txt`.
+- language: The preferred interface and scenario language. Defaults to `en` (English). Other options include cz, de, fr, it. More may be added as collaborators add translation files.
 - touchscreen: Enable touchscreen mode. See [[Touchscreens]] for details.
   - touchcalib: _Deprecated._ Enable use of a custom touchscreen calibration data file.
   - touchcalibfile: _Deprecated._ The path to a file containing touchscreen calibration data.
@@ -88,11 +88,11 @@ To use a different font, make sure it's in the `gui/fonts/` subdirectory of a re
   - headless_internet: Whether to register the headless game server on the internet.
   - variation: The mission variation to use.
   - startpaused: If `1`, start the game paused, which requires the server to unpause the game via HTTP API. Defaults to not pausing the game on launch.
-- server_scenario: Similar to headless, but launches the scenario with the given filename with a user interface, skipping the main menu and server configuration screens and using the scenario's default variation or options.
 - httpserver: The port number for EmptyEpsilon's built in HTTP server, both for use with its API and to serve content from the directory configured by the www_directory setting (defaults to `www`). Omitting the value disables the server. See [[HTTP Server]] for details.
 - last_server: The previous game server's IP address.
 - proxy: The IP address of a game server that this client should serve as a proxy of, or the word `listen` to act as a reverse proxy. See [[Proxy Server]] for details.
 - registry_list_url, registry_registration_url: URL to the master registry server's list and registry endpoints. See [the SeriousProton masterserver README](https://github.com/daid/SeriousProton/blob/master/masterserver/README.md) for an example master registry server.
+- server_scenario: Similar to headless, but launches the scenario with the given filename with a user interface, skipping the main menu and server configuration screens and using the scenario's default variation or options.
 - serverproxy: The IP address of a reverse proxy server. See [[Proxy Server]] for details.
 - username: The default username. Defaults to the operating system's username (USER or USERNAME environment variables).
 
