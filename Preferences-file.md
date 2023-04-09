@@ -1,4 +1,4 @@
-The Preferences file (options.ini) contains settings to customize EmptyEpsilon. Many of these settings are set and saved within the game, while others are set only within the file. Many settings are written to the file after the first time EmptyEpsilon is launched and quit.
+The **Preferences file (options.ini)** contains settings to customize EmptyEpsilon. Many of these settings are set and saved within the game, while others are set only within the file. Many settings are written to the file after the first time EmptyEpsilon is launched and quit.
 
 Unless otherwise noted, settings with on/off values use 1 to represent enabled and 0 to represent disabled.
 
@@ -96,7 +96,7 @@ If you want to use a different font, be sure it's in resources/gui/fonts
 
 ## Control settings (older versions only)
 
-> **Note: Newer versions of EmptyEpsilon save hotkeys in a separate file named `keybindings.json`, and have a user interface in the Options menu to configure them.
+> **Note: Newer versions of EmptyEpsilon save hotkeys in a separate file named `keybindings.json`, and have a user interface in the Options menu to configure them.**
 
 Hotkey and joystick options are formatted like this:
 
