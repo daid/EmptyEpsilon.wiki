@@ -25,8 +25,11 @@ Unless otherwise noted, settings with on/off values use 1 to represent enabled a
   - touchcalib: Enable use of a custom touchscreen calibration data file.
   - touchcalibfile: The path to a file containing touchscreen calibration data.
 - tutorial: Launch EmptyEpsilon in the tutorial mission.  
-### Radar Lock  
+
+### Radar lock
+
 The interface options for the consoles that have a view of nearby space such as helm, weapons, science, tactical and operations can be set to either rotate the ship icon when the ship turns or keep the ship icon pointing the same way and rotate the view of objects around the ship instead. The default is 0: the ship icon rotates and the view around the ship icon remains fixed. Setting the value to 1 makes the ship icon remain fixed and the view around the ship rotate when the ship turns.
+
 - helms_radar_lock
 - weapons_radar_lock
 - science_radar_lock
@@ -38,7 +41,7 @@ This setting corresponds to this portion of the in-game configuration option:
 
 ![Screen Shot 2022-03-27 at 10 30 00 AM](https://user-images.githubusercontent.com/35241832/160293631-f754856d-6640-4e12-9a61-7c8b54ebf223.png)  
 
-_Note:_ The science radar lock option in game sets both science_radar_lock and operations_radar_lock in options.ini
+**Note:** The science radar lock option in game sets both science_radar_lock and operations_radar_lock in options.ini.
 
 ## Gameplay settings
 
@@ -64,6 +67,7 @@ _Note:_ The science radar lock option in game sets both science_radar_lock and o
   - headless_password: The headless game server's password.
   - headless_internet: Whether to register the headless game server on the internet.
   - variation: The mission variation to use.
+- server_scenario: Similar to headless, but launches the scenario with the given filename with a user interface, skipping the main menu and server configuration screens and using the scenario's default variation or options.
 - httpserver: The port number for EmptyEpsilon's built in HTTP server, both for use with its API and to serve content from the `www` directory. Omitting the value disables the server. See [[HTTP Server]] for details.
 - last_server: The previous game server's IP address.
 - proxy: The IP address of a game server that this client should serve as a proxy of, or the word `listen` to act as a reverse proxy. See [[Proxy Server]] for details.
