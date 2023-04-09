@@ -7,28 +7,6 @@ Unless otherwise noted, settings with on/off values use 1 to represent enabled a
 - Windows: In the EmptyEpsilon directory.
 - Linux, macOS: In an `.emptyepsilon` directory within your user's home directory (`~/.emptyepsilon`)
 
-## Control settings
-
-Hotkey and joystick options are formatted like this:
-
-```
-HOTKEY.ENGINEERING.DECREASE_COOLANT=Left
-JOYSTICK.AXIS.ENGINEERING.COOLANT=-Y
-```
-
-To specify a joystick button for a hotkey, enter the button in the format of [b0] for joystick button 0, like this:
-
-```
-HOTKEY.ENGINEERING.DECREASE_COOLANT=[b0]
-```
-
-- All available options begin with HOTKEY or JOYSTICK and have default values, or no value if there is no default keybinding.
-- In the above example, ENGINEERING represents the category.
-- The function that the hotkey affects follows.
-- The key value, if any, is last.
-
-All settable hotkey and joystick options are written when EmptyEpsilon is closed.
-
 ## Graphical settings
 
 - disable_shaders: Disable postprocessing shaders, such as jump, wormhole, and warp glitch effects. A value of 1 disables the shaders. The default value depends on the platform.
@@ -113,5 +91,29 @@ These two engine parameters correspond to this in-game configuration:
 
 ### Fonts
 If you want to use a different font, be sure it's in resources/gui/fonts
-- font_bold: Allows you to select the bold font used. default: `font_bold=gui/fonts/BigShouldersDisplay-ExtraBold.ttf`  
+- font_bold: Allows you to select the bold font used. default: `font_bold=gui/fonts/BigShouldersDisplay-ExtraBold.ttf`
 - font_regular: Allows you to select the regular font used. default: `font_regular=gui/fonts/BigShouldersDisplay-SemiBold.ttf`
+
+## Control settings (older versions only)
+
+> **Note: Newer versions of EmptyEpsilon save hotkeys in a separate file named `keybindings.json`, and have a user interface in the Options menu to configure them.
+
+Hotkey and joystick options are formatted like this:
+
+```
+HOTKEY.ENGINEERING.DECREASE_COOLANT=Left
+JOYSTICK.AXIS.ENGINEERING.COOLANT=-Y
+```
+
+To specify a joystick button for a hotkey, enter the button in the format of [b0] for joystick button 0, like this:
+
+```
+HOTKEY.ENGINEERING.DECREASE_COOLANT=[b0]
+```
+
+- All available options begin with HOTKEY or JOYSTICK and have default values, or no value if there is no default keybinding.
+- In the above example, ENGINEERING represents the category.
+- The function that the hotkey affects follows.
+- The key value, if any, is last.
+
+All settable hotkey and joystick options are written when EmptyEpsilon is closed.
