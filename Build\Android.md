@@ -39,6 +39,28 @@ This might fail with an error due to a missing `__builtin_rotateleft64` ([zeux/m
 +set(ANDROID_NDK_VERSION "23.2.8568313" CACHE STRING "NDK version to use. Be mindful, this is brittle across SDL2/CMake/NDK configurations.")
 ```
 
+## Build for x86
+
+Similar to ARM v8, pass the appropriate ANDROID_ABI flags for your architecture.
+
+For 32-bit x86, pass `x86`:
+
+```
+mkdir _build_android_x86_32
+cd _build_android_x86_32
+cmake .. -G Ninja -DSERIOUS_PROTON_DIR=../../SeriousProton -DCMAKE_TOOLCHAIN_FILE=../cmake/android.toolchain -DANDROID_ABI=x86
+ninja
+```
+
+For 64-bit x86, pass `x86_64`:
+
+```
+mkdir _build_android_x86_64
+cd _build_android_x86_64
+cmake .. -G Ninja -DSERIOUS_PROTON_DIR=../../SeriousProton -DCMAKE_TOOLCHAIN_FILE=../cmake/android.toolchain -DANDROID_ABI=x86_64
+ninja
+```
+
 ## Troubleshooting
 
 ### Testing Android ARM builds on x86 devices
