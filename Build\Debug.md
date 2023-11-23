@@ -9,4 +9,4 @@ Debug builds add additional features for measuring performance and diagnosing pr
 
 On Windows, debug builds log only to the console window, not to disk.
 
-To enable debug features, you must compile EmptyEpsilon with a `-DDEBUG` definition defined. See [[Build]] for instructions using CMake.
+To enable debug features, you must compile EmptyEpsilon with a `-DCMAKE_BUILD_TYPE="Debug"` definition defined. See [[Build]] for instructions using CMake.
