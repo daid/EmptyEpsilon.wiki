@@ -104,23 +104,13 @@ Relocatable packages require Frameworks, which homebrew does not install.
    ```
 
    If your version of SDL2 isn't 2.0.20, change the value of `SDL2_VERSION` above to match.
-1. Create a `sdl2-config.cmake` file which targets the framework.
-
-   ```sh
-   cat <<EOF > sdl2-config.cmake
-   # By default, hdiutil will attach to /Volumes/SDL2
-   set(_SDL2_mountpoint /Volumes/SDL2)
-   find_library(SDL2_LIBRARIES SDL2 PATHS "${_SDL2_mountpoint}")
-   find_path(SDL2_INCLUDE_DIRS SDL.h PATHS "${SDL2_LIBRARIES}" PATH_SUFFIXES Headers)
-   EOF
-   ```
 
 ### Packaging
 
-Follow the [basic app target](#basic-app-target) process, but change the CMake build command to point toward the `sdl2` frameworks by modifying the `SDL2_CONFIG_DIR` path to point to the `sdl2-config.cmake` you created:
+The basic instructions are similar to the [basic app target](#basic-app-target) process, but the cmake command is run from the parent directory containing both the SeriousProton and EmptyEpsilon downloads. Change the CMake build command to point toward the `sdl2` frameworks by modifying the `SDL2_CONFIG_DIR` path to point to the `sdl2-config.cmake` supplied with the SDL Framework. This assumes that you have mounted the SDL2 disk image to the usual /Volumes/SDL2 location:
 
    ```sh
-   SDL2_CONFIG_DIR=where/you/created/sdl2-config/above
+   SDL2_CONFIG_DIR=/Volumes/SDL2/SDL2.framework/Versions/A/Resources/CMake
 
    # Get sources
    git clone https://github.com/daid/SeriousProton
