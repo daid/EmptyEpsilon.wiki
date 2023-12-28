@@ -104,15 +104,16 @@ Relocatable packages require Frameworks, which homebrew does not install.
    ```
 
    If your version of SDL2 isn't 2.0.20, change the value of `SDL2_VERSION` above to match.
-1. Create a `sdl2-config.cmake` file which targets the framework.
+1. Create a `sdl2-config.cmake` file which targets the framework. Save it somewhere you will be able to reference it later.
 
    ```sh
-   cat <<EOF > sdl2-config.cmake
    # By default, hdiutil will attach to /Volumes/SDL2
-   set(_SDL2_mountpoint /Volumes/SDL2)
-   find_library(SDL2_LIBRARIES SDL2 PATHS "${_SDL2_mountpoint}")
-   find_path(SDL2_INCLUDE_DIRS SDL.h PATHS "${SDL2_LIBRARIES}" PATH_SUFFIXES Headers)
-   EOF
+     set(_SDL2_mountpoint /Volumes/SDL2)
+     find_library(SDL2_LIBRARIES SDL2 PATHS "${_SDL2_mountpoint}")
+     find_path(SDL2_INCLUDE_DIRS SDL.h PATHS "${SDL2_LIBRARIES}" PATH_SUFFIXES Headers)
+     set(SDL2_FRAMEWORK_PATH "${_SDL2_mountpoint}/SDL2.framework")
+     set(SDL2_INCLUDE_DIR  "${SDL2_FRAMEWORK_PATH}/Headers")
+     set(SDL2_INCLUDE_DIRS "${SDL2_INCLUDE_DIR};${SDL2_FRAMEWORK_PATH}")
    ```
 
 ### Packaging
@@ -136,6 +137,8 @@ Follow the [basic app target](#basic-app-target) process, but change the CMake b
    # Package
    cmake --build _build --target package --parallel
    ```
+
+If you needed to inject version information as shown on the Builds page, this is the cmake statement you need to add that information to.
 
 If all goes well, you should end up with a `EmptyEpsilon*.dmg` in `_build` that is shareable.
 
