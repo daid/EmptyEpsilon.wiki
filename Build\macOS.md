@@ -108,12 +108,12 @@ Relocatable packages require Frameworks, which homebrew does not install.
 
    ```sh
    # By default, hdiutil will attach to /Volumes/SDL2
-     set(_SDL2_mountpoint /Volumes/SDL2)
-     find_library(SDL2_LIBRARIES SDL2 PATHS "${_SDL2_mountpoint}")
-     find_path(SDL2_INCLUDE_DIRS SDL.h PATHS "${SDL2_LIBRARIES}" PATH_SUFFIXES Headers)
-     set(SDL2_FRAMEWORK_PATH "${_SDL2_mountpoint}/SDL2.framework")
-     set(SDL2_INCLUDE_DIR  "${SDL2_FRAMEWORK_PATH}/Headers")
-     set(SDL2_INCLUDE_DIRS "${SDL2_INCLUDE_DIR};${SDL2_FRAMEWORK_PATH}")
+   set(_SDL2_mountpoint /Volumes/SDL2)
+   find_library(SDL2_LIBRARIES SDL2 PATHS "${_SDL2_mountpoint}")
+   find_path(SDL2_INCLUDE_DIRS SDL.h PATHS "${SDL2_LIBRARIES}" PATH_SUFFIXES Headers)
+   set(SDL2_FRAMEWORK_PATH "${_SDL2_mountpoint}/SDL2.framework")
+   set(SDL2_INCLUDE_DIR  "${SDL2_FRAMEWORK_PATH}/Headers")
+   set(SDL2_INCLUDE_DIRS "${SDL2_INCLUDE_DIR};${SDL2_FRAMEWORK_PATH}")
    ```
 
 ### Packaging
