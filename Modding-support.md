@@ -22,6 +22,8 @@ resources/mods/:
 ```
 and launch argument/`options.ini` entry can look like this: `mod=mod2` (so only files from `mod2` will be used. `mod1` and `mod3` will be ignored). 
 
+For Linux, you should put your mod in the hidden empty epsilon directory: $HOME/.emptyepsilon/resources/mods/... not in the installation directory (eg NOT in /usr/share/local/emptyepsilon/resources/mods)
+
 # How does mods work
 Mods in Empty Epsilon works by providing alternative files, than default files. 
 So mods can replace images, sounds, 3D models, LUA scripts that are directly referenced by the game, etc...
