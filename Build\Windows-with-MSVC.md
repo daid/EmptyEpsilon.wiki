@@ -8,7 +8,7 @@
 
 # Configuring (once)
 ## Setup.
-Clone both `daid/EmptyEpsilon` and `daid/SeriousProton`.
+Clone both [`daid/EmptyEpsilon`](https://github.com/daid/EmptyEpsilon) and [`daid/SeriousProton`](https://github.com/daid/SeriousProton).
 Extract the SDL2 archive somewhere.
 
 Create a `sdl2-config.cmake` at the root of where you extracted the SDL2 archive whith the following content:
