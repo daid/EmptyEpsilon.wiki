@@ -1,2 +1,2 @@
 # Topra III
-The home world of the ghost faction. Captured in 2227 in the fourth ghost uprising. The core of the planet is littered with enormous generators and mainframes, required by the 'council of truth' in their decision making. 
+The home world of the Ghost faction. Captured in 2227 during the fourth Ghost uprising. The core of the planet is littered with enormous generators and mainframes, required by the "Council of Truth" in their decision making. 
