@@ -13,7 +13,7 @@ Unless otherwise noted, settings with on/off values use 1 to represent enabled a
 - fsaa: Enable full-screen anti-aliasing. A value of 2 or more represents the multiplier in use.
 - first_person: Whether to default to first-person view in [[Main Screen]] and [[Single Pilot]] stations. Defaults to `1` (enabled).
 - fullscreen: Enable fullscreen mode. If disabled, run in windowed mode.
-- gl_debug: Enables [OpenGL debug output](https://www.khronos.org/opengl/wiki/Debug_Output). Defaults to disabled except in debug builds (see [[Build\Debug]]).
+- gl_debug: Enables [OpenGL debug output](https://www.khronos.org/opengl/wiki/Debug_Output). Defaults to disabled except in debug builds (see [[Build\Debug]](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Debug)).
   - gl_debug_synchronous: If enabled, OpenGL debug messages are produced synchronously if possible. Defaults to disabled except in debug builds, and has no effect if gl_debug is not enabled.
 - main_screen_camera_fov: Sets the field of view, in degrees, for the main screen view. Defaults to `60`.
 - main_screen_flags, ship_window_flags: Sets the visibility of spacedust, headings, and callsigns on the main screen and ship window views, respectively. These are additive flags, and the sum of the values determines which features are enabled. Defaults to `7`.
