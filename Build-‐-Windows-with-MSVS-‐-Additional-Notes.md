@@ -1,6 +1,6 @@
-```
-⚠️ This is a branch of the original "Build with Visual Studio" page with some extra notes, however these steps have not been fully tested.
-```
+_⚠️ This is a branch of the original ["Build with Visual Studio"](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-with-MSVC) page with some extra notes, however **these steps have not been fully tested**._
+
+---
 
 ⚠️ This guide assume some knowledge of Visual Studio and Git under windows.
 
