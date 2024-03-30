@@ -34,6 +34,37 @@ The Relay station can view the ship's log by tapping/clicking the tab along the 
 
 The Relay officer can hack enemy ships to degrade its systems. Hacking resembles one of two puzzle minigames, a Lights toggling game and a Minesweeping game. A successful hacking attempt temporarily reduces the target system's performance.
 
+### Lights
 ![Lights hacking minigame screenshot](https://i.imgur.com/9dU2wKa.png)
 
+This minigame is similar to the "Lights Out" or "Chasing Lights" puzzle, but has the opposite goal - turn on all the lights (instead of turning off all the lights).
+
+
+
+The size of the grid depends on the hacking difficulty setting (set by the server):
+
+- Simple: 3x3
+- Normal: 5x5
+- Difficult: 7x7
+- Fiendish: 9x9
+
+You can practice the minigame outside of Empty Epsilon at these two sites:
+
+- [https://daattali.com/shiny/lightsout/](https://daattali.com/shiny/lightsout/)
+- [http://chenschool.elementfx.com/lightsout/lightsout.html](http://chenschool.elementfx.com/lightsout/lightsout.html)
+
+### Mines
+
 ![Mine hacking minigame screenshot](https://i.imgur.com/ZltEb4o.png)
+
+This mini-game is similar to the classic "Minesweeper" game, however, you're allowed to make one mistake (represented by an 'X' on the tile) before the game is over.
+
+Pressing the `Reset` button will reset the game.
+
+The size of the grid depends on the hacking difficulty setting (set by the server):
+
+- Simple: 6x6
+- Normal: 8x8
+- Difficult: 10x10
+- Fiendish: 12x12
+
