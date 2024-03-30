@@ -1,5 +1,7 @@
 ⚠️ This guide assume some knowledge of Visual Studio and Git under windows.
 
+_Some [additional notes are available in subpage](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-with-MSVS-%E2%80%90-Additional-Notes), however, they have not been fully tested._
+
 # Prerequisites
 * [Visual Studio](https://visualstudio.microsoft.com/) - The [Community Edition](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16) is free.
 * [CMake](https://cmake.org/download/), at least 3.10.
