@@ -14,7 +14,7 @@ As with any EmptyEpsilon server, you must open port **35666** (TCP) on your fire
 
 EmptyEpsilon clients who can reach your system over the network should now be able to connect to your server.
 
-For a more detailed guide on setting up a headless host on a virtual private server, see [[Internet Play\Setting up a VPS host]].
+For a more detailed guide on setting up a headless host on a virtual private server, see [Internet Play\Setting up a VPS host](https://github.com/daid/EmptyEpsilon/wiki/Internet-Play-%E2%80%90-Setting-up-a-VPS-host).
 
 ## _headless_ option
 
