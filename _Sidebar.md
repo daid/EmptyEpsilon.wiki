@@ -7,6 +7,7 @@
       * [Engineering](https://github.com/daid/EmptyEpsilon/wiki/Engineering)
       * [Science](https://github.com/daid/EmptyEpsilon/wiki/Science)
       * [Relay](https://github.com/daid/EmptyEpsilon/wiki/Relay)
+          * [Hacking](https://github.com/daid/EmptyEpsilon/wiki/Relay#hacking)
     * 3-4 Player Crews
       * [Tactical](https://github.com/daid/EmptyEpsilon/wiki/Tactical)
       * [Engineering+](https://github.com/daid/EmptyEpsilon/wiki/Engineering-(plus))
