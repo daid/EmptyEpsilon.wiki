@@ -78,7 +78,7 @@ Build from source for a Windows target:
 
 - [Windows](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows)
 - [Windows using MSVC](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-with-MSVC)
-- [Windows Subsystem for Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-on-Linux)
+- [Windows Subsystem for Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-on-WSL)
 - [Debian Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-on-Linux)
 
 If builds fail with "Fatal error: Windows.h: No such file or directory", see [discord/gamesdk-and-dispatch issue #100](https://github.com/discord/gamesdk-and-dispatch/issues/100) for workarounds.
