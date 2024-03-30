@@ -11,7 +11,7 @@ The **Helms** console controls the ship's orientation and propulsion.
 
 The Helms officer is responsible for these tasks:
 
--   Navigating the ship per the [[Captain's|Captain]] orders while avoiding hazards
+-   Navigating the ship per the [Captain's](https://github.com/daid/EmptyEpsilon/wiki/Main-Screen) orders while avoiding hazards
 -   Plotting safe long-distance courses by coordinating with the [[Science]] and [[Relay]] officers
 -   Docking with stations and ships by coordinating with the [[Relay]] officer
 -   Executing tactical combat maneuvers by coordinating with the [[Science]] and [[Weapons]] officers
