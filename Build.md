@@ -10,7 +10,7 @@
 
 In order to communicate with each other, the server and all clients need to share the same version number. Servers and clients whose version numbers are `0` bypass this check. In any case, they might not function properly with each other if built from different codebases.
 
-If you intend to play using the official builds, for example, ensure that you're on the same codebase by checking out the release tag. You can see these tags [here](https://github.com/daid/EmptyEpsilon/tags) or by running `git tag --sort -v:refname`. You also should override the version numbering in the build scripts, as by default the current **compile** date (not the tag/release/etc.) is used to generate the version number.
+If you intend to play using the official builds, for example, ensure that you're on the same codebase by checking out the release tag. You can view these tags [in the GitHub repository](https://github.com/daid/EmptyEpsilon/tags) or by running `git tag --sort -v:refname`. You also should override the version numbering in the build scripts, as by default the current **compile** date (not the tag/release/etc.) is used to generate the version number.
 
 For example, to create builds which share the same codebase with the October 28, 2022, official builds, check out the corresponding release tag, being in the SeriousProton and EmptyEpsilon directories:
 
@@ -62,7 +62,7 @@ To enable debug features in a build, add a build type define to the relevant CMa
 -DCMAKE_BUILD_TYPE="Debug"
 ```
 
-For details, see [the Debug build page|Build\Debug](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Debug).
+For details, see [[Build ‐ Debug]].
 
 An alternative to debug that could help find problems, but won't abruptly stop the server on certain conditions:
 
@@ -76,10 +76,10 @@ An alternative to debug that could help find problems, but won't abruptly stop t
 
 Build from source for a Windows target:
 
-- [Windows](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows)
-- [Windows using MSVC](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-with-MSVC)
-- [Windows Subsystem for Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-on-WSL)
-- [Debian Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-on-Linux)
+- [[Build ‐ Windows]]
+- [[Build ‐ Windows with MSVC]]
+- [[Build ‐ Windows on WSL]]
+- [[Build ‐ Windows on Linux]] (Debian)
 
 If builds fail with "Fatal error: Windows.h: No such file or directory", see [discord/gamesdk-and-dispatch issue #100](https://github.com/discord/gamesdk-and-dispatch/issues/100) for workarounds.
 
@@ -87,17 +87,19 @@ If builds fail with "Fatal error: Windows.h: No such file or directory", see [di
 
 Build from source for a Linux target:
 
-- [Debian Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Linux-%E2%80%90-Debian) for any Debian-based distribution, including Debian, Ubuntu, and Raspbian for the Raspberry Pi
-- [Alpine Linux for Raspberry Pi](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-RPi-%E2%80%90-Alpine)
-- [Alpine Linux (general)](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Alpine)
-- [Fedora Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Linux-%E2%80%90-Fedora)
-- [OpenSuSE Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Linux-%E2%80%90-OpenSuSE)
-- [Nix/NixOS](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Linux-%E2%80%90-Nix) for systems with [[Nix|https://nixos.org/nix]] (package manager) installed or for NixOS
+- [[Build ‐ Linux ‐ Debian]] for any Debian-based distribution, including Debian, Ubuntu, and Raspbian for the Raspberry Pi
+- [[Build ‐ Alpine]] for Alpine Linux
+- [[Build ‐ RPi ‐ Alpine]] for Alpine Linux on Raspberry Pi
+- [[Build ‐ Linux ‐ Fedora]]
+- [[Build ‐ Linux ‐ OpenSuSE]]
+- [[Build ‐ Linux ‐ Nix]] for systems with [[Nix|https://nixos.org/nix]] (package manager) installed or for NixOS
 
 ### Android
 
-[Android build instructions](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Android)
+[[Build ‐ Android]]
 
 ### macOS/OS X
 
-[macOS/OS X instructions](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-macOS)
+macOS builds are possible but not fully supported.
+
+[[Build ‐ macOS]]
