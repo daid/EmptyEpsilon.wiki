@@ -62,7 +62,7 @@ To enable debug features in a build, add a build type define to the relevant CMa
 -DCMAKE_BUILD_TYPE="Debug"
 ```
 
-For details, see [[the Debug build page|Build\Debug]].
+For details, see [the Debug build page|Build\Debug](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Debug).
 
 An alternative to debug that could help find problems, but won't abruptly stop the server on certain conditions:
 
@@ -76,10 +76,10 @@ An alternative to debug that could help find problems, but won't abruptly stop t
 
 Build from source for a Windows target:
 
-- [[Windows|Build\Windows]]
-- [[Windows using MSVC|Build\Windows-with-MSVC]]
-- [[Windows Subsystem for Linux|Build\Windows-on-WSL]]
-- [[Debian Linux|Build\Windows-on-Linux]]
+- [Windows](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows)
+- [Windows using MSVC](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-with-MSVC)
+- [Windows Subsystem for Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-on-Linux)
+- [Debian Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-on-Linux)
 
 If builds fail with "Fatal error: Windows.h: No such file or directory", see [discord/gamesdk-and-dispatch issue #100](https://github.com/discord/gamesdk-and-dispatch/issues/100) for workarounds.
 
@@ -87,17 +87,17 @@ If builds fail with "Fatal error: Windows.h: No such file or directory", see [di
 
 Build from source for a Linux target:
 
-- [[Debian Linux|Build\Linux\Debian]] for any Debian-based distribution, including Debian, Ubuntu, and Raspbian for the Raspberry Pi
-- [[Alpine Linux for Raspberry Pi|Build\RPi\Alpine]]
-- [[Alpine Linux (general)|Build\Alpine]]
-- [[Fedora Linux|Build\Linux\Fedora]]
-- [[OpenSuSE Linux|Build\Linux\OpenSuSE]]
-- [[Nix/NixOS|Build\Linux\Nix]] for systems with [[Nix|https://nixos.org/nix]] (package manager) installed or for NixOS
+- [Debian Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Linux-%E2%80%90-Debian) for any Debian-based distribution, including Debian, Ubuntu, and Raspbian for the Raspberry Pi
+- [Alpine Linux for Raspberry Pi](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-RPi-%E2%80%90-Alpine)
+- [Alpine Linux (general)](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Alpine)
+- [Fedora Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Linux-%E2%80%90-Fedora)
+- [OpenSuSE Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Linux-%E2%80%90-OpenSuSE)
+- [Nix/NixOS](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Linux-%E2%80%90-Nix) for systems with [[Nix|https://nixos.org/nix]] (package manager) installed or for NixOS
 
 ### Android
 
-[[Android build instructions|Build\Android]]
+[Android build instructions](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Android)
 
 ### macOS/OS X
 
-[[macOS/OS X instructions|Build\macOS]]
+[macOS/OS X instructions](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-macOS)
