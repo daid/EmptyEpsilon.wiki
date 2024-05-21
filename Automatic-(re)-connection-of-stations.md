@@ -36,7 +36,8 @@ Value should be the screen number (based on [ECrewPosition](https://github.com/d
 1. commsOnly (extras, labeled Comms)
 1. shipLog (extras, labeled Ship's Log)
 
-Set this to 65535 to autoconnect the device to the Main Screen.
+Set this to 1000-1360 for a ship window with an angle of 0-360°.
+Set this to anything else up to 65535 to autoconnect the device to the Main Screen.
 
 ### autocontrolmainscreen 
 
