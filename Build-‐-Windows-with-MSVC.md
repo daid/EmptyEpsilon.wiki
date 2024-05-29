@@ -15,7 +15,7 @@ _Some [additional notes are available in subpage](https://github.com/daid/EmptyE
 Clone both [`daid/EmptyEpsilon`](https://github.com/daid/EmptyEpsilon) and [`daid/SeriousProton`](https://github.com/daid/SeriousProton).
 Extract the SDL2 archive somewhere.
 
-Create a `sdl2-config.cmake` at the root of where you extracted the SDL2 archive whith the following content:
+Create a `sdl2-config.cmake` at the root of where you extracted the SDL2 archive with the following content:
 ```cmake
 # Tweak these to fit your need.
 set(_SDL2_version 2.0.16)
@@ -59,6 +59,7 @@ target_link_libraries(SDL2::SDL2 INTERFACE SDL2::SDL2main)
     * Value: Browse to where you created the `sdl2-config.cmake`file.
 6. Click `Configure`
     * Select your appropriate project versions and compiler arch. The defaults are a good choice.
+    * You may get "Permission Denied" errors. If this happens, try running CMake as administrator.
 7. Click `Generate`
 8. Click `Open Project` or browse to the build directory you chose and open the sln from there.
 
