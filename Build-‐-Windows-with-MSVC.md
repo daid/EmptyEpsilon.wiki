@@ -1,4 +1,5 @@
 ⚠️ This guide assume some knowledge of Visual Studio and Git under windows.
+
 ⚠️ MSVC is not an build method "officially" supported by the project, these instructions are community driven. Patches that improve MSVC support are welcome, but MSVC builds are not guaranteed to work.
 
 _Some [additional notes are available in subpage](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-with-MSVS-%E2%80%90-Additional-Notes), however, they have not been fully tested._
