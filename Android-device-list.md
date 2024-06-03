@@ -14,10 +14,17 @@ _As of the 2022-10-28 release_
 - Nokia 6.1 (Android 9)
 - Google Nexus 4 (Android 8/Nitrogen OS ROM)
 - Samsung Galaxy S6 (Android 7)
+- Cubot x30 (Android 10)
+- Teclast P80x (Android 9)
+- Elephone U (Android 7)
+- Elephone U Pro (Android 10/Pixel Experience Rom)
+- Samsung Galaxy Fold 4 (Android 14)
+
 
 ## Not known to work
-
+-   Anything with less than OpenGL ES 2.0
 -   Galaxy Tab (1) 10.1 reported in #234
+
 
 ## Deprecated content
 
