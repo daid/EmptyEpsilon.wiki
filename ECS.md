@@ -28,7 +28,7 @@ With the post-ECS engine, this is no longer the case. Ship templates are loaded 
 
 A lot of care was put into ensuring most of the older scenario code could still run unmodified. All functions that you know and love are still available. And actually defined in lua code now. So if you call `ship:setPosition(x, y)` that actually runs a lua function which then updates the proper component.
 
-**HOWEVER** there is one major thing that is no longer available. And that is `obj.typeName` this used to be a string that can be used to check what type of object something is. However, as objects can no be mixed and mashed, it no longer makes sense. So usage of `obj.typeName` need to be replaced with different checks. Usually it not a specific object type you want to check for, but a certain property.
+**HOWEVER** there is one major thing that is no longer available. And that is `obj.typeName` this used to be a string that can be used to check what type of object something is. However, as objects can now be mixed and matched, it no longer makes sense. So usage of `obj.typeName` need to be replaced with different checks. Usually it's not a specific object type you want to check for, but a certain property.
 
 For example, `if obj.typeName == "ScanProbe" then` can be replaced with `if obj.components.share_short_range_radar then` instead of checking if something is a probe, we check if it has the component that makes it a probe.
 
