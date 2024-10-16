@@ -6,6 +6,9 @@ Unless otherwise noted, settings with on/off values use 1 to represent enabled a
 
 - Windows: In the EmptyEpsilon directory.
 - Linux, macOS: In an `.emptyepsilon` directory within your user's home directory (`~/.emptyepsilon`)
+- Linux if installed via Flatpak: `~/.var/app/io.github.daid.EmptyEpsilon/config/` (`$XDG_CONFIG_HOME`)
+
+You can change this by setting the `$EE_CONF_DIR` environment variable.
 
 ## Graphical settings
 
