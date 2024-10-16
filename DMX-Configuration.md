@@ -18,11 +18,13 @@ This article shows the basics of configuration but doesn't cover DMX device setu
 
 The file is not created by game so it needs to be created manually. The table below shows where `hardware.ini` must be created.
 
-| Operation system | Location of `hardware.ini`                                           |
-|------------------|----------------------------------------------------------------------|
-| Linux, Mac OS X  | `~/.emptyepsilon/hardware.ini`                                       |
-| Windows          | `hardware.ini` is in the same directory where `EmptyEpsilon.exe` is. |
+| Operation system | Location of `hardware.ini`                                                |
+|------------------|---------------------------------------------------------------------------|
+| Linux, Mac OS X  | `~/.emptyepsilon/hardware.ini`                                            |
+| Linux (Flatpak)  | `~/.var/app/io.github.daid.EmptyEpsilon/config/emptyepsilon/hardware.ini` |
+| Windows          | `hardware.ini` is in the same directory where `EmptyEpsilon.exe` is.      |
 
+If the environment variable `$EE_CONF_DIR` is set, the location will be `$EE_CONF_DIR/hardware.ini`
 
 ## Sections
 `hardware.ini` consists of sections. Each section starts with `[...]` and ends with an empty line. Comment lines start with `#`.
