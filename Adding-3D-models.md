@@ -4,7 +4,7 @@ EmptyEpsilon can use OBJ models. To make new OBJ models available for use:
 2.  Add a `ModelData()` entry to `EmptyEpsilon/scripts/model_data.lua`. For example, the following code:
     -   adds a model named `gentest` from OBJ file `gentest.obj`
     -   uses `gentest.png` for its texture
-    -   uses `gentest_diffuse.png` for its specular/reflective) map
+    -   uses `gentest_diffuse.png` for its specular/reflective map
     -   uses `gentest_illumination.png` for its illumination map
     -   scales the model up 24x
     -   sets its in-game radius to 120 meters
@@ -51,7 +51,7 @@ Since `model_data.lua` is a Lua script file, you can use scripting tools (such a
 -   `:setName(string name)`: The model's name, which is used to refer to the model in ship template scripts.
 -   `:setMesh(string mesh_name)`: The relative path to the mesh file within `resources` (or `packs`).
 -   `:setTexture(string texture_name)`: The relative path to a texture file...
--   `:setSpecular(string specular_texture_name)`: ... normal map ...
+-   `:setSpecular(string specular_texture_name)`: ... specular map ...
 -   `:setIllumination(string illumination_texture_name)`: ... and illumination map.
 -   `:setRenderOffset(sf::Vector3f mesh_offset)`: Offset the mesh's position by this amount. Useful to recenter the model if its center point in the mesh file is not at `0, 0, 0`.
 -   `:setScale(float scale)`: Scale the mesh by this multiplier.
