@@ -4,7 +4,7 @@ EmptyEpsilon can use OBJ models. To make new OBJ models available for use:
 2.  Add a `ModelData()` entry to `EmptyEpsilon/scripts/model_data.lua`. For example, the following code:
     -   adds a model named `gentest` from OBJ file `gentest.obj`
     -   uses `gentest.png` for its texture
-    -   uses `gentest_diffuse.png` for its normal (specular/reflective) map
+    -   uses `gentest_diffuse.png` for its specular/reflective) map
     -   uses `gentest_illumination.png` for its illumination map
     -   scales the model up 24x
     -   sets its in-game radius to 120 meters
