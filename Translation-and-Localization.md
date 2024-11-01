@@ -78,6 +78,7 @@ To save time when translating scenarios authored by [@Xansta](https://github.com
 
 ### Notation Legend
 
+```
 I = Contexts and their content Identical from one scenario to another - often repeated in some Xansta scenarios.
 D = multi-scenario contexts but with Different content.
 U = Contexts Unique to their scenario (surely no duplication elsewhere).
@@ -85,24 +86,26 @@ U = Contexts Unique to their scenario (surely no duplication elsewhere).
 OK = check in progress
 >> = final context
 () = secondary
+```
 
 If possible, avoid using the same exact names as the functions to make it easier to find and to avoid errors when making changes.
 
-M = Main.po
-1 = Deliver Ambassador Gremus
-2 = What the Dickens
-3 = Pvp
-4 = Escape
-5 = Defender Hunter
-6 = Gaps
-7 = Allies and Enemies
-8 = Basic
-9 = Waves
-A = Training
-B = Beacon of Light
-C = Edge of Space
-D = Atlantis
-E = gftp
+M = Main.po  
+1 = Deliver Ambassador Gremus  
+2 = What the Dickens  
+3 = Pvp  
+4 = Escape  
+5 = Defender Hunter  
+6 = Gaps  
+7 = Allies and Enemies  
+8 = Basic  
+9 = Waves  
+A = Training  
+B = Beacon of Light  
+C = Edge of Space  
+D = Atlantis  
+E = gftp  
+
 
 ### Context Groups
 
