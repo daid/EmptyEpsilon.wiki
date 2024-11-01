@@ -45,8 +45,9 @@ To update the main English translation file, run the Makefile target "update_loc
 
 ## Adding translations of shared Lua script and scenario text
 
-Each scenario file, including the tutorials, and shared Lua script file should also have a corresponding `.po` translation file in the `scripts/locale` directory. For example, the French translation file for [`scripts/scenario_03_waves.lua`](https://github.com/aBlueShadow/EmptyEpsilon/blob/master/scripts/scenario_03_waves.lua) is located at [`scripts/locale/scenario_03_waves.fr.po`](https://github.com/aBlueShadow/EmptyEpsilon/blob/master/scripts/locale/scenario_03_waves.fr.po).
-
+Each scenario file, including the tutorials, and shared Lua script file should also have a corresponding `.po` translation file in the `scripts/locale` directory. For example, the French translation file for [`scripts/scenario_03_waves.lua`](https://github.com/daid/EmptyEpsilon/blob/master/scripts/scenario_03_waves.lua) is located at [`scripts/locale/scenario_03_waves.fr.po`](https://github.com/daid/EmptyEpsilon/blob/master/scripts/locale/scenario_03_waves.fr.po).
+As science database it fed from multiple sources (ship templates, faction info), its translation is stored in multiple files in the 
+`scripts/locale` directory and sub-directories.
 While EmptyEpsilon loads translations automatically if present, no script generates the initial translation file.
 
 ## Best practices
