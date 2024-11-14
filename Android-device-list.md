@@ -4,7 +4,7 @@ You can also [search for Android-related issues](https://github.com/daid/EmptyEp
 
 ## Known working devices
 
-_As of the 2022-10-28 release_
+_As of the 2024.08.09 release_
 
 - Google Pixel 6a (Android 13)
 - Google Pixel 3a (Android 12)
@@ -19,6 +19,7 @@ _As of the 2022-10-28 release_
 - Elephone U (Android 7)
 - Elephone U Pro (Android 10/Pixel Experience Rom)
 - Samsung Galaxy Fold 4 (Android 14)
+- Samsung SM-M315F (Android 12)
 
 
 ## Not known to work
