@@ -1,3 +1,5 @@
+# Build ‐ macOS
+
 Be sure to check [[Build]] for generic instructions.
 
 EmptyEpsilon supports building on both Intel and M-series ARM (M1, M2, etc.) architectures.
@@ -82,67 +84,85 @@ set(ENV{MACOSX_DEPLOYMENT_TARGET} "11.0")
 
 Since May 2021, EE supports packaging a DMG directly through CMake that contains all necessary dependencies for distribution to players.
 
-This requires `cmake` and `ninja` to be installed, which you can do via homebrew:
+1. Install the [Homebrew](http://brew.sh/) package manager to install some dependencies before compiling EmptyEpsilon.
+2. Install `cmake` and `ninja` to be installed, which you can do via homebrew:
+    - ```sh
+      brew install cmake ninja
+      ```
+3. Create a folder to put all of your EmptyEpsilon files. For example, `~/Documents/emptyepsilon-compile`
+4. Download SDL2
+    - To generate a DMG package, you *cannot use the sdl2 package from homebrew!*. Relocatable packages require Frameworks, which homebrew does not install.
+    - > **NOTE:** Frameworks and homebrew-installed libraries for SDL2 should not be installed simultaneously. However, brew's `sdl2` package might be installed as a dependency of other homebrew packages, particularly `ffmpeg`. If you have issues building EmptyEpsilon, you might need to remove all such homebrew package dependencies so you can remove the `sdl2` package.
+   1. Create a folder to put your SDL2 `.dmg` file. For example, `~/Documents/emptyepsilon-compile/SDL2-dmg`
+   2. [Download the official SDL2 DMG release](https://github.com/libsdl-org/SDL/releases) and save it in `~/Documents/emptyepsilon-compile/SDL2-dmg`.
+5. Open a terminal and change directories to `~/Documents/emptyepsilon-compile/SDL2-dmg`
+6. Run the following:
+    - ```sh
+      # Update the following version number to the version you downloaded
+      cd ~/Documents/emptyepsilon-compile/SDL2-dmg
+      export SDL2_VERSION=2.30.9
+      hdiutil attach SDL2-${SDL2_VERSION}.dmg
+      ```
+7. Clone a copy of the [EmptyEpsilon](https://github.com/daid/EmptyEpsilon) and [SeriousProton](https://github.com/daid/SeriousProton) source code in `~/Documents/emptyepsilon-compile`
+    - ```sh
+      cd ~/Documents/emptyepsilon-compile
+      git clone https://github.com/daid/SeriousProton
+      git clone https://github.com/daid/EmptyEpsilon
+      ```
+8. Decide which version of EmptyEpsilon you'd like to compile. Check out the appropriate git tag:
+    - ```sh
+      cd ~/Documents/emptyepsilon-compile/SeriousProton
+      git checkout EE-2024.08.09
+      cd ~/Documents/emptyepsilon-compile/EmptyEpsilon
+      git checkout EE-2024.08.09
+      ```
+9.  Create a `sdl2-config.cmake` file which targets the framework. Save it as `~/Documents/emptyepsilon-compile/sdl2-config.cmake`
+    - ```sh
+      # sdl2-config.cmake
 
-```sh
-brew install cmake ninja
-```
+      # By default, hdiutil will attach to /Volumes/SDL2
+      set(_SDL2_mountpoint /Volumes/SDL2)
+      find_library(SDL2_LIBRARIES SDL2 PATHS "${_SDL2_mountpoint}")
+      find_path(SDL2_INCLUDE_DIRS SDL.h PATHS "${SDL2_LIBRARIES}" PATH_SUFFIXES Headers)
+      set(SDL2_FRAMEWORK_PATH "${_SDL2_mountpoint}/SDL2.framework")
+      set(SDL2_INCLUDE_DIR  "${SDL2_FRAMEWORK_PATH}/Headers")
+      set(SDL2_INCLUDE_DIRS "${SDL2_INCLUDE_DIR};${SDL2_FRAMEWORK_PATH}")
+      ```
+10. Change directories to your EmptyEpsilon source code directory:
+    - ```sh
+      cd ~/Documents/emptyepsilon-compile/EmptyEpsilon
+      ```
+11. Run the following commands:
+      1. ```sh
+         # Run this from your EmptyEpsilon source code directory: ~/Documents/emptyepsilon-compile/EmptyEpsilon
 
-### SDL2
+         SDL2_CONFIG_DIR=..
+         ```
+      2. ```sh
+         # Run this from your EmptyEpsilon source code directory: ~/Documents/emptyepsilon-compile/EmptyEpsilon
+         
+         # Be sure to update `DCPACK_PACKAGE_VERSION_MAJOR`, `DCPACK_PACKAGE_VERSION_MINOR`,
+         # and `DCPACK_PACKAGE_VERSION_PATCH` to match the version number you've selected to compile
 
-To generate a DMG package, you *cannot use the sdl2 package from homebrew!*.
-Relocatable packages require Frameworks, which homebrew does not install.
+         cmake -G Ninja \
+            -DCMAKE_BUILD_TYPE:STRING=RelWithDebInfo \
+            -DCPACK_GENERATOR:STRING=DragNDrop \
+            -DSDL2_DIR:PATH=$SDL2_CONFIG_DIR \
+            -DSERIOUS_PROTON_DIR=../SeriousProton \
+            -DCPACK_PACKAGE_VERSION_MAJOR=2024 \
+            -DCPACK_PACKAGE_VERSION_MINOR=08 \
+            -DCPACK_PACKAGE_VERSION_PATCH=09 \
+            -B _build
+         ```  
 
-> **NOTE:** Frameworks and homebrew-installed libraries for SDL2 should not be installed simultaneously. However, brew's `sdl2` package might be installed as a dependency of other homebrew packages, particularly `ffmpeg`. If you have issues building EmptyEpsilon, you might need to remove all such homebrew package dependencies so you can remove the `sdl2` package.
+      3. ```sh
+         # Run this from your EmptyEpsilon source code directory: ~/Documents/emptyepsilon-compile/EmptyEpsilon
 
-1. [Download the official SDL2 DMG release](https://libsdl.org/download-2.0.php) and mount it in a convenient location. The SDL2 website has separate links for runtime binaries and development libraries, but the macOS DMG images for each are identical.
-1. Run the following from the directory where you downloaded the SDL2 DMG:
+         cmake --build _build --target package --parallel
+         ```
+12. If compilation finishes successfully, you should have an EmptyEpsilon `.dmg` in your `~/Documents/emptyepsilon-compile/EmptyEpsilon/_build/` directory, that can be used to install the game or shared with others.
 
-   ```sh
-   export SDL2_VERSION=2.0.20
-   hdiutil attach SDL2-${SDL2_VERSION}.dmg
-   ```
-
-   If your version of SDL2 isn't 2.0.20, change the value of `SDL2_VERSION` above to match.
-1. Create a `sdl2-config.cmake` file which targets the framework. Save it somewhere you will be able to reference it later.
-
-   ```sh
-   # By default, hdiutil will attach to /Volumes/SDL2
-   set(_SDL2_mountpoint /Volumes/SDL2)
-   find_library(SDL2_LIBRARIES SDL2 PATHS "${_SDL2_mountpoint}")
-   find_path(SDL2_INCLUDE_DIRS SDL.h PATHS "${SDL2_LIBRARIES}" PATH_SUFFIXES Headers)
-   set(SDL2_FRAMEWORK_PATH "${_SDL2_mountpoint}/SDL2.framework")
-   set(SDL2_INCLUDE_DIR  "${SDL2_FRAMEWORK_PATH}/Headers")
-   set(SDL2_INCLUDE_DIRS "${SDL2_INCLUDE_DIR};${SDL2_FRAMEWORK_PATH}")
-   ```
-
-### Packaging
-
-Follow the [basic app target](#basic-app-target) process, but change the CMake build command to point toward the `sdl2` frameworks by modifying the `SDL2_CONFIG_DIR` path to point to the `sdl2-config.cmake` you created:
-
-   ```sh
-   SDL2_CONFIG_DIR=where/you/created/sdl2-config/above
-
-   # Get sources
-   git clone https://github.com/daid/SeriousProton
-   git clone https://github.com/daid/EmptyEpsilon
-
-   # Configure
-   cmake -G Ninja \
-     -DCMAKE_BUILD_TYPE:STRING=RelWithDebInfo \
-     -DCPACK_GENERATOR:STRING=DragNDrop \
-     -DSDL2_DIR:PATH=$SDL2_CONFIG_DIR \
-     -S EmptyEpsilon -B _build
-
-   # Package
-   cmake --build _build --target package --parallel
-   ```
-
-If you needed to inject version information as shown on the Builds page, this is the cmake statement you need to add that information to.
-
-If all goes well, you should end up with a `EmptyEpsilon*.dmg` in `_build` that is shareable.
-
-### Troubleshooting
+# Troubleshooting
 
 If the build fails with an error about the freetype framework being missing:
 
@@ -170,7 +190,7 @@ CMAKE_PREFIX_PATH=/usr/local/lib/freetype.framework cmake --build _build --targe
 
 This might build the DMG, but the resulting app might still fail with a missing freetype library error, in which case ?? please help
 
-## Legacy
+# Legacy
 
 The content below is old, kept for posterity. Dive in at your own risk!
 
@@ -179,7 +199,7 @@ The content below is old, kept for posterity. Dive in at your own risk!
 
   As of macOS 10.15 (Catalina), 32-bit applications are no longer supported. `wine` does not run on Catalina and `wine64` will not run Windows builds of EmptyEpsilon.
 
-### Bundling dependencies (optional)
+## Bundling dependencies (optional)
 
 By using the above process, end users who try to run your app bundle builds must also install `sfml` in order to play. To avoid this, you can bundle the required dependencies using [`dylibbundler`](https://github.com/auriamg/macdylibbundler), which copies the libraries into the app bundle and updates the EmptyEpsilon executable within the bundle to link them.
 
@@ -206,7 +226,7 @@ dylibbundler \
 
 This will output many warnings that you can disregard. The changes this makes to `EmptyEpsilon.app` will increase the bundle's size slightly but should allow you to run the app bundle on Macs that do not have SFML libraries installed.
 
-### Packaging into a DMG disk image (optional)
+## Packaging into a DMG disk image (optional)
 
 To compress the `EmptyEpsilon.app` bundle and other useful files (such as `script_reference.html`), you can build a disk image (DMG).
 
