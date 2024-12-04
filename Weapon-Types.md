@@ -14,10 +14,10 @@ Beam weapons fire at a target's hull by default, but the Weapons officer can als
 
 Missiles are one of a ship's most destructive weapons. Before a missile can be fired, the Weapons officer selects it, then selects one of the weapon tubes to load it. Loading and unloading weapon tubes takes time. (Mines are also be loaded into a special type of weapon tube.) Weapon tubes face a specific direction, and some ships only have tubes on certain sides of a ship, making cooperation with the helms officer's maneuvers especially important.
 
-The size of a missile tube is shown at upper right:
-S for Small & fast
-M for Medium
-L for Large & slow
+The size of a missile tube is shown at upper right, counting down from the top tube:<br/>
+S for Small & fast<br/>
+M for Medium<br/>
+L for Large & slow<br/><br/>
 
 To fire a missile, the Weapons officer presses a loaded missile tube. Except for HVLIs, missiles try to home in on the target then selected by the Weapons officer. Otherwise, the missile is dumb-fired and flies in a straight line from its tube. The Weapons officer can choose to lock the tube's aim onto a target or click the Lock button to the top right of the radar to manually angle a shot.
 
