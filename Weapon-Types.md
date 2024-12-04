@@ -14,7 +14,12 @@ Beam weapons fire at a target's hull by default, but the Weapons officer can als
 
 Missiles are one of a ship's most destructive weapons. Before a missile can be fired, the Weapons officer selects it, then selects one of the weapon tubes to load it. Loading and unloading weapon tubes takes time. (Mines are also be loaded into a special type of weapon tube.) Weapon tubes face a specific direction, and some ships only have tubes on certain sides of a ship, making cooperation with the helms officer's maneuvers especially important.
 
-To fire a missile, the Weapons officer presses a loaded missile tube. Except for HVLIs, missiles home in on any target selected by the Weapons officer. Otherwise, the missile is dumb-fired and flies in a straight line from its tube. The Weapons officer can choose to lock the tube's aim onto a target or click the Lock button to the top right of the radar to manually angle a shot.
+The size of a missile tube is shown at upper right:
+S for Small & fast
+M for Medium
+L for Large & slow
+
+To fire a missile, the Weapons officer presses a loaded missile tube. Except for HVLIs, missiles try to home in on the target then selected by the Weapons officer. Otherwise, the missile is dumb-fired and flies in a straight line from its tube. The Weapons officer can choose to lock the tube's aim onto a target or click the Lock button to the top right of the radar to manually angle a shot.
 
 Overpowering the missile weapons system increases the loading and unloading rate of missile tubes, while damage to the system or underpowering has the opposite effect.
 
@@ -37,6 +42,8 @@ Some captains oppose the use of nuclear weapons because their large explosions c
 A homing missile that deals powerful damage to the shields of all ships within 1U of detonation, but doesn't damage physical systems or hulls.
 
 The electromagnetic pulse missile (EMP) reproduces the disruptive effects of a nuclear explosion, but without the destructive properties. The EMP missile is also smaller and easier to store than heavy nukes. Many captains (and pirates) prefer EMPs over nukes for these reasons, and use them to knock out targets' shields before closing to disable them with focused beam fire.
+
+EMPs can have a beneficial effect on friendly &  neutral ships & stations when specifically requested, but if not requested will have the same disruptive effect as when used on enemy targets. 
 
 ### Mines
 
