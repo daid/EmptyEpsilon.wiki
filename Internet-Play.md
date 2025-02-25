@@ -13,11 +13,11 @@ Forward these ports to the computer running EmptyEpsilon, and make sure they are
 
 ### Connecting the Server
 
-If you enable port forwarding in your network and choose "Start Server", then set "Server Visibility" to "Internet", your server should register itself to the master server.
+If you enable port forwarding in your network and choose "Start Server", then set "List on Master Server" to "Yes", your server should register itself to the master server.
 
 ### Connecting the Client
 
-If you enable port forwarding in your network and choose "Start Client", then "Internet", you should be able to discover servers registered to the master server, if any are online.
+If you choose "Start Client", you should be able to discover servers registered to the master server, if any are online.
 
 ## Dedicated Servers
 
