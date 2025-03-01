@@ -13,7 +13,7 @@ Forward these ports to the computer running EmptyEpsilon, and make sure they are
 
 ### Connecting the Server
 
-If you enable port forwarding in your network and choose "Start Server", then set "List on Master Server" to "Yes", your server should register itself to the master server.
+If you enable port forwarding in your network and choose "Start Server", then set "List on Master Server" to "Yes", your server should register itself to the master server. You should also set a server password if you want to avoid uninvited players.
 
 ### Connecting the Client
 
