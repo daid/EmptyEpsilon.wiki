@@ -2,6 +2,8 @@
 
 > To automatically connect and reconnect clients to a server, see [[Automatic (re) connection of stations]].
 
+> To run the server without the UI, for instance on a remote shell, see [[Headless Dedicated Server]].
+
 ## Network ports
 
 By default, clients communicate with servers over port **35666**. Ensure that this port is open on both the server and any clients. If necessary, set a different port during the server setup.
