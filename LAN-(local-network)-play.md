@@ -2,7 +2,7 @@
 
 ## Network ports
 
-Clients communicate with servers over port **35666**. Ensure that this port is open on both the server and any clients.
+By default, clients communicate with servers over port **35666**. Ensure that this port is open on both the server and any clients. If necessary, set a different port during the server setup.
 
 LAN clients can also autodiscover running EmptyEpsilon servers if UDP port **35666** is open for both systems.
 
@@ -12,7 +12,7 @@ LAN clients can also autodiscover running EmptyEpsilon servers if UDP port **356
 1. Click "Start server".
 
    ![image](https://github.com/user-attachments/assets/85be5dbb-aa61-4cfb-b086-4fcbad4ab187)
-1. Optionally set a server name, password, a GM control code (to manage access to GM functions and ships), and a server port.
+1. Optionally set a server name, password, a GM control code (to manage access to GM functions and ships), and a server port (defaulting to **35666**).
 
    Leave "List on master server", which is for internet play, set to "No".
 1. Take note of the server IP.
