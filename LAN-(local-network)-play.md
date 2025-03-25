@@ -1,5 +1,7 @@
 > To configure EmptyEpsilon for online play over the internet, see [[Internet play]]. Many of these steps might also work for clients connecting to a server that's on the same virtual private network (VPN).
 
+> To automatically connect and reconnect clients to a server, see [[Automatic (re) connection of stations]].
+
 ## Network ports
 
 By default, clients communicate with servers over port **35666**. Ensure that this port is open on both the server and any clients. If necessary, set a different port during the server setup.
