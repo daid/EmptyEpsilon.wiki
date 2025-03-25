@@ -30,6 +30,7 @@
 * Setting up a Game
     * [Install official releases](https://github.com/daid/EmptyEpsilon/wiki/Install-official-releases)
     * [Android device list](https://github.com/daid/EmptyEpsilon/wiki/Android-device-list)
+    * [LAN (local network) Play](https://github.com/daid/EmptyEpsilon/wiki/LAN-%28local-network%29-play)
     * [Internet Play](https://github.com/daid/EmptyEpsilon/wiki/Internet-Play)
         * [Setting up a VPS host](https://github.com/daid/EmptyEpsilon/wiki/Internet-Play-%E2%80%90-Setting-up-a-VPS-host)
     * [Preferences file](https://github.com/daid/EmptyEpsilon/wiki/Preferences-file)
