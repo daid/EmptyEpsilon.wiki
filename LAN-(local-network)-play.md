@@ -15,7 +15,7 @@ LAN clients can also autodiscover running EmptyEpsilon servers if UDP port **356
 1. Optionally set a server name, password, a GM control code (to manage access to GM functions and ships), and a server port (defaulting to **35666**).
 
    Leave "List on master server", which is for internet play, set to "No".
-1. Take note of the server IP.
+1. Take note of the server IP. If more than one IP is listed, click one to select it as the IP to bind the server to. Clients will use the selected address to connect.
 1. Click "Start server". Clients can now begin connecting to the server.
 
    ![image](https://github.com/user-attachments/assets/5f8dcc24-3101-454d-a7bd-16cb38883d86)
