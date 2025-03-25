@@ -9,6 +9,7 @@ For user-focused setup and gameplay instructions, see the [project website](http
 -   [[Touchscreens]]
 -   [[Proxy Server]]
 -   [[Internet Play]]
+-   [[LAN (local network) Play]]
 -   [[Preferences file]]
 -   [[Android device list]]
 
