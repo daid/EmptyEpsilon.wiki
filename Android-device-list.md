@@ -20,7 +20,7 @@ _As of the 2024.08.09 release_
 - Elephone U Pro (Android 10/Pixel Experience Rom)
 - Samsung Galaxy Fold 4 (Android 14)
 - Samsung SM-M315F (Android 12)
-
+- Samsung A10e (Android 11) (release 2024.12.08)
 
 ## Not known to work
 -   Anything with less than OpenGL ES 2.0
