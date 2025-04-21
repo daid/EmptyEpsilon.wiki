@@ -1,5 +1,7 @@
 Be sure to check [[Build]] for generic instructions.
 
+> If your Chromebook supports running Android apps, and all you want to do is run EmptyEpsilon on a Chromebook, it might be easier to just [install and run the Android build](https://daid.github.io/EmptyEpsilon/#tabs=5).
+
 **Current as of 2023-01-07 on ChromeOS latest**
 
 ## Requirements
