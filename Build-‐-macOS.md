@@ -18,7 +18,8 @@ The result of these steps builds a standard macOS `.app`, but might require exte
    xcode-select --install
    ```
 1. Install the [Homebrew](http://brew.sh/) package manager to install some dependencies before compiling EmptyEpsilon.
-1. Install `cmake` to compile your code, and the `sdl2` dependency that EmptyEpsilon needs. You can also install `git` via `brew` if necessary.
+1. Install `cmake` to compile your code, and the `sdl2` dependency that EmptyEpsilon needs. You can also install `git` via `brew` if necessary.  
+_Note:_ some users have reported build issues with cmake version 4.x. If that happens to you, try downgrading to cmake 3.31.4
 
    ```sh
    brew install cmake sdl2
