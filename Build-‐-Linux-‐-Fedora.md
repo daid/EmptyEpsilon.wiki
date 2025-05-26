@@ -1,8 +1,10 @@
 Be sure to check [[Build]] for generic instructions.
 
-**Current as of 2023-01-08 on Fedora 37**
+**Current as of 2025-05-25 on Fedora 42**
 
 ⚠️ Before October 2021, the project relied on SFML. Check [the previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CLinux%5CFedora/9bf9d25da630157e5369de20bf96a52d30fea250) if you're building for an older version.
+
+You can build EmptyEpsilon for Linux on Fedora systems. Cross-compilation of Windows builds is not supported on Fedora; see [[Build ‐ Windows on Linux]] for instructions compatible with and tested on Debian and Ubuntu.
 
 ## Requirements
 
@@ -44,7 +46,7 @@ To create a `.deb` package with `ninja package`, remove `-DCPACK_GENERATOR="RPM"
 
 To build from a different git tag or ref, replace `master` in `git checkout master`.
 
-To set the EmptyEpsilon version, set the values of the `-DCPACK_PACKAGE_VERSION_MAJOR=2022 -DCPACK_PACKAGE_VERSION_MINOR=10 -DCPACK_PACKAGE_VERSION_PATCH=19` variables as described in the [[Build]] doc.
+To set the EmptyEpsilon version, set the `CPACK_PACKAGE_VERSION` values as flags, such as `-DCPACK_PACKAGE_VERSION_MAJOR=2024 -DCPACK_PACKAGE_VERSION_MINOR=12 -DCPACK_PACKAGE_VERSION_PATCH=08`, as described in the [[Build]] doc.
 
 ## Troubleshooting
 
