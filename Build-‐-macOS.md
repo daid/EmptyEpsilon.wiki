@@ -71,6 +71,21 @@ Game assets, including models, scripts, and music, are stored within the bundle 
 
 > **NOTE:** The compiled app still requires SDL2 libraries, such as the Homebrew `sdl2` package, to be installed locally. See [DMG packaging](#dmg-packaging) to add SDL2 to the app bundle.
 
+If using the VSCode IDE, intellisense can be achieved for most files using the following `.vscode/settings.json` file:
+```json
+{
+  "editor.formatOnSave": false,
+  "C_Cpp.default.includePath": [
+    "${workspaceFolder}/src",
+    "${workspaceFolder}/src/**",
+    "${workspaceFolder}/../SeriousProton/src",
+    "${workspaceFolder}/../SeriousProton/src/**",
+    "${workspaceFolder}/_build/_deps/glm-src"
+    ],
+}
+```
+
+
 ### Targeting a minimum OS X/macOS version (optional)
 
 To aid compatibility with specific older versions of OS X/macOS, use the `MACOSX_DEPLOYMENT_TARGET` environment variable to set a minimum Mac OS X/macOS target version. Setting this lower than 10.15 (EE's default since may 2021) might cause problems when compiling with newer versions of XCode, and SDL2 does not support targeting OS X 10.5 and older.
