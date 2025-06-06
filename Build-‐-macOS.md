@@ -96,6 +96,12 @@ You can also set this in EmptyEpsilon's `CMakeLists.txt`, around the top:
 set(ENV{MACOSX_DEPLOYMENT_TARGET} "11.0")
 ```
 
+## Running in the terminal
+
+To allow access to the empty epsilon output, one can run the executable in the command line using `./EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon`
+
+This allows seeing all the logs and errors that might occur.
+
 ## DMG packaging
 
 Since May 2021, EE supports packaging a DMG directly through CMake that contains all necessary dependencies for distribution to players.
