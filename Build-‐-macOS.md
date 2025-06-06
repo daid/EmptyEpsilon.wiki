@@ -66,6 +66,7 @@ To output log information to a terminal window, run the executable within the bu
 ```sh
 EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon
 ```
+> **NOTE:** Alternatively, you can rebuild and launch using `make && make install && ./EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon`.
 
 Game assets, including models, scripts, and music, are stored within the bundle at `EmptyEpsilon.app/Contents/Resources/`. The [[Preferences file]] is saved to `~/.emptyepsilon/options.ini`.
 
@@ -95,12 +96,6 @@ You can also set this in EmptyEpsilon's `CMakeLists.txt`, around the top:
 ```cmake
 set(ENV{MACOSX_DEPLOYMENT_TARGET} "11.0")
 ```
-
-## Running in the terminal
-
-To allow access to the empty epsilon output, one can run the executable in the command line using `./EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon`
-
-This allows seeing all the logs and errors that might occur.
 
 ## DMG packaging
 
