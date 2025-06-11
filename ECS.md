@@ -1,6 +1,6 @@
 # ECS: Entity Component System
 
-In 2024 a major update of EmptyEpsilon is planned to be released. This is the first major update in 10 years that actually changed a lot of the engine code and ways everything works.
+With ECS, a major update of EmptyEpsilon is planned to be released. This is the first major update in 10 years that actually changed a lot of the engine code and ways everything works.
 
 ## General
 
