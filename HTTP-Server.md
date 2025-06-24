@@ -1,4 +1,4 @@
-**WORK IN PROGRESS! The web server is experimental and potentially unsafe. If security is a high priority, don't enable it, especially on internet-accessible servers!**
+**WARNING! The web server is disabled by default and potentially unsafe. If security is a high priority, don't enable it, especially on internet-accessible servers!**
 
 The HTTPServer provides access to certain functions of the game through web clients, such as web browsers and apps.
 
