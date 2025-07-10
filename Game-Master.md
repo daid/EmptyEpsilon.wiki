@@ -33,15 +33,20 @@ When an object is selected:
 
 ## Controls
 
--   Delete (Windows) (Windows, Linux), <kbd>Fn</kbd> <kbd>delete</kbd> (macOS): Delete the selected objects
--   Left click, or left click and drag: Select objects. The selection might be filtered by the chosen faction (top left of screen).
--   Right click and drag: Pan the map.
+- <kbd>Delete</kbd> (Windows, Linux), <kbd>Fn</kbd> <kbd>Delete</kbd> (macOS): Delete the selected objects
+- Left click, or left click and drag: Select objects.
+  - <kbd>Shift</kbd>+left click and <kbd>Shift</kbd>+left click and drag: Add objects to an existing selection.
+  - <kbd>Alt</kbd>+left click and <kbd>Alt</kbd>+left click and drag: Select only entities that share the same faction as the one selected in the GM screen's faction selector.
+  - <kbd>Ctrl</kbd>+left click and <kbd>Ctrl</kbd>+left click and drag: Select only ships and stations.
+- Right click and drag: Pan the map.
 
-### CPU ships commands
-All commands works on selected CPU ships and issues command to them.
--   Right click on map (not on object): Fly towards (attack enemies nearby)
--   Shift+right click on map: Fly towards (ignore enemies)
--   Right click on enemy ship/station: Attack that ship/station
--   Right click on friendly ship: Defend that ship
--   Right click on friendly/neutral station: Dock to that station
--   Shift+right click on friendly/neutral station: Defend that station
+### CPU ship controls
+
+When one or more CPU ships are selected, the following commands issue orders targeting the cursor's position or an entity under the cursor:
+
+- Right click on the map (not an entity): Fly toward that point and attack nearby enemies along the way
+- <kbd>Shift</kbd>+right click on map: Fly toward that point and ignore any enemies along the way
+- Right click on an enemy ship/station: Attack that ship or station
+- Right click on a friendly ship: Defend that ship
+- Right click on a friendly or neutral station: Dock to that station
+- <kbd>Shift</kbd>+right click on a friendly or neutral station: Defend that station
