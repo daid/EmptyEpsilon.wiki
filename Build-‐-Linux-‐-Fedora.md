@@ -60,7 +60,7 @@ cmake .. -G Ninja -DCMAKE_MAKE_PROGRAM=ninja -DCMAKE_BUILD_WITH_INSTALL_RPATH=tr
 
 ### Build SDL2 from source
 
-If building EmptyEpsilon with `sdl2-compat` causes serious stability issues with EE, file detailed issues with the [libsdl-org/sdl2-compat](https://github.com/libsdl-org/sdl2-compat/) project.
+If building EmptyEpsilon with `sdl2-compat` causes serious stability issues with EE, file detailed issues with the [libsdl-org/sdl2-compat](https://github.com/libsdl-org/sdl2-compat/) project. Fedora project maintainers have stated that SDL2 _**will not**_ be packaged for the project from Fedora 42 onward, so building SDL2 from source is the only way to build EmptyEpsilon as intended.
 
 You can build EmptyEpsilon with SDL2 compiled and installed from source. Install the prerequisite packages listed in [Requirements](#requirements), as well as:
 
@@ -79,3 +79,5 @@ cd build
 make
 sudo make install
 ```
+
+Finally, [rebuild EmptyEpsilon](#build-latest-version) with the new SDL2 installation in place.
