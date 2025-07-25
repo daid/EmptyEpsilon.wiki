@@ -1,6 +1,6 @@
 Be sure to check [[Build]] for generic instructions.
 
-**Current as of 2025-05-25 on Fedora 42**
+**Current as of 2025-07-24 on Fedora 42**
 
 ⚠️ Before October 2021, the project relied on SFML. Check [the previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CLinux%5CFedora/9bf9d25da630157e5369de20bf96a52d30fea250) if you're building for an older version.
 
@@ -14,7 +14,7 @@ Install the prerequisite packages:
 dnf install git gcc gcc-c++ cmake python3 ninja-build SDL2-devel SDL2_gfx-devel SDL2_image-devel SDL2_mixer-devel SDL2_ttf-devel SDL2_net-devel rpm-build
 ```
 
-Note that on Fedora 42 and later, `SDL2-devel` is a metapackage that installs SDL3 with SDL2 compatibility libraries (`SDL3-devel` and `sdl2-compat-devel`). Errors in the compatibility libraries might introduce bugs or unexpected behaviors to EmptyEpsilon because it's designed for SDL2.
+Note that on Fedora 42 and later, `SDL2-devel` is a metapackage that installs SDL3 with SDL2 compatibility libraries (`SDL3-devel` and `sdl2-compat-devel`). Errors in the compatibility libraries might introduce bugs or unexpected behaviors to EmptyEpsilon because it's designed for SDL2. See [Build SDL2 from source](#build-sdl2-from-source) for an alternative method.
 
 Clone the repositories:
 
@@ -56,4 +56,26 @@ If the `cmake` command fails with a message about Ninja support for `RPATH`, add
 
 ```
 cmake .. -G Ninja -DCMAKE_MAKE_PROGRAM=ninja -DCMAKE_BUILD_WITH_INSTALL_RPATH=true -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
+```
+
+### Build SDL2 from source
+
+If building EmptyEpsilon with `sdl2-compat` causes serious stability issues with EE, file detailed issues with the [libsdl-org/sdl2-compat](https://github.com/libsdl-org/sdl2-compat/) project.
+
+You can build EmptyEpsilon with SDL2 compiled and installed from source. Install the prerequisite packages listed in [Requirements](#requirements), as well as:
+
+```
+sudo dnf install -y alsa-lib-devel
+```
+
+Then clone the SDL2 branch of the SDL repository, build it from source, and install it:
+
+```shell
+git clone https://github.com/libsdl-org/SDL.git -b SDL2
+cd SDL
+mkdir build
+cd build
+../configure
+make
+sudo make install
 ```
