@@ -1,3 +1,5 @@
+> **NOTE:** Releases of EmptyEpsilon after 2024.12.08 do not generate game state logs.
+
 EmptyEpsilon includes a feature to log snapshots of parts of each object's state in a running scenario to JSON.
 
 This feature is enabled by default (`game_logs=1` in the [[Preferences file]]) but works only when the working directory from which you run EmptyEpsilon has a subdirectory named `logs`.
