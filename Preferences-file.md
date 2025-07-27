@@ -1,12 +1,13 @@
-The **Preferences file (options.ini)** contains settings to customize EmptyEpsilon. Many of these settings are set and saved within the game, while others are set only within the file. Many settings are written to the file after the first time EmptyEpsilon is launched and quit.
+The **Preferences file (options.ini)** contains settings to customize EmptyEpsilon. Many of these settings are set and saved within the game, while others are set only within the file. Many settings are written to the file after the first time EmptyEpsilon is launched and quit. These settings can also be defined as arguments when running EmptyEpsilon from the command line.
 
 Unless otherwise noted, settings with on/off values use 1 to represent enabled and 0 to represent disabled.
 
 ## Location
 
-- Windows: In the EmptyEpsilon directory.
-- Linux, macOS: In an `.emptyepsilon` directory within your user's home directory (`~/.emptyepsilon`)
-- Linux if installed via Flatpak: `~/.var/app/io.github.daid.EmptyEpsilon/config/emptyepsilon` (`$XDG_CONFIG_HOME/emptyepsilon`)
+- Windows: In the folder where EmptyEpsilon is launched.
+- Linux, macOS: In an `.emptyepsilon` subdirectory of your user's home directory (`~/.emptyepsilon`)
+  - Linux if installed via Flatpak: `~/.var/app/io.github.daid.EmptyEpsilon/config/emptyepsilon` (`$XDG_CONFIG_HOME/emptyepsilon`)
+  - Linux if installed via Steam: In your Steam account's local storage (`~/.local/share/Steam/userdata/<USER ID>/1907040/local/options.ini`, where `<USER ID>` is a number specific to your Steam account)
 
 You can change this by setting the `$EE_CONF_DIR` environment variable.
 
