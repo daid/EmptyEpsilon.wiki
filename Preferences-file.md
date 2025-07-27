@@ -5,8 +5,8 @@ Unless otherwise noted, settings with on/off values use 1 to represent enabled a
 ## Location
 
 - Windows: In the folder where EmptyEpsilon is launched.
-- Linux, macOS: In an `.emptyepsilon` subdirectory of your user's home directory (`~/.emptyepsilon`)
-  - Linux if installed via Flatpak: `~/.var/app/io.github.daid.EmptyEpsilon/config/emptyepsilon` (`$XDG_CONFIG_HOME/emptyepsilon`)
+- Linux, macOS: In an `.emptyepsilon` subdirectory of your user's home directory (`~/.emptyepsilon/options.ini`)
+  - Linux if installed via Flatpak: `~/.var/app/io.github.daid.EmptyEpsilon/config/emptyepsilon/options.ini` (`$XDG_CONFIG_HOME/emptyepsilon/options.ini`)
   - Linux if installed via Steam: In your Steam account's local storage (`~/.local/share/Steam/userdata/<USER ID>/1907040/local/options.ini`, where `<USER ID>` is a number specific to your Steam account)
 
 You can change this by setting the `$EE_CONF_DIR` environment variable.
