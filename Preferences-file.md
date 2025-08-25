@@ -91,11 +91,12 @@ To use a different font, make sure it's in the `gui/fonts/` subdirectory of a re
   - headless_internet: Whether to register the headless game server on the internet.
   - variation: The mission variation to use.
   - startpaused: If `1`, start the game paused, which requires the server to unpause the game via HTTP API. Defaults to not pausing the game on launch.
+- server_scenario: Similar to headless, but launches the scenario with the given filename with a user interface, skipping the main menu and server configuration screens and using the scenario's default variation or options.
+- scenario_settings: When using headless or server_scenario, configure the scenario's settings as semicolon-delimited key-value pairs. For example, to set a scenario's `Enemies` to `Huge` and `Difficulty` to `Hard`, use `scenario_settings=Enemies=Huge;Difficulty=Hard`.
 - httpserver: The port number for EmptyEpsilon's built in HTTP server, both for use with its API and to serve content from the directory configured by the www_directory setting (defaults to `www`). Omitting the value disables the server. See [[HTTP Server]] for details.
 - last_server: The previous game server's IP address.
 - proxy: The IP address of a game server that this client should serve as a proxy of, or the word `listen` to act as a reverse proxy. See [[Proxy Server]] for details.
 - registry_list_url, registry_registration_url: URL to the master registry server's list and registry endpoints. See [the SeriousProton masterserver README](https://github.com/daid/SeriousProton/blob/master/masterserver/README.md) for an example master registry server.
-- server_scenario: Similar to headless, but launches the scenario with the given filename with a user interface, skipping the main menu and server configuration screens and using the scenario's default variation or options.
 - serverproxy: The IP address of a reverse proxy server. See [[Proxy Server]] for details.
 - username: The default username. Defaults to the operating system's username (USER or USERNAME environment variables).
 
