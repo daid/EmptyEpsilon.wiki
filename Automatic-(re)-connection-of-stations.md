@@ -72,7 +72,7 @@ For example, to autoconnect to a server at 192.168.50.2:
 autoconnect_address=192.168.50.2
 ```
 
-The address can optionally accept a port number appended with a colon (`:`). If no port number is provided, the client uses the default port `35666`.
+The address can optionally be appended with a colon (`:`) and a port number. If no port number is provided, the client uses the default port `35666`.
 
 For example, to autoconnect to a server using port 12345 at IP address 192.168.50.2:
 
