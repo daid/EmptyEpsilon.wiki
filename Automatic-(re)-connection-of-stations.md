@@ -89,6 +89,8 @@ autoconnect_address=192.168.50.2:12345
 
 ### autoconnect_password
 
+> As of June 2025, this is available only in pre-release versions of EE.
+
 If a server requires a password to join, define it using this option.
 
 For example, if a server's password is `PASSWORD1234`, set:
@@ -100,6 +102,8 @@ autoconnect_password=PASSWORD1234
 Passwords are case-insensitive.
 
 ### autoconnect_servername
+
+> As of June 2025, this is available only in pre-release versions of EE.
 
 If `autoconnect_address` is omitted, the client searches for a server on the same network to connect to. Use `autoconnect_servername` to specify a server to connect to by its defined server name. If no server is detected with that name, the client continues to check until it finds a matching server.
 
