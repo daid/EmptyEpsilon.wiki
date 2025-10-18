@@ -30,7 +30,7 @@ You can change this by setting the `$EE_CONF_DIR` environment variable.
 
 ## Interface settings
 
-- autoconnect, autocontrolmainscreen, autoconnectship, autoconnect_address: See [[Automatic (re) connection of stations]].
+- autoconnect, autocontrolmainscreen, autoconnectship, autoconnect_address, autoconnect_password, autoconnect_servername: See [[Automatic (re) connection of stations]].
 - guitheme: Defines the [[GUI theming]] file to apply. Defaults to `gui/default.theme.txt` in a resource path, such as `resources/gui/default.theme.txt`.
 - language: The preferred interface and scenario language. Defaults to `en` (English). Other options include cz, de, fr, it. More may be added as collaborators add translation files.
 - touchscreen: Enable touchscreen mode. See [[Touchscreens]] for details.
