@@ -64,13 +64,49 @@ autoconnects to the first Human Navy Atlantis with the callsign Maverick that th
 
 ### autoconnect_address
 
-Optionally sets the IP address to connect to. If omitted, the client searches for a server on the same network.
+Optionally sets the IP address of the server to connect to. If omitted, the client searches for a server on the same network. If this option is set, EE ignores the `autoconnect_servername` option.
 
 For example, to autoconnect to a server at 192.168.50.2:
 
 ```
 autoconnect_address=192.168.50.2
 ```
+
+The address can optionally accept a port number appended with a colon (`:`). If no port number is provided, the client uses the default port `35666`.
+
+For example, to autoconnect to a server using port 12345 at IP address 192.168.50.2:
+
+```
+autoconnect_address=192.168.50.2:12345
+```
+
+### autoconnect_password
+
+If a server requires a password to join, define it using this option.
+
+For example, if a server's password is `PASSWORD1234`, set:
+
+```
+autoconnect_password=PASSWORD1234
+```
+
+Passwords are case-insensitive.
+
+### autoconnect_servername
+
+If `autoconnect_address` is omitted, the client searches for a server on the same network to connect to. Use `autoconnect_servername` to specify a server to connect to by its defined server name. If no server is detected with that name, the client continues to check until it finds a matching server.
+
+The server name is defined during server creation, either when created in the user interface or with the `server_name` parameter.
+
+If `autoconnect_address` is set, EE ignores this option.
+
+For example, to connect to a server detected on the network that has the server name `Example server`:
+
+```
+autoconnect_servername="Example server"
+```
+
+If multiple servers on the network have the same name, or if a named server uses a port other than 35666, use `autoconnect_address` instead to specify it.
 
 ## Troubleshooting
 
@@ -84,6 +120,6 @@ INFO: Auto connect filter: callsign = Maverick
 INFO: Auto connect filter: type = Atlantis
 ```
 
-If the server is running a scenario that has a player ship matching the parameters, but autoconnect still isn't connecting, make sure the server is on the same Wi-Fi or wired LAN network, and that its firewall allows connections over TCP port 35666.
+If the server is running a scenario that has a player ship matching the parameters, but autoconnect still isn't connecting, make sure the server is on the same Wi-Fi or wired LAN network, and that its firewall allows connections over TCP on the server's configured port (default 35666).
 
 To change a ship to match the parameters - for instance, to change a ship's callsign - you can use the GM screen's Tweak menu on the server. The autoconnect client frequently retries connections and should connect to a modified ship quickly after changing its properties.
