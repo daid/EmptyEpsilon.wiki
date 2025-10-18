@@ -10,7 +10,7 @@ autocontrolmainscreen=1
 autoconnectship=solo;type=bomber
 ```
 
-The client attempts to automatically discover the server, assuming that the server is on the same network as the client. You can also specify the IP address for autoconnection with [`autoconnect_address`](#autoconnect_address).
+The client attempts to automatically discover the server, assuming that the server is on the same network as the client. You can also specify the IP address for autoconnection with [`autoconnect_address`](#autoconnect_address) or a server name with [`autoconnect_servername`](#autoconnect_servername).
 
 ## Autoconnection parameters
 
@@ -18,7 +18,7 @@ You can configure autoconnection settings in the Preferences File (or, like all 
 
 ### autoconnect
 
-Value should be the screen number (based on [ECrewPosition](https://github.com/daid/EmptyEpsilon/blob/master/src/playerInfo.h#L6), counting from 1):
+Defines the player screen that this client will connect to, as a number based on [ECrewPosition](https://github.com/daid/EmptyEpsilon/blob/master/src/crewPosition.h#L11-28):
 
 1. helmsOfficer (6/5 player crew)
 1. weaponsOfficer (6/5 player crew)
@@ -36,10 +36,17 @@ Value should be the screen number (based on [ECrewPosition](https://github.com/d
 1. commsOnly (extras, labeled Comms)
 1. shipLog (extras, labeled Ship's Log)
 
-Set this to 1000-1360 for a ship window with an angle of 0-360°.
-Set this to anything else up to 65535 to autoconnect the device to the Main Screen.
+For example, to autoconnect to the Helms screen, use:
 
-### autocontrolmainscreen 
+```
+autoconnect=1
+```
+
+To connect to a ship window, set this option to 1000-1360, where the last three digits represent a window angle of 0-360°.
+
+To connect to the main screen, set this option to any other value up to 65535.
+
+### autocontrolmainscreen
 
 Set to 1 to allow the crew position to also control the main screen. Defaults to 0.
 
