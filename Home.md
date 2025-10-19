@@ -1,6 +1,6 @@
 ## Table of Contents
 
-For user-focused setup and gameplay instructions, see the [project website](http://daid.github.io/EmptyEpsilon). Also check the [the bridgesim.net forum](http://bridgesim.net/categories/emptyepsilon) for questions and updates.
+For user-focused setup and gameplay instructions, see the [project website](http://daid.github.io/EmptyEpsilon). Also check the [USN Discord](https://discord.gg/KHBQeEU) for questions and updates.
 
 ### Installing and configuring the game
 
