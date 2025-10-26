@@ -31,8 +31,8 @@ If the environment variable `$EE_CONF_DIR` is set, the location will be `$EE_CON
 
 ### `[hardware]`
 
-You can have multiple hardware definitions and thus more than just one hardware device connected.
- Below are all supported device types:
+You can have multiple hardware definitions and thus more than just one hardware device connected. Below are all supported device types:
+
 * `DMX512SerialDevice`
 * `EnttecDMXProDevice`
 * `sACNDevice`
@@ -40,14 +40,18 @@ You can have multiple hardware definitions and thus more than just one hardware 
 * `PhilipsHueDevice`
 * `VirtualOutputDevice`
 
-`VirtualOutputDevice` is for debugging as it draws device blocks on top of the game. 
+`VirtualOutputDevice` simulates devices and draws blocks on top of the game's user interface, which is useful for testing and debugging.
 
-Port is the serial port where your dmx device is connected. 
-For using `VirtualOutputDevice` port name doesn't need to be valid.
-The serial port can be defined with a "pseudo" name. For example in windows you can say `port = \Device\USBSER@@@` to connect to any Arduino connected to the system, no matter the port number.
+The `port` parameter defines the serial port where your DMX device is connected. For `VirtualOutputDevice`, the port name doesn't need to be valid.
+
+The serial port might be defined with a "pseudo" name. For example, in Windows you can use `port = \Device\USBSER@@@` to connect to any Arduino connected to the system, no matter the port number.
 You can also have multiple hardware definitions.
 
-You can also define how many channels are available for device via `channel` -parameter. This defaults to `512` if not defined.
+You can also define how many channels are available for the device via the `channel` parameter. This defaults to `512` if not defined.
+
+For Hue devices, you can define the Hue bridge's IP address with the `ip` parameter. **As of October 2025, Hue v2 API devices might not be tested or supported by EmptyEpsilon.** By default, EmptyEpsilon automatically requests a username from the bridge (which requires the Link button to be pressed on the bridge) and saves it to a `philips_hue.name` file.
+
+Examples:
 
 ```
 [hardware]
@@ -58,6 +62,10 @@ port = COM1
 device = DMX512SerialDevice
 port = COM2
 channels = 32
+
+[hardware]
+device = PhilipsHueDevice
+ip = 192.168.1.100
 ```
 
 ### `[channels]`
