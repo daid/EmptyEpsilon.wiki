@@ -54,6 +54,15 @@ A deprecated, but still working, method of setting the version number is to add 
 
 For an older discussion of options to set the version number, see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798).
 
+### Building & Running
+
+After running you `cmake` command to setup the build environment, use `ninja` from the project (repository) root with `-C _build` to build.  Run with the project root as the cwd with `./_build/EmptyEpsilon` (this is how I do it on linux, it would be slightly different on Windows, but I'm not sure how).
+
+```
+ninja -C _build
+./_build/EmptyEpsilon
+```
+
 ### Debug builds
 
 To enable debug features in a build, add a build type define to the relevant CMake line:
