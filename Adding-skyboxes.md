@@ -40,7 +40,7 @@ zone.components.zone.skybox = "purple"
 zone.components.zone.skybox_fade_distance = 250 -- 0.25U fade-in
 ```
 
-In game, this looks like:
+In game, entering this zone looks like:
 
 https://github.com/user-attachments/assets/91af8cf8-7607-4b3c-8855-77838f7b7817
 
