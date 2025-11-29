@@ -39,11 +39,11 @@ git pull
 mkdir -p _build
 cd _build
 cmake .. -G Ninja -DCPACK_GENERATOR="RPM" -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
-cd ..
 # Build
 ninja
 # Run
-./_build/EmptyEpsilon
+cd ..
+_build/EmptyEpsilon
 ```
 
 To create a `.rpm` package, run `ninja package`. The resulting RPM requires the `freetype` and `SDL2` packages as dependencies.
