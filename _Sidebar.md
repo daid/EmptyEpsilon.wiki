@@ -53,6 +53,7 @@
     * [Weapon Types](https://github.com/daid/EmptyEpsilon/wiki/Weapon-Types)
 * Expanding the Game
     * [Adding 3D models](https://github.com/daid/EmptyEpsilon/wiki/Adding-3D-models)
+    * [[Adding skyboxes]]
     * [Creating Ship Templates](https://github.com/daid/EmptyEpsilon/wiki/Creating-Ship-Templates)
     * [Modding support](https://github.com/daid/EmptyEpsilon/wiki/Modding-support)
     * [Scenario Scripting](https://github.com/daid/EmptyEpsilon/wiki/Scenario-Scripting)
