@@ -56,16 +56,18 @@ For an older discussion of options to set the version number, see [issue #221](h
 
 ### Building and running
 
-After running you `cmake` command to setup the build environment, run `ninja` from the `_build` directory, or run `ninja -C _build` from the EmptyEpsilon repository root. To run the build using the repository's scripts and resources, run `_build/EmptyEpsilon` from the repository root.
+After running you `cmake` command to setup the build environment, run `ninja` from the `_build` directory, or run `ninja -C _build` from the EmptyEpsilon repository root. To run the build using the repository's scripts and resources on Linux, run `_build/EmptyEpsilon` from the repository root.
 
-For example, from the EmptyEpsilon repository root:
+For example, from the EmptyEpsilon repository root on Linux, run:
 
 ```
 ninja -C _build
 _build/EmptyEpsilon
 ```
 
-To install EmptyEpsilon to the local system on Linux, run `ninja install`. To package EmptyEpsilon with scripts and resources for distribution, run `ninja package`. Details of what these commands do depend on the operating system, and might be documented on the operating system's Build page.
+On Windows, you might need to copy `EmptyEpsilon.exe` to the repository root and run it from there. On macOS, you might need to package the app and codesign it, then run the binary from within the app package; see [[Build ‐ macOS]].
+
+To install EmptyEpsilon to the local system on Linux, run `ninja install`. To package EmptyEpsilon with scripts and resources for distribution on most operating systems, run `ninja package`. Details of what these commands do depend on the operating system and configured packaging method, and might be documented on the operating system's Build page.
 
 ### Debug builds
 
