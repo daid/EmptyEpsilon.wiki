@@ -54,14 +54,18 @@ A deprecated, but still working, method of setting the version number is to add 
 
 For an older discussion of options to set the version number, see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798).
 
-### Building & Running
+### Building and running
 
-After running you `cmake` command to setup the build environment, use `ninja` from the project (repository) root with `-C _build` to build.  Run with the project root as the cwd with `./_build/EmptyEpsilon` (this is how I do it on linux, it would be slightly different on Windows, but I'm not sure how).
+After running you `cmake` command to setup the build environment, run `ninja` from the `_build` directory, or run `ninja -C _build` from the EmptyEpsilon repository root. To run the build using the repository's scripts and resources, run `_build/EmptyEpsilon` from the repository root.
+
+For example, from the EmptyEpsilon repository root:
 
 ```
 ninja -C _build
-./_build/EmptyEpsilon
+_build/EmptyEpsilon
 ```
+
+To install EmptyEpsilon to the local system on Linux, run `ninja install`. To package EmptyEpsilon with scripts and resources for distribution, run `ninja package`. Details of what these commands do depend on the operating system, and might be documented on the operating system's Build page.
 
 ### Debug builds
 
