@@ -4,23 +4,26 @@
 
 _Some [additional notes are available in subpage](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-with-MSVS-%E2%80%90-Additional-Notes), however, they have not been fully tested._
 
-# Prerequisites
-* [Visual Studio](https://visualstudio.microsoft.com/) - The [Community Edition](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16) is free.
-* [CMake](https://cmake.org/download/), at least 3.10.
-* [SDL2 VC development librairies](https://libsdl.org/release/SDL2-devel-2.0.16-VC.zip).
+## Prerequisites
+
+* [Microsoft Visual Studio](https://visualstudio.microsoft.com/). The Community Edition is free.
+* [CMake](https://cmake.org/download/) (`winget install Kitware.CMake`), at least 3.10.
+* [SDL2 VC development libraries](https://libsdl.org/release/SDL2-devel-2.32.10-VC.zip).
 * A flavor of git tool.
 
-# Configuring (once)
-## Setup.
 Clone both [`daid/EmptyEpsilon`](https://github.com/daid/EmptyEpsilon) and [`daid/SeriousProton`](https://github.com/daid/SeriousProton).
+
 Extract the SDL2 archive somewhere.
 
+## Initial configuration
+
 Create a `sdl2-config.cmake` at the root of where you extracted the SDL2 archive with the following content:
+
 ```cmake
 # Tweak these to fit your need.
 set(_SDL2_version 2.0.16)
 # Assumes the sdl2-config.cmake is located at the root
-# of where the development libraires were extracted:
+# of where the development libraries were extracted:
 # - <root>/
 # | - sdl2-config.cmake
 # | - SDL2-2.0.16/
@@ -63,7 +66,8 @@ target_link_libraries(SDL2::SDL2 INTERFACE SDL2::SDL2main)
 7. Click `Generate`
 8. Click `Open Project` or browse to the build directory you chose and open the sln from there.
 
-# Building
+## Building
+
 As simple as building the project under Visual Studio, using build solution or right clicking the project.
 
 Updates should get auto-picked up!
