@@ -13,13 +13,18 @@ sudo apt-get install git build-essential cmake ninja-build zip unzip libsdl2-dev
 Make a directory to work from, then within it run:
 
 ```
+# Setup
 git clone https://github.com/daid/EmptyEpsilon.git
 git clone https://github.com/daid/SeriousProton.git
 cd EmptyEpsilon
 mkdir -p _build
 cd _build
 cmake .. -G Ninja -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
+cd ..
+# Build
 ninja
+# Run
+./_build/EmptyEpsilon
 ```
 
 See [[Build]] for additional cmake options, such as for building releases with debugging symbols or specifying a version number.
