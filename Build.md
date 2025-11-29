@@ -65,7 +65,7 @@ ninja -C _build
 _build/EmptyEpsilon
 ```
 
-On Windows, you might need to copy `EmptyEpsilon.exe` to the repository root and run it from there. On macOS, you might need to package the app and codesign it, then run the binary from within the app package; see [[Build ‐ macOS]].
+On Windows, you might need to copy `EmptyEpsilon.exe` to the repository root and run it from there. If building for Windows on Linux, `ninja package` creates a ZIP archive that you can unpack and run on Windows. On macOS, you might need to package the app and codesign it, then run the binary from within the app package; see [[Build ‐ macOS]].
 
 To install EmptyEpsilon to the local system on Linux, run `ninja install`. To package EmptyEpsilon with scripts and resources for distribution on most operating systems, run `ninja package`. Details of what these commands do depend on the operating system and configured packaging method, and might be documented on the operating system's Build page.
 
