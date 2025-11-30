@@ -49,7 +49,7 @@ As an alternative to [[Build ‐ Windows with MSVC]], you can also build EmptyEp
    - `C:/Users/you/source/repos/SDL2-2.32.10/` is the path to where you extracted the SDL2 VC development libraries
 
    Optionally include other build options, such as version numbers, as described in [[Build]].
-1. Run `ninja EmptyEpsilon` to build EmptyEpsilon.
+1. Run `ninja` to build EmptyEpsilon.
 
    If successful, this produces an `EmptyEpsilon.exe` executable.
 
