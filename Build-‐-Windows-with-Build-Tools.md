@@ -45,8 +45,8 @@ As an alternative to [[Build ‐ Windows with MSVC]], you can also build EmptyEp
    where:
 
    - `../../SeriousProton` is the relative path to where you cloned SeriousProton
-   - `C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.50.35717\bin\Hostx64\x64\cl.exe` is the path to the currently installed compiler executable, which might differ in version number or installation location
-   - `C:/Users/you/source/repos/SDL2-2.32.10/cmake` is the path to where you extracted the SDL2 VC development libraries
+   - `C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.50.35717\bin\Hostx64\x64\cl.exe` is the path to the currently installed compiler executable, which might differ depending on the Build Tools' version number or installation location
+   - `C:/Users/you/source/repos/SDL2-2.32.10/` is the path to where you extracted the SDL2 VC development libraries
 
    Optionally include other build options, such as version numbers, as described in [[Build]].
 1. Run `ninja EmptyEpsilon` to build EmptyEpsilon.
@@ -87,9 +87,15 @@ Installing older, more lenient versions of the build tools (particularly 2022 or
 
 Notable issues include:
 
-- `#ifdef WIN32` can fail. Use `#ifdef _WIN32` instead.
-- `M_PI` is not included, which causes compilation to fail where EmptyEpsilon uses it. A manually defined M_PI is defined in `vectorTools.h` and can be conditionally included.
-- The order of definitions and includes is important. The MSVC compiler can fail on circular or ambiguous includes and definitions that other compilers ignore.
-- MSVC enforces standards prohibiting ambiguous implicit constructors, and also definitions of static inline class members that use custom types. This breaks SeriousProton's ECS components.
+- `#ifdef WIN32` can fail to identify the `DynamicLibrary` header correctly in MSVC. Use `#ifdef _WIN32` instead.
+- `M_PI` is not defined by default in MSVC, which causes compilation to fail where EmptyEpsilon uses it. A manually defined M_PI is defined in `vectorUtils.h` and can be conditionally included where needed by using `#ifdef _WIN32`:
+
+   ```cpp
+   #ifdef _WIN32
+   #include "vectorUtils.h"
+   #endif
+   ```
+- The order of definitions and includes is particularly important. The MSVC compiler can fail on circular or ambiguous includes and definitions that other compilers safely ignore.
+- MSVC strictly enforces standards that prohibit ambiguous implicit constructors, and also definitions of static inline class members that use custom types. This breaks SeriousProton's ECS components.
 
 MSVC is not a supported build method, and upstream fixes for issues specific to MSVC might not be accepted, especially if they conflict with other build methods.
