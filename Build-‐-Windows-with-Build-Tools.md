@@ -81,10 +81,6 @@ To package EmptyEpsilon into a ZIP file with the required libraries, scripts, an
 
 Recent versions of MSVC compilers apply stricter rules than C++ compilers on other operating systems, and the build might fail here but work in other environments.
 
-You might need to patch EmptyEpsilon based on compilation error messages, or you might need to add additional CMake parameters or environment variables to attempt to override MSVC's settings and reduce strictness, depending on the current state of the EmptyEpsilon and SeriousProton source repos and the restrictions applied to the installed version of the build tools.
-
-Installing older, more lenient versions of the build tools (particularly 2022 or earlier) might also work around these issues.
-
 Notable issues include:
 
 - `#ifdef WIN32` can fail to identify the `DynamicLibrary` header correctly in MSVC. Use `#ifdef _WIN32` instead.
@@ -97,5 +93,12 @@ Notable issues include:
    ```
 - The order of definitions and includes is particularly important. The MSVC compiler can fail on circular or ambiguous includes and definitions that other compilers safely ignore.
 - MSVC strictly enforces standards that prohibit ambiguous implicit constructors, and also definitions of static inline class members that use custom types. This breaks SeriousProton's ECS components.
+- MSVC strictly requires explicit template instantiations that other compilers might implicitly handle.
 
 MSVC is not a supported build method, and upstream fixes for issues specific to MSVC might not be accepted, especially if they conflict with other build methods.
+
+### Workarounds
+
+You might need to patch EmptyEpsilon based on compilation error messages, or you might need to add additional CMake parameters or environment variables to attempt to override MSVC's settings and reduce strictness, depending on the current state of the EmptyEpsilon and SeriousProton source repos and the restrictions applied to the installed version of the build tools.
+
+Installing older, more lenient versions of the build tools (particularly 2022 or earlier) might also work around these issues. You might also disable some strictness by removing the `/permissive-` flag from `target_compile_options(seriousproton_deps ...` in `SeriousProton\CMakeLists.txt`.
