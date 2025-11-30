@@ -77,4 +77,5 @@
         * [Windows on Linux](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-on-Linux)
         * [Windows on WSL](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-on-WSL)
         * [Windows with MSVC](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-with-MSVC)
+        * [Windows with Build Tools](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-with-Build-Tools)
     * [Game state logging](https://github.com/daid/EmptyEpsilon/wiki/Game-state-logging)
