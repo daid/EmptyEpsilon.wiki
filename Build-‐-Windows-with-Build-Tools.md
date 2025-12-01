@@ -11,12 +11,14 @@ As an alternative to [[Build ‐ Windows with MSVC]], you can also build EmptyEp
 1. Optional: Download and install [Windows Terminal](https://github.com/microsoft/terminal) (`winget install Microsoft.WindowsTerminal`).
 1. Download and install [Build Tools for Visual Studio](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2026) (`winget install Microsoft.VisualStudio.BuildTools`).
 
-   This installs the Visual Studio Installer. If you installed Windows Terminal, this also adds a "Developer PowerShell for VS" profile that automatically includes the necessary development environment.
+   This installs the Visual Studio Installer.
 1. Open the Visual Studio Installer, click **Modify** in Visual Studio Build Tools 2026, and check **Desktop development with C++**.
 1. In the "Installation details" sidebar, make sure that at least these optional items are checked (they should be by default):
    - MSVC Build Tools for x64/x86 (Latest)
    - Windows 11 SDK
    - C++ CMake tools for Windows
+
+This installs several Developer Command Prompt for Visual Studio shortcuts to open a command-line development environment for various architectures and cross-compilation scenarios. If you installed Windows Terminal, this also adds a "Developer PowerShell for VS" profile that automatically includes the necessary development environment.
 1. Optional: Also check **C++ Tools for Linux and Mac Development**.
 1. Clone the [EmptyEpsilon](https://github.com/daid/EmptyEpsilon) and [SeriousProton](https://github.com/daid/SeriousProton) repositories.
 1. Download and unzip the [SDL2 VC development libraries](https://libsdl.org/release/SDL2-devel-2.32.10-VC.zip).
