@@ -18,7 +18,7 @@ As an alternative to [[Build ‐ Windows with MSVC]], you can also build EmptyEp
    - Windows 11 SDK
    - C++ CMake tools for Windows
 
-This installs several Developer Command Prompt for Visual Studio shortcuts to open a command-line development environment for various architectures and cross-compilation scenarios. If you installed Windows Terminal, this also adds a "Developer PowerShell for VS" profile that automatically includes the necessary development environment.
+   This installs several Developer Command Prompt for Visual Studio shortcuts to open a command-line development environment for various architectures and cross-compilation scenarios. If you installed Windows Terminal, this also adds a "Developer PowerShell for VS" profile that automatically includes the necessary development environment.
 1. Optional: Also check **C++ Tools for Linux and Mac Development**.
 1. Clone the [EmptyEpsilon](https://github.com/daid/EmptyEpsilon) and [SeriousProton](https://github.com/daid/SeriousProton) repositories.
 1. Download and unzip the [SDL2 VC development libraries](https://libsdl.org/release/SDL2-devel-2.32.10-VC.zip).
