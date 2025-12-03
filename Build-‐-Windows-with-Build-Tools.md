@@ -21,7 +21,7 @@ As an alternative to [[Build ‐ Windows with MSVC]], you can also build EmptyEp
 1. Click **Install** to download and install the tools.
 
    This installs several Developer Command Prompt for Visual Studio shortcuts to open a command-line development environment for various architectures and cross-compilation scenarios. If you installed Windows Terminal, this also adds a "Developer PowerShell for VS" profile that automatically includes the necessary development environment.
-1. Clone the [EmptyEpsilon](https://github.com/daid/EmptyEpsilon) and [SeriousProton](https://github.com/daid/SeriousProton) repositories.
+1. Clone the [EmptyEpsilon](https://github.com/daid/EmptyEpsilon) and [SeriousProton](https://github.com/daid/SeriousProton) repositories, preferably as siblings under the same parent directory.
 1. Download and unzip the [SDL2 VC development libraries](https://libsdl.org/release/SDL2-devel-2.32.10-VC.zip).
 
 ## Set up the build environment
@@ -36,22 +36,17 @@ As an alternative to [[Build ‐ Windows with MSVC]], you can also build EmptyEp
 1. Run `cmake` to configure the build:
 
    ```powershell
-    cmake .. `
-        -G Ninja `
-        -DSERIOUS_PROTON_DIR=../../SeriousProton `
-        -DCMAKE_C_COMPILER="C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.50.35717\bin\Hostx64\x64\cl.exe" `
-        -DCMAKE_CXX_COMPILER="C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.50.35717\bin\Hostx64\x64\cl.exe" `
-        -DSDL2_DIR="C:/Users/you/source/repos/SDL2-2.32.10/cmake" `
-        -DCMAKE_BUILD_TYPE=RelWithDebInfo
+    cmake .. -G Ninja -DSDL2_DIR="C:/Users/you/source/repos/SDL2-2.32.10/cmake"
    ```
 
    where:
 
-   - `../../SeriousProton` is the relative path to where you cloned SeriousProton
-   - `C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.50.35717\bin\Hostx64\x64\cl.exe` is the path to the currently installed compiler executable, which might differ depending on the Build Tools' version number or installation location
    - `C:/Users/you/source/repos/SDL2-2.32.10/` is the path to where you extracted the SDL2 VC development libraries
 
-   Optionally include other build options, such as version numbers, as described in [[Build]].
+   Optionally include other build settings as described in [[Build]], such as:
+
+   - `-DSERIOUS_PROTON_DIR=../../SeriousProton`, where `../../SeriousProton` is the path to the SP repository if CMake is unable to locate it
+   - `-DCMAKE_BUILD_TYPE=RelWithDebInfo` for a build you intend to distribute, or `-DCMAKE_BUILD_TYPE=Debug` for a debug build
 1. Run `ninja EmptyEpsilon` to build EmptyEpsilon.
 
    If successful, this produces an `EmptyEpsilon.exe` executable.
@@ -80,7 +75,16 @@ For example, the x64 `SDL2.dll` library is located in `SDL2-2.32.10\lib\x64` of 
 
 To package EmptyEpsilon into a ZIP file with the required libraries, scripts, and resources, run `ninja package` from the `_build` directory.
 
-## Compiler strictness issues
+## Troubleshooting
+
+To specify a compiler version or location, use these flags in your `cmake` command:
+
+```
+-DCMAKE_C_COMPILER="C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.50.35717\bin\Hostx64\x64\cl.exe" `
+-DCMAKE_CXX_COMPILER="C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.50.35717\bin\Hostx64\x64\cl.exe" `
+```
+
+### Compiler strictness issues
 
 Recent versions of MSVC compilers apply stricter rules than C++ compilers on other operating systems, and the build might fail here but work in other environments.
 
@@ -100,7 +104,7 @@ Notable issues include:
 
 MSVC is not a supported build method, and upstream fixes for issues specific to MSVC might not be accepted, especially if they conflict with other build methods.
 
-### Workarounds
+#### Workarounds
 
 You might need to patch EmptyEpsilon based on compilation error messages, or you might need to add additional CMake parameters or environment variables to attempt to override MSVC's settings and reduce strictness, depending on the current state of the EmptyEpsilon and SeriousProton source repos and the restrictions applied to the installed version of the build tools.
 
