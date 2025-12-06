@@ -1,6 +1,6 @@
 Be sure to check [[Build]] for generic instructions.
 
-**Current as of 2025-11-29 on Fedora 42**
+**Current as of 2025-12-05 on Fedora 42**
 
 ⚠️ Before October 2021, the project relied on SFML. Check [the previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CLinux%5CFedora/9bf9d25da630157e5369de20bf96a52d30fea250) if you're building for an older version.
 
@@ -64,12 +64,14 @@ cmake .. -G Ninja -DCMAKE_MAKE_PROGRAM=ninja -DCMAKE_BUILD_WITH_INSTALL_RPATH=tr
 
 ### Build SDL2 from source
 
-If building EmptyEpsilon with `sdl2-compat` causes serious stability issues with EE, file detailed issues with the [libsdl-org/sdl2-compat](https://github.com/libsdl-org/sdl2-compat/) project. Fedora project maintainers have stated that SDL2 _**will not**_ be packaged for the project from Fedora 42 onward, so building SDL2 from source is the only way to build EmptyEpsilon as intended.
+Fedora project maintainers have stated that SDL2 _**will not**_ be packaged for the project from Fedora 42 onward. Instead, Fedora ships with SDL3 and the `sdl2-compat` library, which remains in development and can introduce errors in EmptyEpsilon or SeriousProton.
+
+If building EmptyEpsilon with `sdl2-compat` causes serious stability issues with EE, file detailed issues with the [libsdl-org/sdl2-compat](https://github.com/libsdl-org/sdl2-compat/) project.
 
 You can build EmptyEpsilon with SDL2 compiled and installed from source. Install the prerequisite packages listed in [Requirements](#requirements), as well as:
 
 ```
-sudo dnf install -y alsa-lib-devel
+sudo dnf install -y alsa-lib-devel libxkbcommon-devel libdecor-devel wayland-protocols-devel wayland-devel
 ```
 
 Then clone the SDL2 branch of the SDL repository, build it from source, and install it:
@@ -79,9 +81,11 @@ git clone https://github.com/libsdl-org/SDL.git -b SDL2
 cd SDL
 mkdir build
 cd build
-../configure
-make
-sudo make install
+cmake .. -DCMAKE_BUILD_TYPE=Release -DSDL_WAYLAND=ON -DSDL_X11=ON
+cmake --build . -j4
+sudo cmake --install .
 ```
+
+Adjust `-DSDL_WAYLAND=ON -DSDL_X11=ON` only if necessary, and the `-j4` flag on`cmake --build . -j4` where `4` represents the number of CPU cores to use in compilation.
 
 Finally, [rebuild EmptyEpsilon](#build-latest-version) with the new SDL2 installation in place.
