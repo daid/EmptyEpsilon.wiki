@@ -68,10 +68,17 @@ Fedora project maintainers have stated that SDL2 _**will not**_ be packaged for 
 
 If building EmptyEpsilon with `sdl2-compat` causes serious stability issues with EE, file detailed issues with the [libsdl-org/sdl2-compat](https://github.com/libsdl-org/sdl2-compat/) project.
 
-You can build EmptyEpsilon with SDL2 compiled and installed from source. Install the prerequisite packages listed in [Requirements](#requirements), as well as:
+You can build EmptyEpsilon with SDL2 compiled and installed from source. Install the prerequisite packages listed in [Requirements](#requirements), and also the following packages required for SDL features according to [the SDL Linux build README](https://github.com/libsdl-org/SDL/blob/main/docs/README-linux.md):
 
 ```
-sudo dnf install -y alsa-lib-devel libxkbcommon-devel libdecor-devel wayland-protocols-devel wayland-devel
+sudo dnf install -y \
+alsa-lib-devel fribidi-devel pulseaudio-libs-devel pipewire-devel \
+libX11-devel libXext-devel libXrandr-devel libXcursor-devel libXfixes-devel \
+libXi-devel libXScrnSaver-devel libXtst-devel dbus-devel ibus-devel \
+systemd-devel mesa-libGL-devel libxkbcommon-devel mesa-libGLES-devel \
+mesa-libEGL-devel vulkan-devel wayland-devel wayland-protocols-devel \
+libdrm-devel mesa-libgbm-devel libusb1-devel libdecor-devel \
+pipewire-jack-audio-connection-kit-devel libthai-devel liburing-devel
 ```
 
 Then clone the SDL2 branch of the SDL repository, build it from source, and install it:
