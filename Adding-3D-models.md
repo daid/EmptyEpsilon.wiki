@@ -37,13 +37,6 @@ EmptyEpsilon can use Wavefront (`.obj`) models. To make new OBJ models available
 - Ensure that your models are UV unwrapped. Many, but not all, models available online in OBJ format or for game development purposes are already UV unwrapped, but models available in STL format or for 3D printing generally are not.
 
   If your model is not UV unwrapped, unwrapping it yourself can be a complex subject with details that depend on the software you used to create or convert your 3D models. Some tools can automate at least some of the work; for example, [here's a beginners' tutorial on UV unwrapping in Blender](https://www.youtube.com/watch?v=qa_1LjeWsJg).
-- If you're exporting Wavefront OBJ files from Blender, ensure that UVs and normals are exported, that modifiers are exported, and that forward is `-Z` and up is `Y`. For example, use the following export settings:
-  - Blender 2.8:
-
-  ![Blender settings](http://i.imgur.com/qthX9nb.png)
-  - Blender 4 and 5:
-
-  <img width="299" height="722" alt="Screenshot_20251209_212020" src="https://github.com/user-attachments/assets/93e44da0-388f-4e69-bd50-cdc745c16ce9" />
 - If you need to rotate a model, do so from a 3D modeling program. Some example programs include:
   - [Blender](https://www.blender.org) (Windows, macOS, Linux): Note that positive values are forward on the X axis are up on the Z axis by default in Blender, which differs from the exported OBJ.
   - [Misfit Model 3D](www.misfitcode.com/misfitmodel3d/) (Windows; macOS and FreeBSD experimental)
@@ -83,11 +76,20 @@ For example, a point reported at X -24, Y 1, Z 20 in Blender is 24 meters forwar
 
 ## Creating a model for EmptyEpsilon in Blender
 
-Create your model facing in the negative direction of X (with points intended to be the front of the ship having negative X values) with Y as up (points intended to be the top of the ship having positive Y values).
+Create your model facing in the negative direction of X (with points intended to be the front of the ship having negative X values) with Z as up (points intended to be the top of the ship having positive Z values).
 
-<img width="1626" height="910" alt="Screenshot_20251209_222705" src="https://github.com/user-attachments/assets/086276bc-7379-4518-8d40-e15a193eff3c" />
+<img width="800" height="448" alt="Screenshot_20251209_222705" src="https://github.com/user-attachments/assets/086276bc-7379-4518-8d40-e15a193eff3c" />
 
 _Pictured model is Imperial from LowPoly Models by Quaternius, CC0_
+
+If you're exporting Wavefront OBJ files from Blender, ensure that UVs and normals are exported, that modifiers are exported, and that forward is `-Z` and up is `Y`. For example, use the following export settings:
+
+- Blender 2.8:
+
+![Blender settings](http://i.imgur.com/qthX9nb.png)
+- Blender 4 and 5:
+
+<img width="299" height="722" alt="Screenshot_20251209_212020" src="https://github.com/user-attachments/assets/93e44da0-388f-4e69-bd50-cdc745c16ce9" />
 
 As of December 2025, EmptyEpsilon doesn't use materials or support model animations.
 
