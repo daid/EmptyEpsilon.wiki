@@ -3,6 +3,22 @@ EmptyEpsilon can use Wavefront (`.obj`) models. To make new OBJ models available
 1. Place the OBJ files and any textures in the `EmptyEpsilon/resources` directory.
 2. Add a `ModelData()` entry to `EmptyEpsilon/scripts/model_data.lua`.
 
+   Debris in `model_data.lua` is a minimal example:
+
+   ```lua
+   model = ModelData()
+   model:setName("debris-cubesat")
+   model:setMesh("mesh/various/debris-cubesat.obj")
+   model:setTexture("mesh/various/cubesat.png")
+   model:setScale(10)
+   model:setRadius(100)
+   ```
+
+   - adds a model named `debris-cubesat` from OBJ file at `resources/mesh/various/debris-cubesat.obj`
+   - uses `resources/mesh/various/cubesat.png` for its texture
+   - scales the model up 10x
+   - sets its in-game collision radius to 100 meters, independently of the model's scale
+
    Given this example:
 
    ```lua
@@ -24,9 +40,9 @@ EmptyEpsilon can use Wavefront (`.obj`) models. To make new OBJ models available
 
    - adds a model named `gentest` from OBJ file at `resources/gentest.obj`
    - uses `resources/gentest.png` for its texture
-   - uses `resources/gentest_specular.png` for its specular/reflective map
-   - uses `resources/gentest_illumination.png` for its illumination map
-   - uses `resources/gentest_normal.png` for its normal map (development builds only as of Dec. 2025)
+   - uses `resources/gentest_specular.png` for its optional specular/reflective map
+   - uses `resources/gentest_illumination.png` for its optional illumination map
+   - uses `resources/gentest_normal.png` for its optional normal map (development builds only as of Dec. 2025)
    - scales the model up 24x
    - sets its in-game collision radius to 120 meters, independently of the model's scale
    - adds two engine effect emitters, located at Blender coordinates X -13 (13 units backward), Y -2.15 and 2.15 (left and right), and Z 0.3 (up), with percentile colors red 20% (0.2), green 20% (0.2), and blue 100% (1.0), and a radius of 3 units in Blender.
