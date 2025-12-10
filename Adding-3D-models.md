@@ -98,7 +98,7 @@ Create your model facing in the negative direction of X (with points intended to
 
 _Pictured model is Imperial from LowPoly Models by Quaternius, CC0_
 
-If you're exporting Wavefront OBJ files from Blender, ensure that UVs and normals are exported, that modifiers are exported, and that forward is `-Z` and up is `Y`. For example, use the following export settings:
+If you're exporting Wavefront OBJ files from Blender, make sure to [UV unwrap your model](https://www.youtube.com/watch?v=qa_1LjeWsJg) first, and ensure that UVs and normals are exported, that modifiers are applied, and that forward is `-Z` and up is `Y`. For example, use the following export settings:
 
 - Blender 2.8:
 
@@ -110,5 +110,3 @@ If you're exporting Wavefront OBJ files from Blender, ensure that UVs and normal
 As of December 2025, EmptyEpsilon doesn't use materials or support model animations.
 
 You can't use Blender's procedural materials natively in EmptyEpsilon, and you must [bake them to texture images](https://www.youtube.com/watch?v=I8QS39xCuPs) instead. 
-
-Remember to [UV unwrap your model](https://www.youtube.com/watch?v=qa_1LjeWsJg) before exporting it.
