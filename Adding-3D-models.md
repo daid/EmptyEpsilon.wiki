@@ -88,7 +88,7 @@ For example, a point reported at X -24, Y 1, Z 20 in Blender is 24 meters forwar
 - `:setCollisionBox(vec2 collision_box)`: Set the width and height, respectively, of a rectangular collider if preferable to a circular collider.
 - `:addBeamPosition(vec3 position)`: Add the origin point of a beam emitter at these coordinates on the unscaled model.
 - `:addTubePosition(vec3 position)`: Add the origin point of a weapons tube at these coordinates on the unscaled model.
-- `:addEngineEmitter(vec3 position, vec3 color, float scale)`: Add an engine emitter (visual effects trail) at these coordinates on the model, with a normalized RGB color (i.e. `1.0, 0.5, 0.1` representing 100% red, 50% green, 10% blue), and radius.
+- `:addEngineEmitter(vec3 position, vec3 color, float radius)`: Add the origin point of an engine emitter at the `position` coordinates on the model, with a normalized RGB `color` (i.e. `1.0, 0.5, 0.1` representing 100% red, 50% green, 10% blue), and a `radius` for the particles created for the emitter's trail.
 
 ## Creating a model for EmptyEpsilon in Blender
 
