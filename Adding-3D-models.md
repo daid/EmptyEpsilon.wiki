@@ -53,6 +53,24 @@ EmptyEpsilon can use Wavefront (`.obj`) models. To make new OBJ models available
 - Ensure that your models are UV unwrapped. Many, but not all, models available online in OBJ format or for game development purposes are already UV unwrapped, but models available in STL format or for 3D printing generally are not.
 
   If your model is not UV unwrapped, unwrapping it yourself can be a complex subject with details that depend on the software you used to create or convert your 3D models. Some tools can automate at least some of the work; for example, [here's a beginners' tutorial on UV unwrapping in Blender](https://www.youtube.com/watch?v=qa_1LjeWsJg).
+- Ensure that your model's normals are all facing outward. EmptyEpsilon culls backfaces, which means if a polygon/vertex normal is facing inward, EmptyEpsilon won't render it, which can make parts of the model seem unexpectedly transparent.
+
+  Model with correct normals:
+
+  <img width="640" alt="image" src="https://github.com/user-attachments/assets/c076d49c-10bf-4519-9139-811cedd18c08" />
+
+  Model with inverted normals:
+
+  <img width="640" alt="image" src="https://github.com/user-attachments/assets/38f4a940-bade-4af8-a3f4-32a658a99b10" />
+
+  To invert normals in Blender, enter edit mode with <kbd>Tab</kbd>, press <kbd>a</kbd> to select all, press <kbd>Shift-n</kbd> to recalculate normals, and select "Inside" to invert them.
+
+  <img width="640" alt="image" src="https://github.com/user-attachments/assets/1fd6ad6c-ab69-484c-9b74-33e808a6eb1e" />
+
+  For a visual aid in identifying inverted normals, enable "Face Orientation" in the Geometry section of the Show Overlays menu. This colors all faces with inverted normals.
+
+  <img width="300" alt="image" src="https://github.com/user-attachments/assets/e12e9817-61fc-4492-bf99-bd4ee725b6e5" />
+
 - If you need to rotate a model, do so from a 3D modeling program. Some example programs include:
   - [Blender](https://www.blender.org) (Windows, macOS, Linux): Note that positive values are forward on the X axis are up on the Z axis by default in Blender, which differs from the exported OBJ.
   - [Misfit Model 3D](www.misfitcode.com/misfitmodel3d/) (Windows; macOS and FreeBSD experimental)
@@ -105,7 +123,7 @@ If you're exporting Wavefront OBJ files from Blender, make sure to [UV unwrap yo
 ![Blender settings](http://i.imgur.com/qthX9nb.png)
 - Blender 4 and 5:
 
-<img width="299" height="722" alt="Screenshot_20251209_212020" src="https://github.com/user-attachments/assets/93e44da0-388f-4e69-bd50-cdc745c16ce9" />
+<img width="300" alt="Screenshot_20251209_212020" src="https://github.com/user-attachments/assets/93e44da0-388f-4e69-bd50-cdc745c16ce9" />
 
 As of December 2025, EmptyEpsilon doesn't use materials or support model animations.
 
