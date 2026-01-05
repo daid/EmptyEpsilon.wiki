@@ -34,8 +34,8 @@ For example, `if obj.typeName == "ScanProbe" then` can be replaced with `if obj.
 
 A helper function `isObjectType()` has been added to utils.lua to help transition old scenario scripts to ECS. It takes two parameters. The first is the object being tested, the second is the string currently used to compare against .typeName (for example "ScanProbe" or "CpuShip"). The function first checks to see if the scenario is running in ECS or not then tests appropriately and returns true or false. 
 
-Three caveats:
-- The modified utils.lua is currently in an unmerged pull request #2331
+Caveats:
+
 - Not all the space objects have an available test (no "Artifact" for example). No available test string means a return value of false.
 - This function is designed to help transition to ECS, not serve as permanent replacement or solve all the .typeName check permutations.
 
@@ -43,7 +43,5 @@ Three caveats:
 
 While all of this sounds great, the ECS engine isn't fully up to the same level as the pre-ECS engine. There are various bits of implementation still missing or broken. This list is incomplete:
 
-* Copy to clipboard on the GM screen isn't doing anything
-* `hardware.ini` is not functional
 * Certain included scenarios still use `obj.typeName`
 * Network code is less efficient, sends things with much shorter intervals causing a pretty large increase in network traffic
