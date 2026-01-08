@@ -129,6 +129,8 @@ If you used the `--target package` flag for `cmake`, this should also have creat
 
 On Linux builds, the `package` target generates a Debian package (`EmptyEpsilon.deb`) by default that depends on `libsdl2` and `libfreetype6`. To install this package, run `sudo dpkg --install EmptyEpsilon.deb`.
 
+You can also install the Linux build from the build step by using the `install` target: `cmake --build EmptyEpsilon/_build --target install`. This might require the use of `sudo` or administrative privileges.
+
 For steps to build other Linux distribution package types, see [Define the package type](#define-the-package-type) and [that distribution's Build subpage](#operating-system-build-subpages).
 
 On Windows builds, the default `package` target generates a ZIP archive (`EmptyEpsilon.zip`) containing the executable and all assets. You can unzip this package into its own folder and run `EmptyEpsilon.exe` from that folder. For more details, see [[Build ‐ Windows]].
