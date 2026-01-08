@@ -9,10 +9,12 @@ For generic build instructions and additional options, see [[Build]].
 Install the required packages for compiling EmptyEpsilon from source:
 
 ```
-sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype6-dev
+sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype-dev
 ```
 
-## Build EmptyEpsilon
+The `libfreetype-dev` package might be `libfreetype6-dev` on older versions of Debian.
+
+## Build EmptyEpsilon from the master branch
 
 Create a working directory, then from within it run:
 
@@ -22,8 +24,6 @@ git clone https://github.com/daid/SeriousProton.git
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja
 cmake --build EmptyEpsilon/_build
 ```
-
-See [[Build]] for additional CMake options, such as for building releases with debugging symbols or specifying a version number.
 
 To launch the build without installing, run:
 
@@ -49,10 +49,13 @@ The `package` target builds a Debian package by default. To manually specify thi
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_GENERATOR=DEB
 ```
 
-These steps to build a Debian package from scratch on a newly installed Debian system, as a single script:
+### Build script
+
+<details>
+<summary>A script executing the steps to build a Debian package of EmptyEpsilon's master branch from scratch on a newly installed Debian 13 system:</summary>
 
 ```shell
-sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype6-dev &&
+sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
 git clone https://github.com/daid/EmptyEpsilon.git &&
@@ -60,6 +63,121 @@ git clone https://github.com/daid/SeriousProton.git &&
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja &&
 cmake --build EmptyEpsilon/_build --target package
 ```
+
+</details>
+
+## Build a distributable package of specific EmptyEpsilon version
+
+See [[Build]] for details on downloading a specific release's source or using a repository release tag, and for specifying a version number.
+
+Download or clone the repository for a specific version. Given the 2024.12.08 official release as an example:
+
+```shell
+sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype6-dev &&
+mkdir -p emptyepsilon-compile &&
+cd emptyepsilon-compile &&
+git clone -b EE-2024.12.08 https://github.com/daid/EmptyEpsilon.git &&
+git clone -b EE-2024.12.08 https://github.com/daid/SeriousProton.git
+```
+
+Create a `version.cmake` file for that version in the EmptyEpsilon repository root directory. Note the `CPACK_DEBIAN_PACKAGE_VERSION` line; without it, the package version will be today's date instead of the expected EmptyEpsilon version.
+
+<!-- Remove the CPACK_DEBIAN_PACKAGE_VERSION line from version.cmake if https://github.com/daid/EmptyEpsilon/issues/2689 is resolved -->
+
+```shell
+cat <<EOF > EmptyEpsilon/version.cmake
+set(PROJECT_VERSION 2024.12.08)
+set(PROJECT_VERSION_MAJOR 2024)
+set(PROJECT_VERSION_MINOR 12)
+set(PROJECT_VERSION_PATCH 8)
+set(CPACK_DEBIAN_PACKAGE_VERSION 2024.12.08)
+EOF
+```
+
+Provide `version.cmake` as a project include file:
+
+```shell
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
+  -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake &&
+cmake --build EmptyEpsilon/_build --target package
+```
+
+Confirm the package with `dpkg`:
+
+```
+dpkg --info EmptyEpsilon/_build/EmptyEpsilon.deb
+```
+
+`dpkg` should output something similar to the following, depending on your architecture and the version you defined:
+
+```
+ new Debian package, version 2.0.
+ size 261765618 bytes: control archive=21570 bytes.
+     238 bytes,    10 lines      control
+   76438 bytes,   744 lines      md5sums
+ Architecture: amd64
+ Depends: libfreetype6, libsdl2-2.0-0
+ Description: EmptyEpsilon built using CMake
+ Maintainer: https://github.com/daid/
+ Package: emptyepsilon
+ Priority: optional
+ Section: devel
+ Version: 2024.12.08
+ Installed-Size: 301753
+```
+
+### Build script
+
+<details>
+<summary>A script executing the steps to build a Debian package of an EmptyEpsilon release tag from scratch on a newly installed Debian 13 system:</summary>
+
+For example, save this script as `build-debian.sh` and run it as `build-debian.sh 2024.12.08` to build the EE-2024.12.08 release.
+
+```shell
+#!/bin/bash
+
+# Check if version is provided as an argument
+if [ $# -eq 0 ]; then
+    echo "Error: Version number is required"
+    echo "Usage: $0 <version>"
+    exit 1
+fi
+
+# Capture version from first command-line argument
+VERSION="$1"
+
+# Validate version format (basic check for YYYY.MM.DD)
+if [[ ! "$VERSION" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]{2}$ ]]; then
+    echo "Error: Invalid version format. Use YYYY.MM.DD"
+    exit 1
+fi
+
+# Main script with parameterized version
+sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype-dev &&
+mkdir -p emptyepsilon-compile &&
+cd emptyepsilon-compile &&
+git clone -b EE-${VERSION} https://github.com/daid/EmptyEpsilon.git &&
+git clone -b EE-${VERSION} https://github.com/daid/SeriousProton.git &&
+{
+  cat <<EOF > EmptyEpsilon/version.cmake
+set(PROJECT_VERSION ${VERSION})
+set(PROJECT_VERSION_MAJOR $(echo ${VERSION} | cut -d. -f1))
+set(PROJECT_VERSION_MINOR $(echo ${VERSION} | cut -d. -f2 | sed 's/^0*//'))
+set(PROJECT_VERSION_PATCH $(echo ${VERSION} | cut -d. -f3 | sed 's/^0*//'))
+set(CPACK_DEBIAN_PACKAGE_VERSION ${VERSION})
+EOF
+} &&
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
+  -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake &&
+cmake --build EmptyEpsilon/_build --target package &&
+dpkg --info EmptyEpsilon/_build/EmptyEpsilon.deb
+```
+
+</details>
+
+## Build with additional options
+
+See [[Build]] for additional options, such as building releases with debugging symbols.
 
 ## On older distributions
 
