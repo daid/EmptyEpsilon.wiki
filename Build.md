@@ -69,13 +69,13 @@ If you're using Make instead, omit `-G Ninja`:
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build
 ```
 
-To build EmptyEpsilon, run:
+If this step was successful, you can attempt to build EmptyEpsilon by running:
 
 ```shell
 cmake --build EmptyEpsilon/_build
 ```
 
-If successful, these steps will build EmptyEpsilon in the `EmptyEpsilon/_build` directory. Depending on your operating system, you might also be able to build a distributable package by using the `package` target:
+If successful, this builds an EmptyEpsilon binary in the `EmptyEpsilon/_build` directory. Depending on your operating system, you might also be able to build a distributable package by using the `package` target:
 
 ```shell
 cmake --build EmptyEpsilon/_build --target package
