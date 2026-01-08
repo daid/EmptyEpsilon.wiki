@@ -40,7 +40,7 @@ To build a distributable `.deb` package, run:
 ```
 cmake --build EmptyEpsilon/_build --target package
 ```
-sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype6-dev
+
 The `package` target builds a Debian package by default. To manually specify this, add the `-DCPACK_GENERATOR=DEB` flag to the build environment step:
 
 ```
