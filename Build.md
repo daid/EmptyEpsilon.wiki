@@ -12,6 +12,7 @@ EmptyEpsilon is an open-source project, which allows you to build the game yours
   - [Define the version number](#define-the-version-number)
   - [Define debugging features](#define-debugging-features)
   - [Define the package type](#define-the-package-type)
+  - [Define SeriousProton and library directories](#define-seriousproton-and-library-directories)
 - [Operating system build subpages](#operating-system-build-subpages)
 
 ## Prerequisites
@@ -112,30 +113,48 @@ If successful, the build steps resulted in an `EmptyEpsilon` binary (`EmptyEpsil
 
 To run your build, the `EmptyEpsilon` binary must be run from a directory that contains the necessary game assets and resources. A distributable package includes those resources. If you built only the binary, for instance to quickly iterate on a new feature, you can use the repository's assets and resources by running the binary in the `_build` directory from the `EmptyEpsilon` directory.
 
-On Linux, you can do this by running `_build/EmptyEpsilon` while in the `EmptyEpsilon` repository root directory. If you're in `~/git/daid` from the build example, run:
+<details>
+<summary>Linux:</summary>
+Run `_build/EmptyEpsilon` while in the `EmptyEpsilon` repository root directory. If you're in `~/git/daid` from the build example, run:
 
 ```shell
 cd EmptyEpsilon
 _build/EmptyEpsilon
 ```
+</details>
 
-On Windows, copy `EmptyEpsilon.exe` from the `_build` directory to the `EmptyEpsilon` repository root and run it from there.
+<details>
+<summary>Windows:</summary>
+Copy `EmptyEpsilon.exe` from the `_build` directory to the `EmptyEpsilon` repository root and run it from there.
+</details>
 
-On macOS, its asset and resources path is relative to its location within an app bundle (`.app`). You might need to first package the app, codesign it, and then run the app package itself or launch the binary from within the app package. See [[Build ‐ macOS]].
+<details>
+<summary>macOS:</summary>
+EmptyEpsilon's asset and resources path is relative to its location within an app bundle (`.app`). You might need to first package the app, codesign it, and then run the app package itself or launch the binary from within the app package. See [[Build ‐ macOS]].
+</details>
 
 ## Distribute and install your build
 
 If you used the `--target package` flag for `cmake`, this should also have created a distributable package. You can also execute the packaging step by running `ninja package` (or `make package`) from the `_build` directory.
 
-On Linux builds, the `package` target generates a Debian package (`EmptyEpsilon.deb`) by default that depends on `libsdl2` and `libfreetype6`. To install this package, run `sudo dpkg --install EmptyEpsilon.deb`.
+<details>
+<summary>Linux:</summary>
+The `package` target generates a Debian package (`EmptyEpsilon.deb`) by default that depends on `libsdl2` and `libfreetype6`. To install this package, run `sudo dpkg --install EmptyEpsilon.deb`.
 
 You can also install the Linux build from the build step by using the `install` target: `cmake --build EmptyEpsilon/_build --target install`. This might require the use of `sudo` or administrative privileges.
 
 For steps to build other Linux distribution package types, see [Define the package type](#define-the-package-type) and [that distribution's Build subpage](#operating-system-build-subpages).
+</details>
 
-On Windows builds, the default `package` target generates a ZIP archive (`EmptyEpsilon.zip`) containing the executable and all assets. You can unzip this package into its own folder and run `EmptyEpsilon.exe` from that folder. For more details, see [[Build ‐ Windows]].
+<details>
+<summary>Windows:</summary>
+The default `package` target generates a ZIP archive (`EmptyEpsilon.zip`) containing the executable and all assets. You can unzip this package into its own folder and run `EmptyEpsilon.exe` from that folder. For more details, see [[Build ‐ Windows]].
+</details>
 
-On macOS builds, the default `package` target generates an app bundle (`EmptyEpsilon.app`) that must be codesigned. For more details on creating a fully distributable disk image, see [[Build ‐ macOS]].
+<details>
+<summary>macOS:</summary>
+The default `package` target generates an app bundle (`EmptyEpsilon.app`) that must be codesigned. For more details on creating a fully distributable disk image, see [[Build ‐ macOS]].
+</details>
 
 ## Define build options
 
@@ -151,6 +170,7 @@ cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCMAKE_BUILD_TYPE=RelWith
 
 To communicate with each other, the EmptyEpsilon server and all clients must share the same version number. This number appears on the main menu screen and in `EmptyEpsilon.log`.
 
+<details>
 By default, EmptyEpsilon defines the version number using the current **compile** date for the game's version number, regardless of the release you downloaded or tag you checked out. You must also override version numbering in the build scripts to set the version reported by EmptyEpsilon to the server.
 
 Although servers and clients whose version numbers are defined as `0` bypass the version check, they might not function properly with each other if built from different codebases. **Use version `0` builds for testing purposes _only_. Don't attempt to join a public game of EmptyEpsilon with one.**
@@ -196,11 +216,13 @@ cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_PACKAGE_VERSION_MA
 `MAJOR` should be the year, `MINOR` the month, and `PATCH` the day of the release date.
 
 For an older discussion of options to set the version number, see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798).
+</details>
 
 ### Define debugging features
 
 EmptyEpsilon has three primary build types: `Release`, `RelWithDebInfo` (release with debug info), and `Debug`. If no build type is specified, EmptyEpsilon defaults to `Release`. For details, see [[Build ‐ Debug]].
 
+<details>
 A `Debug` build has additional visualizations and options for identifying issues in EmptyEpsilon, such as physics and GUI element border visualizations, but also performs relatively poorly.
 
 To enable debug features in a build, define a `CMAKE_BUILD_TYPE`:
@@ -220,16 +242,49 @@ A `Release` build produces a smaller binary but is more difficult to debug.
 ```shell
 -DCMAKE_BUILD_TYPE=Release
 ```
+</details>
 
 ### Define the package type
 
 CMake uses the [CPack packaging system](https://cmake.org/cmake/help/book/mastering-cmake/chapter/Packaging%20With%20CPack.html) to build packages, and CPack supports several package types. You can set the packaging type by defining `CPACK_GENERATOR`.
 
+<details>
 For example, to build Red Hat/Fedora packages, use the `RPM` generator:
 
 ```shell
 -DCPACK_GENERATOR=RPM
 ```
+</details>
+
+### Define SeriousProton and library directories
+
+If your EmptyEpsilon and SeriousProton directories don't share a common parent directory, or if you want to define specific libraries for use while building EmptyEpsilon, you can define those paths as CMake options.
+
+<details>
+
+#### Define the SeriousProton path
+
+To set CMake's SeriousProton repository path, define `SERIOUS_PROTON_DIR`.
+
+For example, if SeriousProton is in the parent of the current directory, add:
+
+```
+-DSERIOUS_PROTON_DIR=../SeriousProton
+```
+
+#### Define the SDL2 path
+
+EmptyEpsilon should typically be built using your system's SDL2 development libraries. If you built SDL2 from source, you might need to define a path to it.
+
+To set CMake's SDL2 path, define `SDL2_DIR`. This should point to the location of `SDL2Config.cmake` or `sdl2-config.cmake`, which is typically in the `lib/cmake/SDL2` or `lib64/cmake/SDL2` subdirectory of the library's installation path.
+
+For example, if SDL2 is installed to the relative path `SDL2-2.32.10/install`, set `SDL2_DIR` to:
+
+```
+-DSDL2_DIR=SDL2-2.32.10/install/lib/cmake/SDL2
+```
+
+</details>
 
 ## Operating system build subpages
 
