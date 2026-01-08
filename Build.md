@@ -1,91 +1,223 @@
-## Table of Contents
+EmptyEpsilon is an open-source project, which allows you to build the game yourself from its source code. If [official builds](https://daid.github.io/EmptyEpsilon/#tabs=5) aren't available for your operating system or architecture, you can likely build it yourself and create a distributable package to install it on other similar systems. You can also customize EmptyEpsilon beyond its [[Modding support]] and [[GUI theming]] by modifying its code and building your own version.
 
--   [A Note About Version Numbers](#a-note-about-version-numbers)
--   [Windows](#windows)
--   [Linux](#linux)
--   [Android](#android)
--   [macOS/OS X](#macosos-x)
+## Prerequisites
 
-### A Note About Version Numbers
+You must have:
 
-In order to communicate with each other, the server and all clients need to share the same version number. Servers and clients whose version numbers are `0` bypass this check. In any case, they might not function properly with each other if built from different codebases.
+- A C++ compiler and development toolchain for your operating system.
+- [CMake](https://en.wikipedia.org/wiki/CMake), an automation tool for building software.
+- Either [Make](https://en.wikipedia.org/wiki/Make_(software)) or [Ninja](https://en.wikipedia.org/wiki/Ninja_(build_system)), both software build systems. Ninja is recommended and used in most of this wiki's documentation.
+- [SDL2 development libraries](https://wiki.libsdl.org/SDL2/Installation).
 
-If you intend to play using the official builds, for example, ensure that you're on the same codebase by checking out the release tag. You can view these tags [in the GitHub repository](https://github.com/daid/EmptyEpsilon/tags) or by running `git tag --sort -v:refname`. You also should override the version numbering in the build scripts, as by default the current **compile** date (not the tag/release/etc.) is used to generate the version number.
+The steps to install these tools depend on your operating system. See the [Build subpages for your operating system](#operating-system-build-subpages) for details.
 
-For example, to create builds which share the same codebase with the October 28, 2022, official builds, check out the corresponding release tag, being in the SeriousProton and EmptyEpsilon directories:
+> Building on macOS and non-Android ARM processor architectures is possible, but isn't officially supported by daid. The EmptyEpsilon community might be able to help you with build issues, but issues specific to macOS or ARM builds might not be resolved.
 
-```
-cd SeriousProton
-git checkout EE-2022.10.28
-cd ../EmptyEpsilon
-git checkout EE-2022.10.28
-```
+## Downloading the code repositories
 
-To define the version number for CMake in the build process and override the automatic version number:
+EmptyEpsilon, and the [SeriousProton](https://github.com/daid/SeriousProton) engine that it runs on, are separate projects hosted on GitHub. To build them from source, you must acquire the source code.
 
-#### Using a CMAKE_PROJECT include file
+The easiest way to acquire the source for a specific version of EmptyEpsilon and SeriousProton is to download it from each repository's releases pages:
 
-The preferred method of setting a version number is to define the version in a CMake-syntax file and include it using the `-DCMAKE_PROJECT_EmptyEpsilon_INCLUDE` flag.
+- [EmptyEpsilon](https://github.com/daid/EmptyEpsilon/releases)
+- [SeriousProton](https://github.com/daid/SeriousProton/releases)
 
-This file should contain CMake `set` statements for each version variable, and should be located somewhere in the project. For our October 28, 2022, example, the file's contents would be
+However, a more convenient way to stay up-to-date with bleeding-edge code changes, and the best way to make your own changes to the codebase, is to install and use [Git](https://git-scm.com/install).
 
-```
-set(PROJECT_VERSION 2022.10.28)
-set(PROJECT_VERSION_MAJOR 2022)
-set(PROJECT_VERSION_MINOR 10)
-set(PROJECT_VERSION_PATCH 28)
+Once you've installed Git, you can clone the repository to download the latest version:
+
+```shell
+git https://github.com/daid/EmptyEpsilon
+git https://github.com/daid/SeriousProton
 ```
 
-When running cmake, the path to the file is relative to the project (repository) root. Assuming you saved the file as `version.cmake` and it's located in `~/git/daid/EmptyEpsilon/`, and you're running cmake from `~/git/daid/EmptyEpsilon/_build`, the cmake command you run from your build directory might resemble:
+By default, this clones the entire repository and uses the `master` branch, which is the latest development code. To build a specific version of EmptyEpsilon for compatibility with official releases, see [Check out a specific version tag](#check-out-a-specific-version-tag).
 
+The two repositories should ideally share the same parent directory.
+
+### Check out a specific version tag
+
+To build EmptyEpsilon from source in a manner compatible with official builds, ensure that you're on the official builds' codebase by checking out the corresponding release tag in both the EmptyEpsilon and SeriousProton repositories.
+
+- If you downloaded archives of EmptyEpsilon and SeriousProton source code from their GitHub releases pages, the archives contain only the downloaded version's codebase. You must download the same version of both EmptyEpsilon and SeriousProton.
+- If you used Git, you can view release tags [in the GitHub repository](https://github.com/daid/EmptyEpsilon/tags) or by running `git tag --sort -v:refname`. To check out the tag, use `git checkout` followed by the tag name, such as `git checkout EE-2024.12.08` to checkout that release's tag.
+
+  For example, to create builds which share the same codebase with the 2024.12.08 official builds, check out the corresponding release tag in both the SeriousProton and EmptyEpsilon repositories:
+
+  ```shell
+  cd SeriousProton
+  git checkout EE-2024.12.08
+  cd ../EmptyEpsilon
+  git checkout EE-2024.12.08
+  ```
+
+To define the version number used by EmptyEpsilon servers and clients to connect to each other, see [Define the version number](#define-the-version-number).
+
+## Prepare your build environment
+
+To prepare to build the release, run `cmake` from the parent directory.
+
+If you installed Ninja as recommended, run:
+
+```shell
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja
 ```
-cmake .. -G Ninja -DSERIOUS_PROTON_DIR=../../SeriousProton -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=./version.cmake
+
+If you're using Make instead, omit `-G Ninja`:
+
+```shell
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build
 ```
 
-To change the version number, update the contents of the `version.cmake` file, then re-run cmake. (Building with `ninja` re-runs cmake automatically.)
+To build EmptyEpsilon, run:
 
-#### Using CPACK version numbers
-
-A deprecated, but still working, method of setting the version number is to add the following defines to the end of the relevant CMake command, after a space:
-
-```
--DCPACK_PACKAGE_VERSION_MAJOR=2022 -DCPACK_PACKAGE_VERSION_MINOR=10 -DCPACK_PACKAGE_VERSION_PATCH=28
+```shell
+cmake --build EmptyEpsilon/_build
 ```
 
-For an older discussion of options to set the version number, see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798).
+If successful, these steps will build EmptyEpsilon in the `EmptyEpsilon/_build` directory. Depending on your operating system, you might also be able to build a distributable package by using the `package` target:
 
-### Building and running
-
-After running you `cmake` command to setup the build environment, run `ninja` from the `_build` directory, or run `ninja -C _build` from the EmptyEpsilon repository root. To run the build using the repository's scripts and resources on Linux, run `_build/EmptyEpsilon` from the repository root.
-
-For example, from the EmptyEpsilon repository root on Linux, run:
-
+```shell
+cmake --build EmptyEpsilon/_build --target package
 ```
-ninja -C _build
+
+The above steps as a single script:
+
+```shell
+git clone https://github.com/daid/EmptyEpsiloning
+git clone https://github.com/daid/SeriousProton
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja
+cmake --build EmptyEpsilon/_build --target package
+```
+
+**If these steps fail, it's ok! Your operating system might require additional setup.** For details, see the [Build subpages for your operating system](#operating-system-build-subpages).
+
+## Running your build
+
+If successful, the build steps resulted in an `EmptyEpsilon` binary (`EmptyEpsilon.exe` on Windows) located in the `EmptyEpsilon/_build` directory.
+
+To run your build, the `EmptyEpsilon` binary must be run from a directory that contains the necessary game assets and resources. A distributable package includes those resources. If you built only the binary, for instance to quickly iterate on a new feature, you can use the repository's assets and resources by running the binary in the `_build` directory from the `EmptyEpsilon` directory.
+
+On Linux, you can do this by running `_build/EmptyEpsilon` while in the `EmptyEpsilon` repository root directory. If you're in `~/git/daid` from the build example, run:
+
+```shell
+cd EmptyEpsilon
 _build/EmptyEpsilon
 ```
 
-On Windows, you might need to copy `EmptyEpsilon.exe` to the repository root and run it from there. On macOS, you might need to package the app and codesign it, then run the binary from within the app package; see [[Build ‐ macOS]].
+On Windows, copy `EmptyEpsilon.exe` from the `_build` directory to the `EmptyEpsilon` repository root and run it from there.
 
-To install EmptyEpsilon to the local system on Linux, run `ninja install`. To package EmptyEpsilon with scripts and resources for distribution on most operating systems, run `ninja package`. (For [[Build ‐ Windows on Linux]] or [[Build ‐ Windows on WSL]], `ninja package` creates a ZIP archive with the executable, scripts, and resources that you can unpack and run on Windows.) Details of what these commands do depend on the operating system and configured packaging method, and might be documented on the operating system's Build page.
+On macOS, its asset and resources path is relative to its location within an app bundle (`.app`). You might need to first package the app, codesign it, and then run the app package itself or launch the binary from within the app package. See [[Build ‐ macOS]].
 
-### Debug builds
+## Distribute and install your build
 
-To enable debug features in a build, add a build type define to the relevant CMake line:
+If you used the `--target package` flag for `cmake`, this should also have created a distributable package. You can also execute the packaging step by running `ninja package` (or `make package`) from the `_build` directory.
+
+On Linux builds, the `package` target generates a Debian package (`EmptyEpsilon.deb`) by default that depends on `libsdl2` and `libfreetype6`. To install this package, run `sudo dpkg --install EmptyEpsilon.deb`.
+
+For steps to build other Linux distribution package types, see [Define the package type](#define-the-package-type) and [that distribution's Build subpage](#operating-system-build-subpages).
+
+On Windows builds, the default `package` target generates a ZIP archive (`EmptyEpsilon.zip`) containing the executable and all assets. You can unzip this package into its own folder and run `EmptyEpsilon.exe` from that folder. For more details, see [[Build ‐ Windows]].
+
+On macOS builds, the default `package` target generates an app bundle (`EmptyEpsilon.app`) that must be codesigned. For more details on creating a fully distributable disk image, see [[Build ‐ macOS]].
+
+## Define build options
+
+You can define additional build options by appending them with the `-D` flag after the `cmake` command.
+
+For example, to set the build type to `RelWithDebInfo`, append `-DCMAKE_BUILD_TYPE=RelWithDebInfo`:
 
 ```
--DCMAKE_BUILD_TYPE="Debug"
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
 ```
 
-For details, see [[Build ‐ Debug]].
+### Define the version number
 
-An alternative to debug that could help find problems, but won't abruptly stop the server on certain conditions:
+To communicate with each other, the EmptyEpsilon server and all clients must share the same version number. This number appears on the main menu screen and in `EmptyEpsilon.log`.
 
+By default, EmptyEpsilon defines the version number using the current **compile** date for the game's version number, regardless of the release you downloaded or tag you checked out. You must also override version numbering in the build scripts to set the version reported by EmptyEpsilon to the server.
+
+Although servers and clients whose version numbers are defined as `0` bypass the version check, they might not function properly with each other if built from different codebases. **Use version `0` builds for testing purposes _only_. Don't attempt to join a public game of EmptyEpsilon with one.**
+
+#### Define the version number using a CMAKE_PROJECT include file
+
+The preferred method of setting a version number is to define the version in a CMake-syntax file and include it using the `-DCMAKE_PROJECT_EmptyEpsilon_INCLUDE` flag.
+
+This file should contain CMake `set` statements for each version variable, and should be located somewhere in the project. For the 2024.12.08 example, the file's contents would be:
+
+```cmake
+set(PROJECT_VERSION 2024.12.08)
+set(PROJECT_VERSION_MAJOR 2024)
+set(PROJECT_VERSION_MINOR 12)
+set(PROJECT_VERSION_PATCH 8)
 ```
+
+When running `cmake`, the path to the file is relative to the project (repository) root. Assuming you saved the file as `version.cmake` and it's located in `~/git/daid/EmptyEpsilon/`, and you're running CMake from `~/git/daid`, the `cmake` command you run from your build directory would include:
+
+```shell
+-DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake
+```
+
+To change the version number, update the contents of the `version.cmake` file, then re-run `cmake`. (Building with `ninja` re-runs CMake automatically.)
+
+> This method might cause issues with package generation; see https://github.com/daid/EmptyEpsilon/issues/2689. If that issue has been resolved, remove this line and the following paragraph from the wiki.
+
+If you're building Debian or Fedora packages with this method, also define the package version number using `CPACK_DEBIAN_PACKAGE_VERSION`:
+
+```cmake
+set(CPACK_DEBIAN_PACKAGE_VERSION=2024.12.08)
+set(CPACK_RPM_PACKAGE_VERSION=2024.12.08)
+```
+
+#### Define the version number using CPACK_PACKAGE_VERSION numbers
+
+A deprecated, but still working, method of setting the EmptyEpsilon version number is to add the following defines to the end of the relevant CMake command, after a space. For the 2024.12.08 example, the `cmake` command would be:
+
+```shell
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_PACKAGE_VERSION_MAJOR=2024 -DCPACK_PACKAGE_VERSION_MINOR=12 -DCPACK_PACKAGE_VERSION_PATCH=08
+```
+
+`MAJOR` should be the year, `MINOR` the month, and `PATCH` the day of the release date.
+
+For an older discussion of options to set the version number, see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798).
+
+### Define debugging features
+
+EmptyEpsilon has three primary build types: `Release`, `RelWithDebInfo` (release with debug info), and `Debug`. If no build type is specified, EmptyEpsilon defaults to `Release`. For details, see [[Build ‐ Debug]].
+
+A `Debug` build has additional visualizations and options for identifying issues in EmptyEpsilon, such as physics and GUI element border visualizations, but also performs relatively poorly.
+
+To enable debug features in a build, define a `CMAKE_BUILD_TYPE`:
+
+```shell
+-DCMAKE_BUILD_TYPE=Debug
+```
+
+A `RelWithDebInfo` build behaves like a normal EmptyEpsilon release, but the resulting binary is larger because it contains debugging symbols useful to identifying issues with a debugger, such as GDB.
+
+```shell
 -DCMAKE_BUILD_TYPE=RelWithDebInfo
 ```
 
-"Release with debug info" creates a release but has enough stack trace information that if an error occurs, it is a bit easier to track down. It's not quite as rigorous as plain Debug.
+A `Release` build produces a smaller binary but is more difficult to debug.
+
+```shell
+-DCMAKE_BUILD_TYPE=Release
+```
+
+### Define the package type
+
+CMake uses the [CPack packaging system](https://cmake.org/cmake/help/book/mastering-cmake/chapter/Packaging%20With%20CPack.html) to build packages, and CPack supports several package types. You can set the packaging type by defining `CPACK_GENERATOR`.
+
+For example, to build Red Hat/Fedora packages, use the `RPM` generator:
+
+```shell
+-DCPACK_GENERATOR=RPM
+```
+
+## Operating system build subpages
+
+This wiki also has subpages with more detailed instructions for specific operating systems and build methods.
 
 ### Windows
 
@@ -93,8 +225,9 @@ Build from source for a Windows target:
 
 - [[Build ‐ Windows]]
 - [[Build ‐ Windows with MSVC]]
+- [[Build ‐ Windows with Build Tools]]
 - [[Build ‐ Windows on WSL]]
-- [[Build ‐ Windows on Linux]] (Debian)
+- [[Build ‐ Windows on Linux]] for cross-compiling Windows builds from Debian
 
 If builds fail with "Fatal error: Windows.h: No such file or directory", see [discord/gamesdk-and-dispatch issue #100](https://github.com/discord/gamesdk-and-dispatch/issues/100) for workarounds.
 
