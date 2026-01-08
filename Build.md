@@ -1,5 +1,19 @@
 EmptyEpsilon is an open-source project, which allows you to build the game yourself from its source code. If [official builds](https://daid.github.io/EmptyEpsilon/#tabs=5) aren't available for your operating system or architecture, you can likely build it yourself and create a distributable package to install it on other similar systems. You can also customize EmptyEpsilon beyond its [[Modding support]] and [[GUI theming]] by modifying its code and building your own version.
 
+## Table of contents
+
+- [Prerequisites](#prerequisites)
+- [Download the code repositories](#download-the-code-repositories)
+  - [Check out a specific version tag](#check-out-a-specific-version-tag)
+- [Prepare your build environment](#prepare-your-build-environment)
+- [Run your build](#run-your-build)
+- [Distribute and install your build](#distribute-and-install-your-build)
+- [Define build options](#define-build-options)
+  - [Define the version number](#define-the-version-number)
+  - [Define debugging features](#define-debugging-features)
+  - [Define the package type](#define-the-package-type)
+- [Operating system build subpages](#operating-system-build-subpages)
+
 ## Prerequisites
 
 You must have:
@@ -13,7 +27,7 @@ The steps to install these tools depend on your operating system. See the [Build
 
 > Building on macOS and non-Android ARM processor architectures is possible, but isn't officially supported by daid. The EmptyEpsilon community might be able to help you with build issues, but issues specific to macOS or ARM builds might not be resolved.
 
-## Downloading the code repositories
+## Download the code repositories
 
 EmptyEpsilon, and the [SeriousProton](https://github.com/daid/SeriousProton) engine that it runs on, are separate projects hosted on GitHub. To build them from source, you must acquire the source code.
 
@@ -92,7 +106,7 @@ cmake --build EmptyEpsilon/_build --target package
 
 **If these steps fail, it's ok! Your operating system might require additional setup.** For details, see the [Build subpages for your operating system](#operating-system-build-subpages).
 
-## Running your build
+## Run your build
 
 If successful, the build steps resulted in an `EmptyEpsilon` binary (`EmptyEpsilon.exe` on Windows) located in the `EmptyEpsilon/_build` directory.
 
@@ -123,9 +137,9 @@ On macOS builds, the default `package` target generates an app bundle (`EmptyEps
 
 ## Define build options
 
-You can define additional build options by appending them with the `-D` flag after the `cmake` command.
+You can define additional build options by appending them with the `-D` flag after the `cmake` command to [prepare your build environment](#prepare-your-build-environment).
 
-For example, to set the build type to `RelWithDebInfo`, append `-DCMAKE_BUILD_TYPE=RelWithDebInfo`:
+For example, to set the build type to `RelWithDebInfo`, append `-DCMAKE_BUILD_TYPE=RelWithDebInfo` to that `cmake` command:
 
 ```
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
