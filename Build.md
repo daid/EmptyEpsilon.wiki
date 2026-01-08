@@ -165,8 +165,8 @@ To change the version number, update the contents of the `version.cmake` file, t
 If you're building Debian or Fedora packages with this method, also define the package version number using `CPACK_DEBIAN_PACKAGE_VERSION`:
 
 ```cmake
-set(CPACK_DEBIAN_PACKAGE_VERSION=2024.12.08)
-set(CPACK_RPM_PACKAGE_VERSION=2024.12.08)
+set(CPACK_DEBIAN_PACKAGE_VERSION 2024.12.08)
+set(CPACK_RPM_PACKAGE_VERSION 2024.12.08)
 ```
 
 #### Define the version number using CPACK_PACKAGE_VERSION numbers
