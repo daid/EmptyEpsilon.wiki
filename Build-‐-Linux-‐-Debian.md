@@ -64,6 +64,8 @@ cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja &&
 cmake --build EmptyEpsilon/_build --target package
 ```
 
+The result should be an `EmptyEpsilon.deb` package located at `emptyepsilon-compile/EmptyEpsilon/_build`.
+
 </details>
 
 ## Build a distributable package of specific EmptyEpsilon version
@@ -172,6 +174,8 @@ cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
 cmake --build EmptyEpsilon/_build --target package &&
 dpkg --info EmptyEpsilon/_build/EmptyEpsilon.deb
 ```
+
+The result should be an `EmptyEpsilon.deb` package located at `emptyepsilon-compile/EmptyEpsilon/_build`.
 
 </details>
 
