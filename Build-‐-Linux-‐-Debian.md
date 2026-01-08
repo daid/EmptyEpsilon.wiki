@@ -6,7 +6,7 @@ For generic build instructions and additional options, see [[Build]].
 
 ## Table of contents
 
-- [Prerequisites]
+- [Prerequisites](#prerequisites)
 - [Build EmptyEpsilon from the master branch](#build-emptyepsilon-from-the-master-branch)
 - [Build a distributable package of a specific EmptyEpsilon version](#build-a-distributable-package-of-a-specific-emptyepsilon-version)
 - [On older distributions](#on-older-distributions)
