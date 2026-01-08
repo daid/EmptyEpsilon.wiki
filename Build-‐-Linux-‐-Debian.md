@@ -1,56 +1,56 @@
-Be sure to check [[Build]] for generic instructions.
+**Current as of 2026-01-08 on Debian 13 Trixie.** Also tested and confirmed on Debian 12 Bookworm.
 
-**Current as of 2025-08-09 on Debian 13 Trixie.** Also tested and confirmed on Debian 12 Bookworm.
+Debian is the official build system for EmptyEpsilon releases and a recommended operating system for building EmptyEpsilon from source. These steps might also work on Debian derivatives, such as Ubuntu and Raspberry Pi OS.
 
-⚠️ Before October 2021, the project relied on SFML. Check [the previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CLinux%5CFedora/9bf9d25da630157e5369de20bf96a52d30fea250) if you're building for an older version.
+For generic build instructions and additional options, see [[Build]].
 
-Debian/Ubuntu/Raspbian required packages for compiling:
+## Prerequisites
+
+Install the required packages for compiling EmptyEpsilon from source:
 
 ```
-sudo apt-get install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype6-dev
+sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype6-dev
 ```
 
-Make a directory to work from, then within it run:
+Create a working directory, then from within it run:
 
 ```
 # Setup
 git clone https://github.com/daid/EmptyEpsilon.git
 git clone https://github.com/daid/SeriousProton.git
-cd EmptyEpsilon
-mkdir -p _build
-cd _build
-cmake .. -G Ninja -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
-cd ..
-# Build
-ninja
-# Run
-./_build/EmptyEpsilon
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja
+cmake --build EmptyEpsilon/_build
 ```
 
-See [[Build]] for additional cmake options, such as for building releases with debugging symbols or specifying a version number.
+See [[Build]] for additional CMake options, such as for building releases with debugging symbols or specifying a version number.
 
-To install globally, run:
-
-```
-sudo ninja install
-```
-
-To run without installing (good for development):
+To launch the build without installing, run:
 
 ```
-cd ../
-_build/EmptyEpsilon
+(cd EmptyEpsilon && _build/EmptyEpsilon)
 ```
 
-To build a `.deb` package:
+To install this build globally on your local system, run:
 
 ```
-ninja package
+sudo cmake --build EmptyEpsilon/_build --target install
 ```
 
-### Additional information
+To build a distributable `.deb` package, run:
 
-Note: these instructions are user beware. I'm not a Linux expert and these could hose your system. Use at your own risk.  
+```
+cmake --build EmptyEpsilon/_build --target package
+```
+
+The `package` target builds a Debian package by default. To manually specify this, add the `-DCPACK_GENERATOR=DEB` flag to the build environment step:
+
+```
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_GENERATOR=DEB
+```
+
+## On older distributions
+
+⚠️ These instructions are not comprehensively tested, rely on out-of-support versions of Ubuntu, and should be used at your own risk.
 
 If you're running on an older operating system such as Ubuntu 18, you may need to upgrade your compiler:
 
@@ -59,22 +59,25 @@ sudo apt-get install gcc-8
 sudo apt-get install g++-8
 ```
 
-When you issue the cmake command, use prefixes to direct cmake to the updated compiler:
+When you run `cmake`, use prefixes to direct CMake to the updated compiler:
 
 ```
 CC=gcc-8 CXX=g++-8 cmake .. -G Ninja -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
 ```
 
-You might also have to update your cmake to version 3.11. To check your cmake version:
-`cmake --version`
+You might also need to update CMake to version 3.11. To check its version, run:
 
-To update your cmake, you first have to remove the previous version:
+```
+cmake --version
+```
+
+To update CMake, remove the previous version:
 
 ```
 sudo apt remove --purge cmake
 ```
 
-Then install 3.11 or later. These instructions are for 3.20.2. I replaced that with 3.11.0 on my machine because I did not know what the newer version might require.
+Next, compile and install CMake 3.11 or later from source. These instructions are for 3.20.2; the version can be replaced with 3.11.0 if newer versions won't build.
 
 ```
 sudo apt install build-essential libssl-dev
@@ -86,11 +89,13 @@ make
 sudo make install 
 ```
 
-I found that I also needed to make a soft link to the new cmake:
+Next, make a soft link to the new `cmake` binary:
 
 ```
 cd /usr/bin
 sudo ln -s /usr/local/bin/cmake cmake
 ```
 
-...because cmake decided to go to `/usr/local/bin` instead of `usr/bin`.
+## Old versions of EmptyEpsilon
+
+⚠️ Before October 2021, EmptyEpsilon and SeriousProton relied on SFML. Check [the previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CLinux%5CFedora/9bf9d25da630157e5369de20bf96a52d30fea250) if you're building for an older version.
