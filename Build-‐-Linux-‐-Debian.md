@@ -12,6 +12,8 @@ Install the required packages for compiling EmptyEpsilon from source:
 sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype6-dev
 ```
 
+## Build EmptyEpsilon
+
 Create a working directory, then from within it run:
 
 ```
