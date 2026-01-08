@@ -4,6 +4,14 @@ Debian is the official build system for EmptyEpsilon releases and a recommended 
 
 For generic build instructions and additional options, see [[Build]].
 
+## Table of contents
+
+- [Prerequisites]
+- [Build EmptyEpsilon from the master branch](#build-emptyepsilon-from-the-master-branch)
+- [Build a distributable package of a specific EmptyEpsilon version](#build-a-distributable-package-of-a-specific-emptyepsilon-version)
+- [On older distributions](#on-older-distributions)
+- [For old versions of EmptyEpsilon](#for-old-versions-of-emptyepsilon)
+
 ## Prerequisites
 
 Install the required packages for compiling EmptyEpsilon from source:
@@ -68,7 +76,7 @@ The result should be an `EmptyEpsilon.deb` package located at `emptyepsilon-comp
 
 </details>
 
-## Build a distributable package of specific EmptyEpsilon version
+## Build a distributable package of a specific EmptyEpsilon version
 
 See [[Build]] for details on downloading a specific release's source or using a repository release tag, and for specifying a version number.
 
@@ -231,6 +239,6 @@ cd /usr/bin
 sudo ln -s /usr/local/bin/cmake cmake
 ```
 
-## Old versions of EmptyEpsilon
+## For old versions of EmptyEpsilon
 
 ⚠️ Before October 2021, EmptyEpsilon and SeriousProton relied on SFML. Check [the previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CLinux%5CFedora/9bf9d25da630157e5369de20bf96a52d30fea250) if you're building for an older version.
