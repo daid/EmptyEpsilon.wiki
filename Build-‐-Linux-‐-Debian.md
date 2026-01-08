@@ -15,7 +15,6 @@ sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev lib
 Create a working directory, then from within it run:
 
 ```
-# Setup
 git clone https://github.com/daid/EmptyEpsilon.git
 git clone https://github.com/daid/SeriousProton.git
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja
@@ -41,11 +40,23 @@ To build a distributable `.deb` package, run:
 ```
 cmake --build EmptyEpsilon/_build --target package
 ```
-
+sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype6-dev
 The `package` target builds a Debian package by default. To manually specify this, add the `-DCPACK_GENERATOR=DEB` flag to the build environment step:
 
 ```
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_GENERATOR=DEB
+```
+
+These steps to build a Debian package from scratch on a newly installed Debian system, as a single script:
+
+```shell
+sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype6-dev &&
+mkdir -p emptyepsilon-compile &&
+cd emptyepsilon-compile &&
+git clone https://github.com/daid/EmptyEpsilon.git &&
+git clone https://github.com/daid/SeriousProton.git &&
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja &&
+cmake --build EmptyEpsilon/_build --target package
 ```
 
 ## On older distributions
