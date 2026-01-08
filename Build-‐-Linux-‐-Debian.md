@@ -86,8 +86,8 @@ Download or clone the repository for a specific version. Given the 2024.12.08 of
 sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype6-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
-git clone -b EE-2024.12.08 https://github.com/daid/EmptyEpsilon.git &&
-git clone -b EE-2024.12.08 https://github.com/daid/SeriousProton.git
+git clone --branch EE-2024.12.08 --depth 1 https://github.com/daid/EmptyEpsilon.git &&
+git clone --branch EE-2024.12.08 --depth 1 https://github.com/daid/SeriousProton.git
 ```
 
 Create a `version.cmake` file for that version in the EmptyEpsilon repository root directory. Note the `CPACK_DEBIAN_PACKAGE_VERSION` line; without it, the package version will be today's date instead of the expected EmptyEpsilon version.
@@ -146,28 +146,26 @@ For example, save this script as `build-debian.sh` and run it as `build-debian.s
 ```shell
 #!/bin/bash
 
-# Check if version is provided as an argument
+# Capture version from first command-line argument
 if [ $# -eq 0 ]; then
     echo "Error: Version number is required"
     echo "Usage: $0 <version>"
     exit 1
 fi
 
-# Capture version from first command-line argument
 VERSION="$1"
 
-# Validate version format (basic check for YYYY.MM.DD)
+# Validate YYYY.MM.DD format
 if [[ ! "$VERSION" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]{2}$ ]]; then
     echo "Error: Invalid version format. Use YYYY.MM.DD"
     exit 1
 fi
 
-# Main script with parameterized version
 sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
-git clone -b EE-${VERSION} https://github.com/daid/EmptyEpsilon.git &&
-git clone -b EE-${VERSION} https://github.com/daid/SeriousProton.git &&
+git clone --branch EE-${VERSION} --depth 1 https://github.com/daid/EmptyEpsilon.git &&
+git clone --branch EE-${VERSION} --depth 1 https://github.com/daid/SeriousProton.git &&
 {
   cat <<EOF > EmptyEpsilon/version.cmake
 set(PROJECT_VERSION ${VERSION})
