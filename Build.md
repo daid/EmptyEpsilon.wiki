@@ -114,23 +114,32 @@ If successful, the build steps resulted in an `EmptyEpsilon` binary (`EmptyEpsil
 To run your build, the `EmptyEpsilon` binary must be run from a directory that contains the necessary game assets and resources. A distributable package includes those resources. If you built only the binary, for instance to quickly iterate on a new feature, you can use the repository's assets and resources by running the binary in the `_build` directory from the `EmptyEpsilon` directory.
 
 <details>
+
 <summary>Linux:</summary>
+
 Run `_build/EmptyEpsilon` while in the `EmptyEpsilon` repository root directory. If you're in `~/git/daid` from the build example, run:
 
 ```shell
 cd EmptyEpsilon
 _build/EmptyEpsilon
 ```
+
 </details>
 
 <details>
+
 <summary>Windows:</summary>
+
 Copy `EmptyEpsilon.exe` from the `_build` directory to the `EmptyEpsilon` repository root and run it from there.
+
 </details>
 
 <details>
+
 <summary>macOS:</summary>
+
 EmptyEpsilon's asset and resources path is relative to its location within an app bundle (`.app`). You might need to first package the app, codesign it, and then run the app package itself or launch the binary from within the app package. See [[Build ‐ macOS]].
+
 </details>
 
 ## Distribute and install your build
@@ -138,22 +147,31 @@ EmptyEpsilon's asset and resources path is relative to its location within an ap
 If you used the `--target package` flag for `cmake`, this should also have created a distributable package. You can also execute the packaging step by running `ninja package` (or `make package`) from the `_build` directory.
 
 <details>
+
 <summary>Linux:</summary>
+
 The `package` target generates a Debian package (`EmptyEpsilon.deb`) by default that depends on `libsdl2` and `libfreetype6`. To install this package, run `sudo dpkg --install EmptyEpsilon.deb`.
 
 You can also install the Linux build from the build step by using the `install` target: `cmake --build EmptyEpsilon/_build --target install`. This might require the use of `sudo` or administrative privileges.
 
 For steps to build other Linux distribution package types, see [Define the package type](#define-the-package-type) and [that distribution's Build subpage](#operating-system-build-subpages).
+
 </details>
 
 <details>
+
 <summary>Windows:</summary>
+
 The default `package` target generates a ZIP archive (`EmptyEpsilon.zip`) containing the executable and all assets. You can unzip this package into its own folder and run `EmptyEpsilon.exe` from that folder. For more details, see [[Build ‐ Windows]].
+
 </details>
 
 <details>
+
 <summary>macOS:</summary>
+
 The default `package` target generates an app bundle (`EmptyEpsilon.app`) that must be codesigned. For more details on creating a fully distributable disk image, see [[Build ‐ macOS]].
+
 </details>
 
 ## Define build options
@@ -171,6 +189,7 @@ cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCMAKE_BUILD_TYPE=RelWith
 To communicate with each other, the EmptyEpsilon server and all clients must share the same version number. This number appears on the main menu screen and in `EmptyEpsilon.log`.
 
 <details>
+
 By default, EmptyEpsilon defines the version number using the current **compile** date for the game's version number, regardless of the release you downloaded or tag you checked out. You must also override version numbering in the build scripts to set the version reported by EmptyEpsilon to the server.
 
 Although servers and clients whose version numbers are defined as `0` bypass the version check, they might not function properly with each other if built from different codebases. **Use version `0` builds for testing purposes _only_. Don't attempt to join a public game of EmptyEpsilon with one.**
@@ -216,6 +235,7 @@ cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_PACKAGE_VERSION_MA
 `MAJOR` should be the year, `MINOR` the month, and `PATCH` the day of the release date.
 
 For an older discussion of options to set the version number, see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798).
+
 </details>
 
 ### Define debugging features
@@ -223,6 +243,7 @@ For an older discussion of options to set the version number, see [issue #221](h
 EmptyEpsilon has three primary build types: `Release`, `RelWithDebInfo` (release with debug info), and `Debug`. If no build type is specified, EmptyEpsilon defaults to `Release`. For details, see [[Build ‐ Debug]].
 
 <details>
+
 A `Debug` build has additional visualizations and options for identifying issues in EmptyEpsilon, such as physics and GUI element border visualizations, but also performs relatively poorly.
 
 To enable debug features in a build, define a `CMAKE_BUILD_TYPE`:
@@ -242,6 +263,7 @@ A `Release` build produces a smaller binary but is more difficult to debug.
 ```shell
 -DCMAKE_BUILD_TYPE=Release
 ```
+
 </details>
 
 ### Define the package type
@@ -249,11 +271,13 @@ A `Release` build produces a smaller binary but is more difficult to debug.
 CMake uses the [CPack packaging system](https://cmake.org/cmake/help/book/mastering-cmake/chapter/Packaging%20With%20CPack.html) to build packages, and CPack supports several package types. You can set the packaging type by defining `CPACK_GENERATOR`.
 
 <details>
+
 For example, to build Red Hat/Fedora packages, use the `RPM` generator:
 
 ```shell
 -DCPACK_GENERATOR=RPM
 ```
+
 </details>
 
 ### Define SeriousProton and library directories
