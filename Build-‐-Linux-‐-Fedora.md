@@ -1,4 +1,4 @@
-**Current as of 2026-01-08 on Fedora 43.**
+**Current as of 2026-01-25 on Fedora 43.**
 
 You can build EmptyEpsilon for Linux on Fedora systems. Cross-compilation of Windows builds is not supported on Fedora; see [[Build ‐ Windows on Linux]] for instructions compatible with and tested on Debian and Ubuntu.
 
@@ -235,6 +235,14 @@ sudo cmake --build SDL/build --target install
 Adjust `-DSDL_WAYLAND=ON -DSDL_X11=ON` only if necessary.
 
 Finally, [rebuild EmptyEpsilon](#build-emptyepsilon-from-the-master-branch) with the new SDL2 installation in place.
+
+### Black windows when using `multimonitor`
+
+On master/ECS builds when using the Wayland display protocol, if you set `multimonitor=1` or higher, windows might be created with black contents. Set the environment variable `SDL_VIDEODRIVER=wayland` to use `multimonitor`, or set `multimonitor=0` to disable multimonitor mode.
+
+```
+SDL_VIDEODRIVER=wayland _build/EmptyEpsilon server_scenario=scenario_00_basic.lua multimonitor=2
+```
 
 ## Old versions of EmptyEpsilon
 
