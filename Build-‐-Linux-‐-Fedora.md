@@ -17,7 +17,8 @@ For generic build instructions and additional options, see [[Build]].
 Install the required packages for compiling EmptyEpsilon from source:
 
 ```
-sudo dnf install git gcc gcc-c++ cmake python3 ninja-build SDL2-devel SDL2_gfx-devel SDL2_image-devel SDL2_mixer-devel SDL2_ttf-devel SDL2_net-devel rpm-build
+sudo dnf install git gcc gcc-c++ cmake python3 ninja-build SDL2-devel SDL2_gfx-devel \
+  SDL2_image-devel SDL2_mixer-devel SDL2_ttf-devel SDL2_net-devel rpm-build
 ```
 
 On Fedora 42 and later, `SDL2-devel` is a metapackage that installs SDL3 with SDL2 compatibility libraries (`SDL3-devel` and `sdl2-compat-devel`). Errors in the compatibility libraries might introduce bugs or unexpected behaviors to EmptyEpsilon because it's designed for SDL2. See [Build SDL2 from source](#build-sdl2-from-source) for an alternative method.
