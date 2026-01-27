@@ -1,4 +1,4 @@
-**Current as of 2026-01-08 on Debian 13 Trixie.** Also tested and confirmed on Debian 12 Bookworm.
+**Current as of 2026-01-08 on Debian 13 Trixie.** Also tested and confirmed on Debian 12 Bookworm and Raspberry Pi OS 4 Dec 2025.
 
 Debian is the official build system for EmptyEpsilon releases and a recommended operating system for building EmptyEpsilon from source. These steps might also work on Debian derivatives, such as Ubuntu and Raspberry Pi OS.
 
