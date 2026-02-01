@@ -26,6 +26,10 @@ You can change this by setting the `$EE_CONF_DIR` environment variable.
 
   Add those values together to enable any combination of features. For example, `ship_window_flags=7` enables all three.
 - multimonitor: Enable or disable experimental multiple monitor support. Default is disabled. Set value to 1 to enable: `multimonitor=1`
+
+  - On ECS/master development builds, `multimonitor` can be set to an arbitrary number greater than your number of monitors. This instead opens several windows, each of which behaves like a separate monitor.
+
+    On Linux, if your display server uses Wayland, this unexpectedly results in black windows. To resolve this, launch EmptyEpsilon with the `SDL_VIDEODRIVER=wayland` environment variable, i.e. `SDL_VIDEODRIVER=wayland EmptyEpsilon multimonitor=2`.
 - warp_post_processor_disable: Disable the warp post processor when set to `1`. Disabling this processor can fix graphical problems on some platforms.
 
 ## Interface settings
