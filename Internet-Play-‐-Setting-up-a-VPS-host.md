@@ -5,6 +5,7 @@ If port forwarding doesn't work for you, you can create an inexpensive virtual p
 You can use several VPS hosts to host an EmptyEpsilon game, such as:
 
 - [Vultr](#vultr)
+- [Hetzner](#hetzner)
 
 ## Vultr
 
@@ -190,3 +191,124 @@ To run the server again, follow the instructions to create a new server until yo
 1. Select "Deploy Now".
 
 When the server deploys the snapshot, it'll contain everything you had previously installed at the time of the snapshot, with the same user accounts and passwords to log in, same SSH keys (if added), and same stored settings and files, just how you left it.
+
+## Hetzner
+
+Hetzner is a VPS provider based in Germany, with servers available in several parts of the world.
+
+1. Create a [Hetzner account](https://accounts.hetzner.com/login).
+1. In the [Hetzner console](https://console.hetzner.com/projects), create a new project if none exists, or use the **Default** project.
+1. Click the `+^` button at bottom right, then click **Servers** to create a new server.
+1. For Type, select either **Cost-Optimized** (cheaper) or **Regular Performance**. If your players aren't based in Europe, select Regular Performance, which is available in more regions.
+1. For Cost-Optimized Architecture, select x86.
+1. Select a server with 1-2 VCPU, at least 1-2GB of RAM, and at least 10GB of storage. Every Hetzner Cloud server, regardless of performance or region selection, should meet these requirements. For example, a €2.99/mo CX23 server (2 VCPU, 4GB RAM) is sufficient even for large player counts or multiple player ships.
+1. For Location, select the region closest to most of your players. If no cost-optimized server is available in that region, return to step 2.i. and select a shared regular performance server.
+1. For Image, select Debian 13.
+1. For Networking, optionally select **Public IPv4** for easy addressing. You can save a small amount of money by selecting only **Public IPv6**, but the address will be more complex and difficult to enter.
+1. For **SSH Keys**, optionally **Add SSH key** or select an SSH key you previously added to avoid being emailed the server's root account credentials.
+
+   If you don't have an SSH key, see [Generating a new SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent#generating-a-new-ssh-key). If you're on Windows and don't have an SSH client installed, install one, such as [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
+1. Ignore the **Volumes** and **Firewalls** sections.
+1. Do not enable **Backups**, which will add to the cost but not provide any benefits.
+1. Ignore the **Placement Groups** and **Labels** sections.
+1. For Cloud Config, change the following cloud-init configuration to use your `name`, `ssh_authorized_keys`, and `AllowUsers` values, then paste it into the text field:
+
+   ```yaml
+   users:
+     - name: <YOUR USERNAME>
+       groups: users, admin
+       sudo: ALL=(ALL) NOPASSWD:ALL
+       shell: /bin/bash
+       ssh_authorized_keys:
+         - <YOUR SSH PUBLIC KEY>
+   packages:
+     - fail2ban
+     - ufw
+     - wget
+   package_update: true
+   package_upgrade: true
+   write_files:
+     - path: /etc/ssh/sshd_config.d/ssh-hardening.conf
+       content: |
+         PermitRootLogin no
+         PasswordAuthentication no
+         Port 2222
+         KbdInteractiveAuthentication no
+         ChallengeResponseAuthentication no
+         MaxAuthTries 2
+         AllowTcpForwarding no
+         X11Forwarding no
+         AllowAgentForwarding no
+         AuthorizedKeysFile .ssh/authorized_keys
+         AllowUsers <YOUR USERNAME>
+   runcmd:
+     - printf "[sshd]\nenabled = true\nport = ssh, 2222\nbanaction = iptables-multiport" > /etc/fail2ban/jail.local
+     - systemctl enable fail2ban
+     - ufw allow 2222
+     - ufw allow 35666
+     - ufw enable
+     - wget https://github.com/daid/EmptyEpsilon/releases/download/EE-2024.12.08/Linux_EmptyEpsilon_EE-2024.12.08.deb
+     - apt -y install ./Linux_EmptyEpsilon_EE-2024.12.08.deb
+     - reboot
+   ```
+
+   This downloads and installs the 2024.12.08 Debian installation package from [EmptyEpsilon's releases](https://daid.github.io/EmptyEpsilon/#tabs=5), implements some security measures for remote access, and opens ports for remote access (2222) and EmptyEpsilon (35666) in the server's firewall.
+
+   To download and install a different version, change the values in the `wget` and `apt -y install` lines near the end of the cloud-init configuration.
+1. In the Name section, optionally set a descriptive server name.
+1. Click **Create & Buy now**.
+1. Wait several minutes for the server to be provisioned and set up.
+1. From the Hetzner Console's **Dashboard**, click **Servers**.
+1. Click the server you created.
+1. Click the IP address at top left to copy it.
+1. Use your SSH client to connect to the server at that IP address, with the username and port (2222 in this example) you provided in the server's cloud-init.
+
+   For example, from macOS or Linux, run:
+
+   ```shell
+   ssh -p 2222 my_username@40.50.60.70
+   ```
+
+   where `2222` is the SSH port, `my_username` is the username, and `40.50.60.70` is the server's IP address.
+
+You should be connected to the server via the command line.
+
+### Run a headless EmptyEpsilon scenario
+
+On the Hetzner server, run:
+
+```shell
+EmptyEpsilon headless=scenario_00_basic.lua
+```
+
+where `scenario_00_basic.lua` is one of the scenario scripts in EmptyEpsilon's `scripts` directory.
+
+Players can connect to the Hetzner server's IP address to play, and you don't need to forward ports on your network.
+
+### Serve as a reverse proxy to a local server
+
+When using a reverse proxy, players can connect to the Hetzner server's IP address to play, and you don't need to forward ports on your network. You can also control the scenario via the GM screen on your local system.
+
+1. On the Hetzner server, launch EmptyEpsilon as a reverse proxy server:
+
+   ```shell
+   EmptyEpsilon proxy=listen
+   ```
+
+1. On your local computer, run the same version of EmptyEpsilon that you installed on the server with the `serverproxy` Preferences File setting set to the server's IP address.
+
+   For example, using our example server IP from before, either add or set `serverproxy=40.50.60.70` in your EmptyEpsilon `options.ini` file or run:
+
+   ```shell
+   EmptyEpsilon serverproxy=40.50.60.70
+   ```
+
+   If your local EmptyEpsilon is installed on Linux via flatpak, launch it with that option from the command line:
+
+   ```shell
+   flatpak run --branch=stable --arch=x86_64 --command=EmptyEpsilon-wrapper io.github.daid.EmptyEpsilon serverproxy=40.50.60.70
+   ```
+1. Click **Start server**.
+1. Confirm that the reverse proxy is set in the **Server was configured to connect to reverse proxy** panel under the **Server info** section.
+1. Click **Start server** to connect your server to the remote proxy.
+1. Select and configure your scenario.
