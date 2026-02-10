@@ -196,8 +196,10 @@ When the server deploys the snapshot, it'll contain everything you had previousl
 
 Hetzner is a VPS provider based in Germany, with servers available in several parts of the world.
 
+### Create a server using the Hetzner Console
+
 1. Create a [Hetzner account](https://accounts.hetzner.com/login).
-1. In the [Hetzner console](https://console.hetzner.com/projects), create a new project if none exists, or use the **Default** project.
+1. In the [Hetzner Console](https://console.hetzner.com/projects), create a new project if none exists, or use the **Default** project.
 1. Click the `+^` button at bottom right, then click **Servers** to create a new server.
 1. For Type, select either **Cost-Optimized** (cheaper) or **Regular Performance**. If your players aren't based in Europe, select Regular Performance, which is available in more regions.
 1. For Cost-Optimized Architecture, select x86.
@@ -273,9 +275,42 @@ Hetzner is a VPS provider based in Germany, with servers available in several pa
 
 You should be connected to the server via the command line.
 
+### Create a server using the hcloud CLI
+
+1. [Install and setup the hcloud CLI](https://github.com/hetznercloud/cli/blob/main/docs/tutorials/setup-hcloud-cli.md).
+1. Change the cloud-init configuration in the previous section to use your `name`, `ssh_authorized_keys`, and `AllowUsers` values, then save it to a file. For this example, the file is `~/ee-cloud-init.yaml`.
+1. Run:
+
+   ```shell
+   hcloud server create \
+       --image debian-13 \
+       --name <YOUR SERVER NAME> \
+       --type cx23 \
+       --ssh-key <YOUR SSH PUBLIC KEY> \
+       --user-data-from-file ~/ee-cloud-init.yaml
+   ```
+
+   Replace:
+
+   - `<YOUR SERVER NAME>` is a descriptive server name
+   - `<YOUR SSH PUBLIC KEY>` with your public key
+1. Note the IP address reported by hcloud. This is your server's IP address.
+1. Wait several minutes for the server to be provisioned and set up.
+1. Use your SSH client to connect to the server at that IP address, with the username and port (2222 in this example) you provided in the server's cloud-init.
+
+   For example, from macOS or Linux, run:
+
+   ```shell
+   ssh -p 2222 my_username@40.50.60.70
+   ```
+
+   where `2222` is the SSH port, `my_username` is the username, and `40.50.60.70` is the server's IP address.
+
+You should be connected to the server via the command line.
+
 ### Run a headless EmptyEpsilon scenario
 
-On the Hetzner server, run:
+After connecting to the Hetzner server with your SSH client, run:
 
 ```shell
 EmptyEpsilon headless=scenario_00_basic.lua
