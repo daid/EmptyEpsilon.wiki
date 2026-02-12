@@ -52,12 +52,12 @@
         * [The Ghosts](https://github.com/daid/EmptyEpsilon/wiki/The-ghosts)
     * [Weapon Types](https://github.com/daid/EmptyEpsilon/wiki/Weapon-Types)
 * Expanding the Game
-    * [Adding 3D models](https://github.com/daid/EmptyEpsilon/wiki/Adding-3D-models)
+    * [[Adding 3D models]]
     * [[Adding skyboxes]]
-    * [Creating Ship Templates](https://github.com/daid/EmptyEpsilon/wiki/Creating-Ship-Templates)
-    * [Modding support](https://github.com/daid/EmptyEpsilon/wiki/Modding-support)
-    * [Scenario Scripting](https://github.com/daid/EmptyEpsilon/wiki/Scenario-Scripting)
-    * [Ship & Object File Name References](https://github.com/daid/EmptyEpsilon/wiki/Ship-&-Object-File-Name-References---PACK-file-contents)
+    * [[Creating Ship Templates]]
+    * [[Modding support]]
+    * [[Model and texture paths in PACK files]]
+    * [[Scenario Scripting]]
 * Additional Features
     * [Voice chat](https://github.com/daid/EmptyEpsilon/wiki/Voice-chat)
     * [Translation and Localization](https://github.com/daid/EmptyEpsilon/wiki/Translation-and-Localization)
