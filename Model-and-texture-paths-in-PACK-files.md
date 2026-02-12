@@ -1,6 +1,6 @@
 To add new 3D models, see [[Adding 3D models]]. To create ship templates, see [[Creating Ship Templates]].
 
-Many of the models included with EmptyEpsilon are not licensed for open redistribution. These models are contained in encrypted packs, and their files can't be accessed directly.
+Many of the models included with EmptyEpsilon are not licensed for open redistribution. These models are contained in encrypted `.pack` files in EmptyEpsilon's `packs` directory, and their files can't be accessed directly.
 
 To reference these packed models and their textures in ship templates or other Lua scripts, you must use the file names and relative locations of them within their packs. However, you can't open the packs to view their structure or filenames.
 
