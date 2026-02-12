@@ -1,4 +1,8 @@
-EmptyEpsilon can use Wavefront (`.obj`) models. To make new OBJ models available for use:
+EmptyEpsilon can use Wavefront (`.obj`) models.
+
+## Add a 3D model
+
+To make new OBJ models available for use:
 
 1. Place the OBJ files and any textures in the `EmptyEpsilon/resources` directory.
 2. Add a `ModelData()` entry to `EmptyEpsilon/scripts/model_data.lua`.
@@ -121,6 +125,7 @@ If you're exporting Wavefront OBJ files from Blender, make sure to [UV unwrap yo
 - Blender 2.8:
 
 ![Blender settings](http://i.imgur.com/qthX9nb.png)
+
 - Blender 4 and 5:
 
 <img width="300" alt="Screenshot_20251209_212020" src="https://github.com/user-attachments/assets/93e44da0-388f-4e69-bd50-cdc745c16ce9" />
@@ -128,3 +133,11 @@ If you're exporting Wavefront OBJ files from Blender, make sure to [UV unwrap yo
 As of December 2025, EmptyEpsilon doesn't use materials or support model animations.
 
 You can't use Blender's procedural materials natively in EmptyEpsilon, and you must [bake them to texture images](https://www.youtube.com/watch?v=I8QS39xCuPs) instead. 
+
+## Pack files
+
+Many of the models included with EmptyEpsilon are not licensed for open redistribution. These models are contained in encrypted packs, and their files can't be accessed directly.
+
+To reference these packed models and their textures in ship templates or other Lua scripts, you must use the file names and relative locations of them within their packs. However, you can't open the packs to view their structure or filenames.
+
+See [[Model and texture paths in PACK files]] for a list of paths to reference from packs.
