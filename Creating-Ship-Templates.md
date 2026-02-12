@@ -32,13 +32,13 @@ The easiest way to add new ship templates to EmptyEpsilon is to create a new shi
 
 The `shipTemplates.lua` file contains lines like this:
 
-``` lua
+```lua
 require("shipTemplates_StarFighters.lua")
 ```
 
 To add a ship template file, add a similar line to `shipTemplates.lua` with a different file name, such as:
 
-``` lua
+```lua
 require("shipTemplates_Custom.lua")
 ```
 
@@ -48,7 +48,7 @@ Then create a text file by that name in EmptyEpsilon's `scripts` folder.
 
 In your ship template file, create a ship template with this line of code:
 
-``` lua
+```lua
 template = ShipTemplate():setName("NX-01 Initiative"):setClass("Corvette", "Destroyer"):setModel("battleship_destroyer_1_upgraded")
 ```
 
@@ -56,7 +56,7 @@ Let's break this line down piece by piece.
 
 -   `template` is a variable name that we'll use to set other ship traits.
 -   `ShipTemplate()` defines this variable as a ship template. It's required.
--   `setName("NX-01 Initiative")` sets the ship template's name. This is what appears as the ship's model everywhere in the game. Note that this is different from a specific ship's callsign, which is either automatically generated when the ship is created, set by a scenario script, or set by the Game Master.
+-   `setName("NX-01 Initiative")` sets the ship template's name. This is what appears as the ship's type everywhere in the game. Note that this is different from a specific ship's callsign, which is either automatically generated when the ship is created, set by a scenario script, or set by the Game Master. It also differs from its class or subclass.
 -   `setClass("Corvette", "Destroyer")` sets the ship template's class (Corvette) and subclass (Destroyer). A ship template can use classes to determine how certain types of ships interact with each other. For instance, to allow Starfighter-class ships to dock with ships of a certain template, you'd add `setDockClasses("Starfighter")` to the carrier's template. While you can set any class and subclass that you want here, the common classes and subclasses are:
     -   "Starfighter"
         -   "Interceptor"
@@ -75,11 +75,11 @@ Let's break this line down piece by piece.
         -   "Freighter"
     -   "Dreadnaught"
         -   "Odin"
--   `setModel("battleship_destroyer_1_upgraded")` sets the 3D model used to depict the ship. Models are defined in the `model_data.lua` script file in the `scripts` folder; see [[Adding 3D Models]].
+-   `setModel("battleship_destroyer_1_upgraded")` sets the 3D model used to depict the ship. Models are defined in the `model_data.lua` script file in the `scripts` folder; see [[Adding 3D models]].
 
 While this line of code creates a new ship template, this ship is incomplete. Let's use the `template` variable to complete this template:
 
-``` lua
+```lua
 template:setRadarTrace("radar_dread.png")
 template:setHull(100)
 template:setShields(200, 200, 200, 200)
@@ -101,7 +101,7 @@ This gives us a minimally functional ship. If you'd like, you can save this ship
 
 However, this ship is unarmed. Let's give it some firepower:
 
-``` lua
+```lua
 --                  Arc, Dir, Range, CycleTime, Dmg
 template:setBeam(0,100, -20, 1500.0, 6.0, 8)
 template:setBeam(1,100,  20, 1500.0, 6.0, 8)
@@ -123,7 +123,7 @@ If you want to test this ship's beams, remember that you can save the template, 
 
 Next, let's add some weapon tubes:
 
-```
+```lua
 template:setTubes(4, 10.0)
 template:setWeaponStorage("HVLI", 20)
 template:setWeaponStorage("Homing", 4)
@@ -142,7 +142,7 @@ The next lines define those tubes, as well as the ship's weapon storage capacity
 
 Finally, let's accessorize and describe our ship:
 
-``` lua
+```lua
 template:setJumpDrive(true)
 template:setDescription([[The NX-01 Initiative is an experimental corvette model.
 
@@ -151,7 +151,7 @@ Only its designers know what it's truly capable of achieving.]])
 
 `template:setJumpDrive(true)` adds a jump drive to the ship with a default range of 50U. If you want to change its range, use the `setJumpDriveRange()` script function. For instance, this sets the jump drive range to 100U (100000), and instructs the ship to not engage its jump drive to travel distances of less than 5U (5000):
 
-``` lua
+```lua
 template:setJumpDriveRange(5000, 100000)
 ```
 
@@ -190,7 +190,7 @@ You can find it in the shipTemplates_StarFighters.lua file in the scripts folder
 
 To get the best from your variant design, it's a good idea to look at the model entry, too. You'll find it in the model_data.lua file. If you search for "AdlerLongRangeScoutYellow" you won't find it. That's because there are several model groups that vary only by color. Search for "AdlerLongRangeScout" instead. The lines we are particularly interested in are these:
 
-```
+```lua
 -- Visual positions of the beams/missiletubes (blender: -X, Y, Z)
 model:addBeamPosition(1.8, 0, 0.03)
 model:addBeamPosition(1.8, 0.13, 0.03)
@@ -204,13 +204,22 @@ These tell us that the model assumes that beams and tubes will appear in a parti
 
 Let's modify the Adder MK5 to have a longer, narrower center beam.
 
-```
+```lua
 local ship = CpuShip():setTemplate("Adder MK5")
 --             Index,  Arc, Dir, Range, Cycle, Damage
 ship:setBeamWeapon(0,   20,   0,  1000,   5.0, 2.0)	--narrower (vs 35) and longer (vs 800)
 ```
-Before ![Screen Shot 2022-02-23 at 5 06 16 PM](https://user-images.githubusercontent.com/35241832/155424801-4e9a7b1a-269d-4d0c-ad0c-ab455b19ddbc.png) After ![Screen Shot 2022-02-23 at 5 06 56 PM](https://user-images.githubusercontent.com/35241832/155424839-7dc4eda5-7244-4f68-aaa8-a4a971104547.png)  
-Notice that all the beam weapon parameters were required to be entered. I usually have the original specifications nearby so I can reference the numbers and have an idea of what the results of my changes will be. I also like adding a comment out to the side noting the original value(s). The comment line preceding the setting of the beam weapon values helps me remember which values go in which slots:  
+
+Before:
+
+![Screen Shot 2022-02-23 at 5 06 16 PM](https://user-images.githubusercontent.com/35241832/155424801-4e9a7b1a-269d-4d0c-ad0c-ab455b19ddbc.png)
+
+After:
+
+![Screen Shot 2022-02-23 at 5 06 56 PM](https://user-images.githubusercontent.com/35241832/155424839-7dc4eda5-7244-4f68-aaa8-a4a971104547.png)
+
+Notice that all the beam weapon parameters were required to be entered. I usually have the original specifications nearby so I can reference the numbers and have an idea of what the results of my changes will be. I also like adding a comment out to the side noting the original value(s). The comment line preceding the setting of the beam weapon values helps me remember which values go in which slots:
+
 | Parameter Position| Short comment name | Example Value | Description |
 |---|---|---|---|
 | 1 | Index  | 0    | Which beam. Starts numbering at zero |
@@ -221,30 +230,59 @@ Notice that all the beam weapon parameters were required to be entered. I usuall
 | 6 | Damage | 2.0  | How much damage the beam inflicts when it hits |  
 
 It is useful to get visuals for the beams from the GM screen. I recommend the Empty Space scenario in this case.  
-Select the GM screen via the Game master button: ![Screen Shot 2022-02-24 at 9 54 48 AM](https://user-images.githubusercontent.com/35241832/155559862-22d6f1a5-0465-43ad-990f-654665044cc1.png)  
-Spawn your base template with the Create... button: ![Screen Shot 2022-02-24 at 9 56 49 AM](https://user-images.githubusercontent.com/35241832/155560190-5f0d6d75-b3f1-43d7-9799-9f6092a7a21d.png)  
-Choose template, scroll if necessary: ![Screen Shot 2022-02-24 at 10 01 12 AM](https://user-images.githubusercontent.com/35241832/155561242-987bc244-70a3-4d8b-9684-252531b29200.png)  
-Click in an open area to create an instance of your base template. After it's been created clicking the Cancel button to stop creating additional instances: 
+Select the GM screen via the Game master button:
+
+![Screen Shot 2022-02-24 at 9 54 48 AM](https://user-images.githubusercontent.com/35241832/155559862-22d6f1a5-0465-43ad-990f-654665044cc1.png)  
+
+Spawn your base template with the Create... button:
+
+![Screen Shot 2022-02-24 at 9 56 49 AM](https://user-images.githubusercontent.com/35241832/155560190-5f0d6d75-b3f1-43d7-9799-9f6092a7a21d.png)  
+
+Choose template, scroll if necessary:
+
+![Screen Shot 2022-02-24 at 10 01 12 AM](https://user-images.githubusercontent.com/35241832/155561242-987bc244-70a3-4d8b-9684-252531b29200.png)  
+
+Click in an open area to create an instance of your base template. After it's been created clicking the Cancel button to stop creating additional instances:
+
 ![Screen Shot 2022-02-24 at 10 13 58 AM](https://user-images.githubusercontent.com/35241832/155563386-e80be4ea-1450-48ba-ae4d-635765f878c1.png)  
+
 Select ship. I recommend a box drag: 
+
 ![Screen Shot 2022-02-24 at 10 19 47 AM](https://user-images.githubusercontent.com/35241832/155564994-a1f9c7d1-1dd3-459e-b7a5-1ec067f3eac8.png)  
+
 Idle ship with the Idle button so that it does not move around: 
+
 ![Screen Shot 2022-02-24 at 10 24 54 AM](https://user-images.githubusercontent.com/35241832/155565654-0c2b6331-6396-4fd0-923b-bfbfd653a4a9.png)  
+
 Tweak the ship with the Tweak button: 
+
 ![Screen Shot 2022-02-24 at 10 24 08 AM](https://user-images.githubusercontent.com/35241832/155565783-f5ea070a-f411-46aa-b2cb-e8f4a8adcc71.png)  
+
 Chose the Base tweak options: 
+
 ![Screen Shot 2022-02-24 at 10 28 35 AM](https://user-images.githubusercontent.com/35241832/155566527-247d2f29-7a9c-46aa-9326-8aca0498ceb0.png)  
-Set heading to 360 (0 = 360): 
+
+Set heading to 360 (0 = 360):
+
 ![Screen Shot 2022-02-24 at 10 29 08 AM](https://user-images.githubusercontent.com/35241832/155566692-8fe03e1d-e347-486e-a241-c5f703068496.png)  
+
 Choose the beams tweak options: 
+
 ![Screen Shot 2022-02-24 at 10 34 48 AM](https://user-images.githubusercontent.com/35241832/155567518-c07cd0fb-afa9-4a26-bf96-2ef9eb4778c5.png)  
+
 Change parameters on selected beam: 
+
 ![Screen Shot 2022-02-24 at 10 35 20 AM](https://user-images.githubusercontent.com/35241832/155568062-f50ded1f-d467-4b25-bbc7-a0ba4834f6c4.png)  
+
 Change selected beam (numbering starts at 1): 
+
 ![Screen Shot 2022-02-24 at 10 40 55 AM](https://user-images.githubusercontent.com/35241832/155568314-54ad03a3-0241-4b38-ab5f-89e30017bd54.png)  
+
 Watch the graphic change with the visual parameter changes: 
+
 ![Screen Shot 2022-02-24 at 10 44 03 AM](https://user-images.githubusercontent.com/35241832/155568842-8ddd0ba0-5d18-4190-83dc-d9af506eb9d0.png)  
-> _Note:_ Turrets are atypical for non-player ships. See the create player ship variant section for details
+
+> _Note:_ Turrets are atypical for non-player ships. See the create player ship variant section for details.
 
 #### Missile Weapons  
 
@@ -252,7 +290,7 @@ Watch the graphic change with the visual parameter changes:
 
 Use `setWeaponTubeCount(number_of_tubes)` to change the number of missile tubes. For example, to add two tubes to the Adder MK5's standard one tube would look like this:
 
-```
+```lua
 local ship = CpuShip():setTemplate("Adder MK5")
 ship:setWeaponTubeCount(3)	--more (vs 1)
 ```
@@ -261,7 +299,7 @@ ship:setWeaponTubeCount(3)	--more (vs 1)
 
 By default, a tube points in direction 0 or forward. Use `setWeaponTubeDirection(index,direction)` to change the direction a tube faces. For example, if we add two tubes to the Adder MK5's standard one tube and we want them to be slightly angled from pointing straight forward, we might do something like this:
 
-```
+```lua
 local ship = CpuShip():setTemplate("Adder MK5")
 ship:setWeaponTubeCount(3)        --more (vs 1)
 ship:setWeaponTubeDirection(1,  5)
@@ -272,7 +310,7 @@ This example leaves the first tube (index 0) pointing straight forward, points t
 
 Be sure to follow the model placement when you make your variant. The current Phobos templates run counter to the tube placement on the model. From model_data.lua for the AtlasHeavyFighter... model used by the Phobos:
 
-```
+```lua
 -- Visual positions of the beams/missiletubes (blender: -X, Y, Z)
 model:addBeamPosition(2.4, 0.1, -0.25)
 model:addBeamPosition(2.4,-0.1, -0.25)
@@ -290,27 +328,29 @@ template:setTubeDirection(1,  1)
 
 > _Note:_ shipTemplates_Frigates.lua is accurate for release 2021.06.23 and before. Subsequent releases moved the ship template files into the shipTemplates folder under the scripts folder. The name was shortened to frigates.lua
 
-Notice that the negative value (-1) is defined for tube zero where the model places the tube on the positive side. Similarly, the positive value (1) is defined for the second tube which the model places on the negative side. This has the effect of having the missiles cross each other in front of the Phobos when they fire. You can see this when you board the Phobos M3P as a player on Weapons, load up missiles and see the projected missile paths cross in front of the ship.  
+Notice that the negative value (-1) is defined for tube zero where the model places the tube on the positive side. Similarly, the positive value (1) is defined for the second tube which the model places on the negative side. This has the effect of having the missiles cross each other in front of the Phobos when they fire. You can see this when you board the Phobos M3P as a player on Weapons, load up missiles and see the projected missile paths cross in front of the ship.
+
 ![Screen Shot 2022-02-24 at 11 46 31 AM](https://user-images.githubusercontent.com/35241832/155579245-387cb652-afa5-4be3-82b0-854e0ca38c53.png)  
+
 I'm not sure if this is intentional or not, but I suggest you avoid the crossover effect and match the tube definition with the visual placement of the model.
 
 ##### More Missiles
 
 The template defines how many missiles are loaded onto a ship. Use `setWeaponStorageMax(type, amount)` and `setWeaponStorage(type, amount)` to change the default amount. For example, to give the Adder MK5 more HVLIs, you could do this:
 
-```
+```lua
 local ship = CpuShip():setTemplate("Adder MK5")
 ship:setWeaponStorageMax("HVLI", 20)        --more (vs 4)
 ship:setWeaponStorage("HVLI", 20)
 ```
 
-> _Note:_ The section says more missiles, but you can put fewer missiles on your variation using the same functions
+> _Note:_ The section says more missiles, but you can put fewer missiles on your variation using the same functions.
 
 ##### More Missile Types
 
 The template defines what kind of missiles a tube can shoot. By default a tube can shoot any kind of missile. So the simplest way to add a missile type to your variant is to add those missiles on just like when you added more missiles of a type already in use on the base template:
 
-```
+```lua
 local ship = CpuShip():setTemplate("Adder MK5")
 ship:setWeaponStorageMax("Homing", 4)        --more (vs 0)
 ship:setWeaponStorage("Homing", 4)
@@ -320,7 +360,7 @@ However, the base template may restrict certain tubes to certain missile types o
 
 To limit or expand the types of missiles a tube can fire, use `setWeaponTubeExclusiveFor(index, type)` or `weaponTubeAllowMissle(index, type)`. If you wanted your variant to fire two kinds of missiles simultaneously, you might, for example, define your variant this way:
 
-```
+```lua
 local ship = CpuShip():setTemplate("Adder MK5")
 ship:setWeaponTubeCount(3)                  --more (vs 1)
 ship:setWeaponTubeExclusiveFor(0,"HVLI")    --only HVLI (vs any)
@@ -336,7 +376,7 @@ Remember, when you change the number of tubes, the base template definitions sti
 
 The Adder MK5 base template tube index zero is defined to shoot small missiles. The default for tubes is to shoot medium sized missiles. Thus, in our previous example, we added two tubes to shoot medium sized homing missiles. Use `setTubeSize(index, size)` to change the size of missile a tube fires. Based on our previous example, if we wanted the new tubes to also shoot small missiles, we might define our variant like this:
 
-```
+```lua
 local ship = CpuShip():setTemplate("Adder MK5")
 ship:setWeaponTubeCount(3)                  --more (vs 1)
 ship:setTubeSize(1, "small")
@@ -352,7 +392,7 @@ The three valid values for missile sizes are small, medium and large. Small miss
 
 The base template defines one tube loading time for all tubes. Use `setTubeLoadTime(index, seconds)` to change a tube's load time. If you wanted to add a tube to your Adder MK5 variant that shot medium sizes missiles instead of small sized missiles, but you wanted it to take longer to load, you might do something like this:
 
-```
+```lua
 local ship = CpuShip():setTemplate("Adder MK5")
 ship:setWeaponTubeCount(2)    --more (vs 1)
 ship:setTubeLoadTime(1, 20)   --longer (vs 15)
@@ -370,7 +410,8 @@ Change the number of points the hull can take via `setShieldsMax(number, number,
 
 #### Engines and Speeds
 
-The base template defines three speeds in one function: `setSpeed(max impulse, rotate, acceleration)`. You can change each of these in your variation:  
+The base template defines three speeds in one function: `setSpeed(max impulse, rotate, acceleration)`. You can change each of these in your variation:
+
 - `setImpulseMaxSpeed(number)`
 - `setRotationMaxSpeed(number)`
 - `setAcceleration(number)`
@@ -399,7 +440,7 @@ When you've gone to the trouble to create a significantly different non-player s
 
 Empty Epsilon uses the radar trace to depict the ship on Helm, Weapons, Science, Relay, etc. Change your variation's radar trace with `setRadarTrace(other radar trace filename)`. For example, to change the radar trace of the Adder MK5:
 
-```
+```lua
 local ship = CpuShip():setTemplate("Adder MK5")
 ship:setRadarTrace("radar/exuari_fighter.png")    --different radar trace (vs fighter.png)
 ```
@@ -412,7 +453,7 @@ When the player scans your variation, it shows up as an Adder MK5. You can chang
 
 You have finely crafted your variation and you would like for it to become part of the lore associated to your scenario. For this, you should consider adding your variation to the science database. I will make an example using the Adder MK5 as the base template with the things covered so far. This might be easier than going into details on all the science database commands. Hopefully, the comments explain what's going on.
 
-```
+```lua
 local ship = CpuShip():setTemplate("Adder MK5")
 ship:setTypeName("Adder MK2")
 ship:setRadarTrace("radar/exuari_fighter.png")  --change radar/ to radar_ for release 2021.06.23 and before
