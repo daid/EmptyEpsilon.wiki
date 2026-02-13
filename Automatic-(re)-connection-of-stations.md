@@ -69,6 +69,12 @@ autoconnectship=solo;faction=Human Navy;callsign=Maverick;type=Atlantis
 
 autoconnects to the first Human Navy Atlantis with the callsign Maverick that the server reports to the client.
 
+> **Note:** When chaining criteria on the command line in Linux, wrap the option in quotation marks to avoid issues with the shell parsing semicolons as the end of the command:
+>
+> ```
+> EmptyEpsilon "autoconnectship=solo;callsign=Epsilon"
+> ```
+
 ### autoconnect_address
 
 Optionally sets the IP address of the server to connect to. If omitted, the client searches for a server on the same network. If this option is set, EE ignores the `autoconnect_servername` option.
