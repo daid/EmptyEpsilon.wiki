@@ -6,7 +6,7 @@ For remote players to be able to connect to your EmptyEpsilon server over the in
 
 There are several ways to configure and host EmptyEpsilon to allow players to connect over the internet, including:
 
-- on your own system and home network, by configuring your [system's firewall and network's port forwarding](#firewalls-and-port-forwarding)
+- on your own system and home network, by configuring your [system's firewall and network's port forwarding](#configure-firewalls-and-port-forwarding)
   - **Advantages**: No additional cost, hardware, or services required
   - **Disadvantages**: Requires manual reconfiguration of your network and system to allow internet connections; geographically distant players suffer additional lag
 
@@ -24,7 +24,7 @@ There are several ways to configure and host EmptyEpsilon to allow players to co
 
 Once you've configured your server, you can [start the server](#start-the-server).
 
-## Firewalls and port forwarding
+## Configure firewalls and port forwarding
 
 To host a server from your own network and allow players to connect to it over the internet, you must configure your network to open and forward specific ports used by EmptyEpsilon.
 
@@ -43,15 +43,23 @@ The server's firewall must also be configured to accept connections on those por
 
 ## Dedicated servers
 
-See [Headless/Dedicated Server](Headless-Dedicated-Server) for running a dedicated server that doesn't require a graphical user interface. These can be run on cloud-based virtual machines (AWS, Google Compute, DigitalOcean, etc.) to make hosting games easier, since cloud-based servers don't require port forwarding.
+To run a dedicated server that doesn't require a graphical user interface, see [[Headless Dedicated Server]]. A headless server runs and connects players without using the EmptyEpsilon user interface, and launches directly into a running scenario to minimize GM intervention.
+
+You can run headless servers on cloud-based virtual machines (AWS, Google Compute, VPS providers like DigitalOcean, etc.) that lack remote desktop displays, which can make hosting games easier since cloud-based servers don't require port forwarding.
+
+_Development builds only:_ Headless servers can accept Lua script instructions over standard input, which allows you to access and manipulate game state without access to a GM screen or opening the HTTP API. For details, see [[Lua console]].
 
 ## Virtual private servers
 
-You can also host a dedicated server with a graphical user interface, for example to host a game that uses the Game Master screen available only on the server. For instructions, see [[Internet Play\Setting up a VPS host]](https://github.com/daid/EmptyEpsilon/wiki/Internet-Play-%E2%80%90-Setting-up-a-VPS-host).
+You can also host a dedicated server with a graphical user interface, for example to host a game that uses the Game Master screen available only on the server.
+
+For detailed instructions, see [[Internet Play ‐ Setting up a VPS host]].
 
 ## Proxy servers
 
-[Proxy servers](Proxy-Server) are servers that simply pass game data back and forth between clients and an EmptyEpsilon server. A proxy server requires few server resources, can make connecting across firewalls easier, and can help scale EmptyEpsilon games up for a larger number of players. See the [Proxy Server](Proxy-Server) documentation for detailed instructions.
+[Proxy servers](Proxy-Server) are servers that simply pass game data back and forth between clients and an EmptyEpsilon server. A proxy server requires few server resources, can make connecting without port forwarding and across firewalls easier, and can help scale EmptyEpsilon games up for a larger number of players by distributing server load.
+
+For detailed instructions, see the [[Proxy Server]] documentation.
 
 ## Start the server
 
@@ -63,7 +71,7 @@ To start the EmptyEpsilon server from its main menu:
 1. To prevent uninvited players from joining your game, enter an optional server password.
 1. Enter an optional GM code, which is requried when opening the GM screen on the server. Use this if you plan on players also using the server itself to join a ship, since the GM screen allows for total control over the game.
 
-   _Development builds only:_ The GM code also locks privileged views, such as the Spectator view or camera views, that can give players a tactical advantage and show things that aren't visible on player screens.
+   _Development builds only:_ The GM code also locks privileged views, such as the Spectator, Top-Down, and Cinematic views, that can give players a tactical advantage and show things that aren't visible on player views.
 1. Leave the default port set to 35666 if possible. If you change this port, you must also forward the new port on your router and open it on your firewall, and players must include the port number when connecting.
 1. To announce and list your server publicly, set "List on master server" to "Yes".
 
@@ -77,7 +85,27 @@ To start the EmptyEpsilon server from its main menu:
 
    This opens the ship selection screen. On the server, you also have exclusive access to the Game master screen and can create new player ships.
 
-## Find your public IP address
+### Server quickstart using options
+
+You can launch the server directly into a server with configured options by using the `server_scenario` option to specify a scenario script. Other networking-related preferences allow you to complete server configuration without needing to do so manually in the user interface.
+
+In the server's `options.ini`, set:
+
+```ini
+server_scenario=scenario_00_basic.lua
+```
+
+Alternatively, to launch the server from the command line directly into the Basic scenario with default server and scenario options, run:
+
+```shell
+EmptyEpsilon server_scenario=scenario_00_basic.lua
+```
+
+In either case, EmptyEpsilon skips most of the server configuration steps, starts, and launches directly into the ship selection screen.
+
+For details, see [[Preferences File#Networking options]].
+
+## Find the server's public IP address
 
 If you choose not to list your server, you must share your public IP address with your players for them to directly connect.
 
@@ -111,7 +139,7 @@ While there are no hard limits to the number of players that can connect, large 
 
 All players must run a copy of EmptyEpsilon that has the same version number as the server. While players don't need to have local copies of the scenario being run on the server, players must locally install any mods or additional assets; the server doesn't transfer any mods or assets to players.
 
-It isn't recommended to enable HTTP API and server access on internet-connected servers. **HTTP API and server access is experimental and potentially dangerous!**
+It isn't recommended to enable the [[HTTP Server]] on internet-connected servers. **HTTP API and server access is experimental and potentially dangerous! If enabled over the internet, it might allow attackers to take down or control your server!**
 
 ## Hosting your own master server (advanced)
 
