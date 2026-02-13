@@ -194,7 +194,9 @@ When the server deploys the snapshot, it'll contain everything you had previousl
 
 ## Hetzner
 
-Hetzner is a VPS provider based in Germany, with servers available in several parts of the world.
+_This section last updated 13 Feburary 2026._
+
+[Hetzner](https://www.hetzner.com) is a VPS provider based in Germany, with servers available in several parts of the world.
 
 ### Create a server using the Hetzner Console
 
