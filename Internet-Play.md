@@ -34,7 +34,7 @@ There are several ways to configure and host EmptyEpsilon to allow players to co
   - **Advantages**: No changes required on your network, players can easily connect, and you can select a more centrally located server to balance lag
   - **Disadvantages**: Requires a remote server that can run EmptyEpsilon, which can cost money and might need additional configuration; no GM screen access unless the server supports a remote desktop
 
-- on your own system, and using another internet-connected server as a [[reverse proxy server|Proxy Server]] to which players connect
+- on your own system, and using another internet-connected server as a [reverse proxy server](#proxy-servers) to which players connect
   - **Advantages**: No changes required on your network, players can easily connect, you retain GM screen access on your local system, and you can select a more centrally located server to balance lag
   - **Disadvantages**: Requires a remote server, which can cost money and might need additional configuration
 
