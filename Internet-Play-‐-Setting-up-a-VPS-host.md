@@ -205,7 +205,7 @@ Hetzner is a VPS provider based in Germany, with servers available in several pa
 1. For Cost-Optimized Architecture, select x86.
 1. Select a server with 1-2 VCPU, at least 1-2GB of RAM, and at least 10GB of storage. Every Hetzner Cloud server, regardless of performance or region selection, should meet these requirements. For example, a €2.99/mo CX23 server (2 VCPU, 4GB RAM) is sufficient even for large player counts or multiple player ships.
 1. For Location, select the region closest to most of your players. If no cost-optimized server is available in that region, return to step 4 and select a shared regular performance server.
-1. For Image, select Debian 13.
+1. For Image, select Debian 13. (If a newer version is available, select that and consider updating this wiki page.)
 1. For Networking, optionally select **Public IPv4** for easy addressing. You can save a small amount of money by selecting only **Public IPv6**, but the address will be more complex and difficult to enter.
 1. For **SSH Keys**, optionally **Add SSH key** or select an SSH key you previously added to avoid being emailed the server's root account credentials.
 
