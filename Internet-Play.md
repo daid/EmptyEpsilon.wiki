@@ -135,9 +135,11 @@ Your players should connect to your server as clients. They must:
 
 ## Troubleshooting
 
-While there are no hard limits to the number of players that can connect, large numbers of players, complex scenarios, or low network bandwidth or high latency on the hosting server can cause performance issues.
+While there are no hard limits to the number of players that can connect, large numbers of players, complex scenarios, or low network bandwidth or high latency on the hosting server can cause performance issues on the server. The server updates clients at a 20Hz rate regardless of its own frame rate, and if server performance drops below that 20Hz update rate, all clients experience lag.
 
-All players must run a copy of EmptyEpsilon that has the same version number as the server. While players don't need to have local copies of the scenario being run on the server, players must locally install any mods or additional assets; the server doesn't transfer any mods or assets to players.
+All players must run a copy of EmptyEpsilon that has the same version number as the server. If the version number differs, errors should appear in both the client's and server's log output or EmptyEpsilon.log files.
+
+While players don't need to have local copies of the scenario being run on the server, players must locally install any mods or additional assets; the server doesn't transfer any mods or assets to players.
 
 It isn't recommended to enable the [[HTTP Server]] on internet-connected servers. **HTTP API and server access is experimental and potentially dangerous! If enabled over the internet, it might allow attackers to take down or control your server!**
 
