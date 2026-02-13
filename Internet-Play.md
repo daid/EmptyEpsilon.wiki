@@ -2,7 +2,23 @@
 
 EmptyEpsilon uses a dedicated server as a host, and players must connect to the server. While it's designed for [[local area network (LAN) play|LAN (local network) play]], where everyone connects to the same Wi-Fi and/or wired network in the same location, you can also host it for remote players over the internet. You can mix local and remote players in the same game.
 
-For remote players to be able to connect to your EmptyEpsilon server over the internet, you must either configure your home network to accept incoming connections, or host the EmptyEpsilon server outside of your home network.
+For remote players to be able to connect to your EmptyEpsilon server over the internet, you must choose a [server configuration method](#server-configuration-methods), then configure and [start the server](#start-the-server).
+
+## Table of contents
+
+- [Server configuration methods](#server-configuration-methods)
+  - [Configure firewalls and port forwarding](#configure-firewalls-and-port-forwarding)
+  - [Virtual private servers](#virtual-private-servers)
+  - [Cloud compute services](#cloud-compute-services)
+  - [Proxy servers](#proxy-servers)
+- [Start the server](#start-the-server)
+  - [Server quickstart using options](#server-quickstart-using-options)
+  - [Headless dedicated servers](#headless-dedicated-servers)
+- [Connect players (clients)](#connect-players-clients)
+- [Troubleshooting](#troubleshooting)
+- [Hosting your own master server (advanced)](#hosting-your-own-master-server-advanced)
+
+## Server configuration methods
 
 There are several ways to configure and host EmptyEpsilon to allow players to connect over the internet, including:
 
@@ -24,7 +40,7 @@ There are several ways to configure and host EmptyEpsilon to allow players to co
 
 Once you've configured your server, you can [start the server](#start-the-server).
 
-## Configure firewalls and port forwarding
+### Configure firewalls and port forwarding
 
 To host a server from your own network and allow players to connect to it over the internet, you must configure your network to open and forward specific ports used by EmptyEpsilon.
 
@@ -41,29 +57,33 @@ The server's firewall must also be configured to accept connections on those por
 - [Ubuntu Server](https://documentation.ubuntu.com/server/how-to/security/firewalls/) ([alternative guide](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu))
 - [macOS](https://support.apple.com/guide/mac-help/change-firewall-settings-on-mac-mh11783/mac)
 
-## Dedicated servers
+### Virtual private servers
 
-To run a dedicated server that doesn't require a graphical user interface, see [[Headless Dedicated Server]]. A headless server runs and connects players without using the EmptyEpsilon user interface, and launches directly into a running scenario to minimize GM intervention.
+A virtual private server (VPS) is a server made available on the internet by a service provider. Common VPS providers include [Hetzner](https://www.hetzner.com/), [DigitalOcean](https://www.digitalocean.com/), and [Vultr](https://www.vultr.com/), but many more exist. Most charge you money to run a server, typically in increments of 1 hour to 1 month, and the price for a server capable of running EmptyEpsilon for most groups is typically as little as 2-5 USD or Euros per month. Since a VPS uses a full operating system, it can be time consuming to create, configure, install, and run EmptyEpsilon on them each time you want to play unless you automate the process or leave the server on at a cost while you aren't playing.
 
-You can run headless servers on cloud-based virtual machines (AWS, Google Compute, VPS providers like DigitalOcean, etc.) that lack remote desktop displays, which can make hosting games easier since cloud-based servers don't require port forwarding.
+Virtual private servers most often run a Linux-based operating system. Some provide a remote desktop that allows you to host an EmptyEpsilon server with a graphical user interface, for example to host a game that uses the Game Master screen available only on the server. Others don't offer remote desktops, limiting them to use as [headless dedicated servers](#headless-dedicated-servers) or [proxy servers](#proxy-servers).
 
-_Development builds only:_ Headless servers can accept Lua script instructions over standard input, which allows you to access and manipulate game state without access to a GM screen or opening the HTTP API. For details, see [[Lua console]].
-
-## Virtual private servers
-
-You can also host a dedicated server with a graphical user interface, for example to host a game that uses the Game Master screen available only on the server.
+Because these servers are hosted on the internet, they aren't subject to your local system's firewall or your network's port forwarding restrictions. This makes them easier for players to connect to. If your players are geographically dispersed, you can also choose a VPS provider with servers available in a central location to balance latency across all players, instead of players farther from you experiencing more lag than others.
 
 For detailed instructions, see [[Internet Play ‐ Setting up a VPS host]].
 
-## Proxy servers
+### Cloud compute services
+
+Cloud compute services allow you to run applications on their hardware and make them accessible over the internet. Common cloud compute providers include [Amazon Web Services (AWS)](https://aws.amazon.com/ec2/), [Google Cloud Services (GCS)](https://cloud.google.com/products/compute), and [Microsoft Azure](https://azure.microsoft.com/en-us/products/category/compute/). As opposed to a [virtual private server](#virtual-private-server), cloud compute services run only the application you specify instead of a full operating system, and they typically run only while that application is active. As such, these services can be more complex to configure than a VPS but can cost even less (or in some cases, nothing) to run.
+
+For detailed instructions, see [[Internet Play ‐ Setting up cloud compute]]. (TODO)
+
+### Proxy servers
 
 [Proxy servers](Proxy-Server) are servers that simply pass game data back and forth between clients and an EmptyEpsilon server. A proxy server requires few server resources, can make connecting without port forwarding and across firewalls easier, and can help scale EmptyEpsilon games up for a larger number of players by distributing server load.
+
+You can run a proxy server locally, on a VPS, or on a cloud compute service. Using a VPS or cloud compute to run a reverse proxy server, which only forwards data between your local server and internet-connected players, can give you the benefits of running a local server without needing to configure firewalls and port forwarding.
 
 For detailed instructions, see the [[Proxy Server]] documentation.
 
 ## Start the server
 
-To start the EmptyEpsilon server from its main menu:
+After you've [configured your server host](#server-configuration-methods), you can launch EmptyEpsilon on that host from its main menu and start it as a game server:
 
 1. Launch EmptyEpsilon.
 1. Click "Start server". This opens the server configuration screen.
@@ -105,15 +125,13 @@ In either case, EmptyEpsilon skips most of the server configuration steps, start
 
 For details, see [[Preferences File#Networking options]].
 
-## Find the server's public IP address
+### Headless dedicated servers
 
-If you choose not to list your server, you must share your public IP address with your players for them to directly connect.
+To run a dedicated server that doesn't require a graphical user interface, see [[Headless Dedicated Server]]. A headless server runs and connects players without using the EmptyEpsilon user interface, and launches directly into a running scenario to minimize GM intervention.
 
-The server configuration screen also lists detected IP addresses for your server. On home networks, however, the addresses in this list are typically relevant only for LAN play.
+You can run headless servers on cloud-based virtual machines (AWS, Google Compute, VPS providers like DigitalOcean, etc.) that lack remote desktop displays, which can make hosting games easier since cloud-based servers don't require port forwarding.
 
-To find your public IP address, use a website such as https://whatismyipaddress.com/. Your IP address is typically four sets of numbers separated by periods, such as `203.0.113.0`.
-
-If the server has a domain name associated with its IP address, players can optionally enter that instead of the IP address.
+_Development builds only:_ Headless servers can accept Lua script instructions over standard input, which allows you to access and manipulate game state without access to a GM screen or opening the HTTP API. For details, see [[Lua console]].
 
 ## Connect players (clients)
 
@@ -125,7 +143,7 @@ Your players should connect to your server as clients. They must:
    If your network's port forwarding and server firewall are correctly configured, and if the master server is operational, your server should appear on this screen after a few seconds.
 1. If your server is listed, players can select it by clicking on it.
 
-   If your server is correctly configured but not listed, players can connect by entering the IP address in the text field above the "Connect" button.
+   If your server is correctly configured but not listed, players can connect by entering the [server's public IP address](#find-the-servers-public-ip-address) in the text field above the "Connect" button.
 
    If you customized the server's port from the default 35666, the player must also add a colon (`:`) followed by the port number to the IP address. For example, if the server at `203.0.113.0` was configured to use port 12345, the player must enter `203.0.113.0:12345`.
 1. Click "Connect" to join the game.
@@ -142,6 +160,16 @@ All players must run a copy of EmptyEpsilon that has the same version number as 
 While players don't need to have local copies of the scenario being run on the server, players must locally install any mods or additional assets; the server doesn't transfer any mods or assets to players.
 
 It isn't recommended to enable the [[HTTP Server]] on internet-connected servers. **HTTP API and server access is experimental and potentially dangerous! If enabled over the internet, it might allow attackers to take down or control your server!**
+
+### Find the server's public IP address
+
+If you choose not to list your server, you must share your public IP address with your players for them to directly connect.
+
+The server configuration screen also lists detected IP addresses for your server. On home networks, however, the addresses in this list are typically relevant only for LAN play.
+
+To find your public IP address, use a website such as https://whatismyipaddress.com/. Your IP address is typically four sets of numbers separated by periods, such as `203.0.113.0`.
+
+If the server has a domain name associated with its IP address, players can optionally enter that instead of the IP address.
 
 ## Hosting your own master server (advanced)
 
