@@ -8,10 +8,10 @@ There are several ways to configure and host EmptyEpsilon to allow players to co
 
 - on your own system and home network, by configuring your [system's firewall and network's port forwarding](#configure-firewalls-and-port-forwarding)
   - **Advantages**: No additional cost, hardware, or services required
-  - **Disadvantages**: Requires manual reconfiguration of your network and system to allow internet connections; geographically distant players suffer additional lag
+  - **Disadvantages**: Requires manual reconfiguration of your network and system to allow incoming internet connections; geographically distant players suffer additional lag
 
 - on your own system, with players joining a virtual private network (VPN) that includes your server (to be documented)
-  - **Advantages**: No additional hardware required, and many VPN services are free for small groups
+  - **Advantages**: No additional hardware required, many VPN services are free for small groups, and port forwarding might not be required
   - **Disadvantages**: Requires additional services, and both you and your players must install software and/or configure systems to connect to your VPN; geographically distant players suffer additional lag
 
 - on another internet-connected server, such as a [[virtual private server (VPS)|Internet Play ‐ Setting up a VPS host]] or a cloud computing provider like Amazon Web Services (AWS)
