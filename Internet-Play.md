@@ -147,7 +147,7 @@ Your players should connect to your server as clients. They must:
 
    If you customized the server's port from the default 35666, the player must also add a colon (`:`) followed by the port number to the IP address. For example, if the server at `203.0.113.0` was configured to use port 12345, the player must enter `203.0.113.0:12345`.
 1. Click "Connect" to join the game.
-1. Click a ship to select which player screens to use, or select an available additional view.
+1. Click a ship to select which player screens to use, or select an available additional view. If no player ships are available, the GM might need to unpause the scenario or create a ship on the server.
 
    If you're joining a player ship, select the screens you want to join, then click "Ready" to join them.
 
