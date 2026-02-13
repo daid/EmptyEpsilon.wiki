@@ -1,38 +1,120 @@
-# Internet Play
-
 **WORK IN PROGRESS!**
 
-## Firewalls & Port Forwarding
+EmptyEpsilon uses a dedicated server as a host, and players must connect to the server. While it's designed for [[local area network (LAN) play|LAN (local network) play]], where everyone connects to the same Wi-Fi and/or wired network in the same location, you can also host it for remote players over the internet. You can mix local and remote players in the same game.
 
-You must configure port forwarding to host a server from your own network. How to configure this varies among firewall software and router hardware, and is beyond the scope of this document.
+For remote players to be able to connect to your EmptyEpsilon server over the internet, you must either configure your home network to accept incoming connections, or host the EmptyEpsilon server outside of your home network.
 
-Forward these ports to the computer running EmptyEpsilon, and make sure they aren't being blocked by your firewall:
+There are several ways to configure and host EmptyEpsilon to allow players to connect over the internet, including:
+
+- on your own system and home network, by configuring your [system's firewall and network's port forwarding](#firewalls-and-port-forwarding)
+  - **Advantages**: No additional cost, hardware, or services required
+  - **Disadvantages**: Requires manual reconfiguration of your network and system to allow internet connections; geographically distant players suffer additional lag
+
+- on your own system, with players joining a virtual private network (VPN) that includes your server (to be documented)
+  - **Advantages**: No additional hardware required, and many VPN services are free for small groups
+  - **Disadvantages**: Requires additional services, and both you and your players must install software and/or configure systems to connect to your VPN; geographically distant players suffer additional lag
+
+- on another internet-connected server, such as a [[virtual private server (VPS)|Internet Play ‐ Setting up a VPS host]] or a cloud computing provider like Amazon Web Services (AWS)
+  - **Advantages**: No changes required on your network, players can easily connect, and you can select a more centrally located server to balance lag
+  - **Disadvantages**: Requires a remote server that can run EmptyEpsilon, which can cost money and might need additional configuration; no GM screen access unless the server supports a remote desktop
+
+- on your own system, and using another internet-connected server as a [[reverse proxy server|Proxy Server]] to which players connect
+  - **Advantages**: No changes required on your network, players can easily connect, you retain GM screen access on your local system, and you can select a more centrally located server to balance lag
+  - **Disadvantages**: Requires a remote server, which can cost money and might need additional configuration
+
+Once you've configured your server, you can [start the server](#start-the-server).
+
+## Firewalls and port forwarding
+
+To host a server from your own network and allow players to connect to it over the internet, you must configure your network to open and forward specific ports used by EmptyEpsilon.
+
+How to configure this varies among firewall software and router hardware, and is beyond the scope of this document. Identify your home router and search for its manual or port forwarding instructions. For a general guide, see [How to Set Up Port Forwarding](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide).
+
+From your router, forward these ports to the IP address or computer running the EmptyEpsilon server:
 
 - TCP port number: 35666 (for LAN and Internet play)
 - UDP port number: 35666 (used only for LAN discovery)
 
-### Connecting the Server
+The server's firewall must also be configured to accept connections on those ports. The details of this process also depend on your operating system and version. Some common guides include:
 
-If you enable port forwarding in your network and choose "Start Server", then set "List on Master Server" to "Yes", your server should register itself to the master server. You should also set a server password if you want to avoid uninvited players.
+- [Windows 10 and 11](https://support.microsoft.com/en-us/windows/risks-of-allowing-apps-through-windows-firewall-654559af-3f54-3dcf-349f-71ccd90bcc5c) (expand the "Open or close a port" section)
+- [Ubuntu Server](https://documentation.ubuntu.com/server/how-to/security/firewalls/) ([alternative guide](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu))
+- [macOS](https://support.apple.com/guide/mac-help/change-firewall-settings-on-mac-mh11783/mac)
 
-### Connecting the Client
-
-If you choose "Start Client", you should be able to discover servers registered to the master server, if any are online.
-
-## Dedicated Servers
+## Dedicated servers
 
 See [Headless/Dedicated Server](Headless-Dedicated-Server) for running a dedicated server that doesn't require a graphical user interface. These can be run on cloud-based virtual machines (AWS, Google Compute, DigitalOcean, etc.) to make hosting games easier, since cloud-based servers don't require port forwarding.
 
-## Virtual Private Server
+## Virtual private servers
 
 You can also host a dedicated server with a graphical user interface, for example to host a game that uses the Game Master screen available only on the server. For instructions, see [[Internet Play\Setting up a VPS host]](https://github.com/daid/EmptyEpsilon/wiki/Internet-Play-%E2%80%90-Setting-up-a-VPS-host).
 
-## Proxy Servers
+## Proxy servers
 
 [Proxy servers](Proxy-Server) are servers that simply pass game data back and forth between clients and an EmptyEpsilon server. A proxy server requires few server resources, can make connecting across firewalls easier, and can help scale EmptyEpsilon games up for a larger number of players. See the [Proxy Server](Proxy-Server) documentation for detailed instructions.
 
-## Master Server (Advanced)
+## Start the server
+
+To start the EmptyEpsilon server from its main menu:
+
+1. Launch EmptyEpsilon.
+1. Click "Start server". This opens the server configuration screen.
+1. Enter a server name, which appears to players who connect to it.
+1. To prevent uninvited players from joining your game, enter an optional server password.
+1. Enter an optional GM code, which is requried when opening the GM screen on the server. Use this if you plan on players also using the server itself to join a ship, since the GM screen allows for total control over the game.
+
+   _Development builds only:_ The GM code also locks privileged views, such as the Spectator view or camera views, that can give players a tactical advantage and show things that aren't visible on player screens.
+1. Leave the default port set to 35666 if possible. If you change this port, you must also forward the new port on your router and open it on your firewall, and players must include the port number when connecting.
+1. To announce and list your server publicly, set "List on master server" to "Yes".
+
+   If your network's port forwarding and server firewall are correctly configured, this adds your server to the public list of available servers that loads when players click "Start client" on the main menu.
+
+   If you choose to list your server on the master server, it's strongly suggested to set a server password. Otherwise, anyone who launches EmptyEpsilon while connected to the internet can join your game.
+1. Click "Start server".
+
+   Players should now be able to connect to the server. On the server, this opens the scenario selection screen.
+1. Select a scenario, then click Start scenario to launch it or select its options.
+
+   This opens the ship selection screen. On the server, you also have exclusive access to the Game master screen and can create new player ships.
+
+## Find your public IP address
+
+If you choose not to list your server, you must share your public IP address with your players for them to directly connect.
+
+The server configuration screen also lists detected IP addresses for your server. On home networks, however, the addresses in this list are typically relevant only for LAN play.
+
+To find your public IP address, use a website such as https://whatismyipaddress.com/. Your IP address is typically four sets of numbers separated by periods, such as `203.0.113.0`.
+
+If the server has a domain name associated with its IP address, players can optionally enter that instead of the IP address.
+
+## Connect players (clients)
+
+Your players should connect to your server as clients. They must:
+
+1. Launch EmptyEpsilon.
+1. Click "Start Client". This opens the server selection screen.
+
+   If your network's port forwarding and server firewall are correctly configured, and if the master server is operational, your server should appear on this screen after a few seconds.
+1. If your server is listed, players can select it by clicking on it.
+
+   If your server is correctly configured but not listed, players can connect by entering the IP address in the text field above the "Connect" button.
+
+   If you customized the server's port from the default 35666, the player must also add a colon (`:`) followed by the port number to the IP address. For example, if the server at `203.0.113.0` was configured to use port 12345, the player must enter `203.0.113.0:12345`.
+1. Click "Connect" to join the game.
+1. Click a ship to select which player screens to use, or select an available additional view.
+
+   If you're joining a player ship, select the screens you want to join, then click "Ready" to join them.
+
+## Troubleshooting
+
+While there are no hard limits to the number of players that can connect, large numbers of players, complex scenarios, or low network bandwidth or high latency on the hosting server can cause performance issues.
+
+All players must run a copy of EmptyEpsilon that has the same version number as the server. While players don't need to have local copies of the scenario being run on the server, players must locally install any mods or additional assets; the server doesn't transfer any mods or assets to players.
+
+It isn't recommended to enable HTTP API and server access on internet-connected servers. **HTTP API and server access is experimental and potentially dangerous!**
+
+## Hosting your own master server (advanced)
 
 In addition to the official master server, you can run your own. This is an advanced task that requires you to set up and run a web server and database.
 
-See [the SeriousProton docs](https://github.com/daid/SeriousProton/tree/master/masterserver) for detailed instructions on setting up the server, and the [Preferences File](Preferences-file) document for the required `registry_list_url` and `registry_registration_url` settings.
+See the [SeriousProton documentation](https://github.com/daid/SeriousProton/tree/master/masterserver) for detailed instructions on setting up the server, and the [[Preferences File]] document for the required `registry_list_url` and `registry_registration_url` settings that players must set to use that master server.
