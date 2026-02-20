@@ -1,50 +1,61 @@
-DISCLAIMER: THIS PAGE IS IN DEVELOPMENT, INFORMATION STATED HERE MIGHT NOT BE COMPLETE OR CORRECT AND ARE SUBJECT TO CHANGE (A LOT). 
+> **DISCLAIMER:** THIS PAGE IS IN DEVELOPMENT, INFORMATION STATED HERE MIGHT NOT BE COMPLETE OR CORRECT AND IS SUBJECT TO CHANGE.
 
-# Modding support
+EmptyEpsilon allows you to apply a mod that can temporarily replace assets and scripts used in EmptyEpsilon.
+A mod's contents are "overlayed" over the game's `resources`, `scripts`, and `packs` directories. 
+This means when the game looks for a file, it first looks in the `mod` directory. If the file exists there, EmptyEpsilon uses it instead of the files in the `resources`, `scripts`, or `packs` directories.
 
-Empty Epsilon allows to run at most one mod. 
-Modding in Empty Epsilon works on the "files" level - that means, if mod is enabled, it will be "overlayed" over the game's `packs`, `resources` and `scripts` files. 
-In general, that means when the game looks for a file, it will first look into the mod directory. 
-If file exists there, it will be used, if not, default one will be used. 
-There are some exceptions to this rule. 
+This allows mods to replace scripts, images, sounds, music, 3D models and textures, and GUI images that are used by the game. Anything not defined by the mod uses EmptyEpsilon's default assets.
 
-## Enabling (downloaded) mod
+## Enabling a downloaded mod
 
-When you have the mod downloaded (and extracted from archive, if applicable), you need to copy the mod into `resources/mods` folder as one folder. 
-In `resources/mods` there can be more mods (each folder inside is one mod), but only one can be used. 
+1. Download and extract a mod. (If someone has an example, please use it here.)
+1. On Windows, copy the mod's folder into the `resources/mods` folder.
 
-Specifying what mod should be used, you need to put mod folder name into `options.ini` on the row `mod=folder_name` or give it as launch parameter. 
+   On Linux or macOS, copy the mod's folder into the `~/.emptyepsilon/resources/mods` directory, which you might need to create. `~/.emptyepsilon` is a hidden directory inside your user account's home directory.
+1. Add the mod to `options.ini`:
 
-So for example `resources/mods` folder structure can looking like this: 
+   ```
+   mod=folder_name
+   ```
+
+Your `mods` folder can contain multiple mods, and the `mod` [[Preferences file|preference]] determines which mod is applied.
+
+### How mods work
+
+For example, with a `resources/mods` folder structure like this: 
+
 ```
 resources/mods/:
  |- mod1/
  |- mod2/
  \- mod3/ 
 ```
-and launch argument/`options.ini` entry can look like this: `mod=mod2` (so only files from `mod2` will be used. `mod1` and `mod3` will be ignored). 
 
-For Linux, you should put your mod in the hidden empty epsilon directory: $HOME/.emptyepsilon/resources/mods/... not in the installation directory (eg NOT in /usr/share/local/emptyepsilon/resources/mods)
+you can add
 
-# How does mods work
+```ini
+mod=mod2
+```
 
-Mods in Empty Epsilon works by providing alternative files, than default files. 
-So mods can replace images, sounds, 3D models, LUA scripts that are directly referenced by the game, etc...
-It can also add new resources, for example new LUA files with scenarios - by using different name, the new scenario will be listed along with the original ones. 
+or run EmptyEpsilon with the argument
 
-When modding configuration (`.ini` file), entries from the original file will be used, if there is not the same entry with different value in the configuration file with the same name. 
-If there is, mod's entry will be used. 
-This means, that the game will have all entries necessary, but in the mod, only changed values needs to be listed. 
+```
+EmptyEpsilon mod=mod2
+```
 
-# Creating a mod
+and EmptyEpsilon with prioritize files in `mod2`, and will ignore `mod1` and `mod3`.
 
-## Mod folder structure
+## Creating a mod
 
-Mod folder is the equivalent of `resources/` folder, `scripts/` folder and `packs/` folder, so whatever is directly in those folders will be directly in the mod folder. For details about pack contents, see [[Model and texture paths in PACK files]].
+To create a mod, place the files you want to add or use as overrides into a folder, and then place that folder in the `resources/mods` folder. Mods have a more streamlined folder structure than EmptyEpsilon itself.
 
-Any item that is in subdirectory should be in subdirectory of the same name in the mod folder. 
+### Mod folder structure
 
-Examples (for examples `custom_mod` is the mod folder name):
+A mod folder is the equivalent of the `resources`, `scripts`, and `packs` folders all at once, so whatever is in the mod's top folder is equivalent to being in all of those subfolders. If you want to override an existing asset, you must place it at a similar relative path within the mod.
 
-- `resources/gui/widget/SelectorArrow.png` will be in `custom_mod/gui/widget/SelectorArrow.png`
-- `scripts/factionInfo.lua` will be in `custom_mod/factionInfo.lua`
+For example, if you have a mod installed to `resources/mods/custom_mod`, then:
+
+- the default GUI image `resources/gui/widget/SelectorArrow.png` will be overridden by the mod's file located at `resources/mods/custom_mod/gui/widget/SelectorArrow.png`
+- the default script `scripts/factionInfo.lua` will be overridden by the mod's file located at `resources/mods/custom_mod/factionInfo.lua`
+
+If you intend to override a file contained in an encrypted pack file, see [[Model and texture paths in PACK files]] for the equivalent paths.
