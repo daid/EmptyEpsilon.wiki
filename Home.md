@@ -62,6 +62,9 @@ For user-focused setup and gameplay instructions, see the [project website](http
 -   [[Adding 3D Models]]
 -   [[Adding skyboxes]]
 -   [[Translation and Localization]]
+-   [[Modding support]]
+-   [[Fallback Content Paths]]
+-   [[Model and texture paths in PACK files]]
 
 ### Troubleshooting
 
