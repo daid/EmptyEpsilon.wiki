@@ -1,8 +1,6 @@
-# Build ‐ macOS
-
 Be sure to check [[Build]] for generic instructions.
 
-EmptyEpsilon supports building on both Intel and M-series ARM (M1, M2, etc.) architectures.
+EmptyEpsilon supports building on both Intel (x86_64) and M-series ARM (M1, M2, etc.) architectures.
 
 If you're building and running EmptyEpsilon locally for development purposes, follow the instructions in the ["Basic app target"](#basic-app-target) section.
 
@@ -18,11 +16,12 @@ The result of these steps builds a standard macOS `.app`, but might require exte
    xcode-select --install
    ```
 1. Install the [Homebrew](http://brew.sh/) package manager to install some dependencies before compiling EmptyEpsilon.
-1. Install `cmake` to compile your code, and the `sdl2` dependency that EmptyEpsilon needs. You can also install `git` via `brew` if necessary.  
-_Note:_ some users have reported build issues with cmake version 4.x. If that happens to you, try downgrading to cmake 3.31.4
+1. Install `cmake` to compile your code, and the `sdl2` dependency that EmptyEpsilon needs. You can also install `git` and the `ninja` build tool via `brew` if necessary.
+
+   > _Note:_ Some users have reported build issues with cmake version 4.x. If that happens to you, try downgrading to cmake 3.31.4.
 
    ```sh
-   brew install cmake sdl2
+   brew install cmake sdl2 git ninja
    ```
 
    You can also compile or install pre-compiled SDL2 libraries yourself. Refer to the [official documentation](https://wiki.libsdl.org/Installation#macos).
@@ -31,48 +30,55 @@ _Note:_ some users have reported build issues with cmake version 4.x. If that ha
    ```sh
    mkdir -p emptyepsilon && cd emptyepsilon
 
-   git clone git@github.com:daid/SeriousProton.git
-   git clone git@github.com:daid/EmptyEpsilon.git
+   git clone https://github.com/daid/SeriousProton.git
+   git clone https://github.com/daid/EmptyEpsilon.git
    ```
-
-   > **NOTE:** To get the source anonymously (if you don't have a GitHub account), use these two commands instead:
-   > 
-   > ```sh
-   > git clone https://github.com/daid/SeriousProton.git
-   > git clone https://github.com/daid/EmptyEpsilon.git
-   > ```
 
    If you're building a specific release of EmptyEpsilon, remember to checkout the correct tag in _both_ repositories as mentioned in the generic [[Build]] instructions!
-1. Go to the `EmptyEpsilon` directory and compile the game.
+1. Configure cmake.
 
    ```sh
-   cd EmptyEpsilon
-   mkdir _build
-   cd _build
-   cmake .. -DCMAKE_INSTALL_PREFIX=. -DSERIOUS_PROTON_DIR=../../SeriousProton/
-   make && make install
+   cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCMAKE_INSTALL_PREFIX=.
    ```
 
-   `make` builds the binary executable only, while `make install` copies necessary assets into the `.app` bundle.
+   The `-DCMAKE_INSTALL_PREFIX=.` option is necessary to install assets in the app bundle instead of `/usr/local`.
+1. Build EmptyEpsilon.
 
-Once it's built, you can open the game normally by double-clicking the app bundle, or by running it:
+   ```sh
+   cmake --build EmptyEpsilon/_build --target install
+   ```
 
-```sh
-EmptyEpsilon.app
-```
+   `--target install` copies the repository's `scripts`, `resources`, and `packs` directories into the app bundle, which are required to run EmptyEpsilon. If you're rebuilding for C++ code changes without changing those directories, you can omit the `--target install` option to rebuild only the EmptyEpsilon binary.
 
-To output log information to a terminal window, run the executable within the bundle:
+Once the app bundle built, you can launch the game:
 
-```sh
-EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon
-```
-> **NOTE:** Alternatively, you can rebuild and launch using `make && make install && ./EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon`.
+- From Finder, by double-clicking the `EmptyEpsilon` app bundle in `EmptyEpsilon/_build`
+- From the terminal, by opening the app bundle:
 
-Game assets, including models, scripts, and music, are stored within the bundle at `EmptyEpsilon.app/Contents/Resources/`. The [[Preferences file]] is saved to `~/.emptyepsilon/options.ini`.
+  ```sh
+  open EmptyEpsilon/_build/EmptyEpsilon.app
+  ```
+  
+  To launch with [[Preferences file]] options set on the command line, pass them after the `--args` flag. For example, to launch the app bundle as a server into the Basic scenario by using the `server_scenario` option, run:
 
-> **NOTE:** The compiled app still requires SDL2 libraries, such as the Homebrew `sdl2` package, to be installed locally. See [DMG packaging](#dmg-packaging) to add SDL2 to the app bundle.
+  ```sh
+  open EmptyEpsilon/_build/EmptyEpsilon.app --args server_scenario=scenario_00_basic.lua
+  ```
+- From the terminal, by directly launching the binary from the app bundle's `Contents` directory:
+
+  ```sh
+  cd EmptyEpsilon/_build/EmptyEpsilon.app/Contents
+  MacOS/EmptyEpsilon
+  ```
+
+  This also outputs EmptyEpsilon's log in the terminal for easier troubleshooting.
+
+Game assets, including models, scripts, images, sound effects, and music, are stored within the bundle at `EmptyEpsilon.app/Contents/Resources/`. The [[Preferences file]] (`options.ini`), keybindings file (`keybindings.json`), and script storage (`scriptstorage.json`) are saved to `~/.emptyepsilon/`.
+
+> **NOTE:** The compiled app bundle still requires SDL2 libraries, such as the Homebrew `sdl2` package, to be installed locally where installed. To add SDL2 to the app bundle, see [DMG packaging](#dmg-packaging).
 
 If using the VSCode IDE, intellisense can be achieved for most files using the following `.vscode/settings.json` file:
+
 ```json
 {
   "editor.formatOnSave": false,
@@ -85,7 +91,6 @@ If using the VSCode IDE, intellisense can be achieved for most files using the f
     ],
 }
 ```
-
 
 ### Targeting a minimum OS X/macOS version (optional)
 
