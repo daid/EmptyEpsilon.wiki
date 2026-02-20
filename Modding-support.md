@@ -4,7 +4,7 @@ EmptyEpsilon allows you to apply a mod that can temporarily replace assets and s
 A mod's contents are "overlayed" over the game's `resources`, `scripts`, and `packs` directories. 
 This means when the game looks for a file, it first looks in the `mod` directory. If the file exists there, EmptyEpsilon uses it instead of the files in the `resources`, `scripts`, or `packs` directories.
 
-This allows mods to replace scripts, images, sounds, music, 3D models and textures, and GUI images that are used by the game. Anything not defined by the mod uses EmptyEpsilon's default assets.
+This allows mods to replace scripts, images, sounds, music, 3D models and textures, and GUI images that are used by the game, without needing to modify the game's default contents. Anything not defined by the mod uses EmptyEpsilon's default assets. This makes it easier to create, distribute, and switch between different sets of content while still able to rely on default assets.
 
 ## Enabling a downloaded mod
 
