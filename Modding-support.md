@@ -18,7 +18,7 @@ This allows mods to replace scripts, images, sounds, music, 3D models and textur
    mod=folder_name
    ```
 
-Your `mods` folder can contain multiple mods, and the `mod` [[Preferences file|preference]] determines which mod is applied.
+Your `mods` folder can contain multiple mods, and the `mod` [[preference|Preferences File]] determines which mod is applied.
 
 ### How mods work
 
