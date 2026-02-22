@@ -241,8 +241,12 @@ error: /Library/Developer/CommandLineTools/usr/bin/install_name_tool: no LC_RPAT
 Run `cmake` to configure with the `-DCMAKE_SKIP_INSTALL_RPATH=TRUE` flag:
 
 ```sh
-cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCMAKE_INSTALL_PREFIX=. -DCMAKE_SKIP_INSTALL_RPATH=TRUE
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=. \
+    -DCMAKE_SKIP_INSTALL_RPATH=TRUE
 ```
+
+This prevents CMake from adding `install_name_tool -delete_rpath` calls that succeed on the first `--target install` run, but then fail on re-runs because the build rpath was already removed from the installed binary.
 
 ### Generic icon
 
