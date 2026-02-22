@@ -192,9 +192,9 @@ Since May 2021, EE supports packaging a DMG directly through CMake that contains
        ```
 12. If compilation finishes successfully, you should have an EmptyEpsilon `.dmg` in your `~/Documents/emptyepsilon-compile/EmptyEpsilon/_build/` directory, that can be used to install the game or be shared with others.
 
-# Troubleshooting
+## Troubleshooting
 
-## freetype (No such file or directory)
+### freetype (No such file or directory)
 
 If the build fails with an error about the freetype framework being missing:
 
@@ -222,19 +222,33 @@ CMAKE_PREFIX_PATH=/usr/local/lib/freetype.framework cmake --build _build --targe
 
 This might build the DMG, but the resulting app might still fail with a missing freetype library error, in which case ?? please help
 
-## Codesigning
+### Codesigning
 
 SDL2 has known issues with macOS codesigning, and sometimes requires app bundles to be signed multiple times to work. If you built EmptyEpsilon from source and it won't launch, especially after rebuilding binaries in an existing app bundle, manually self-sign the bundle:
 
-```
+```sh
 codesign --force --deep --sign - EmptyEpsilon/_build/EmptyEpsilon.app
 ```
 
-## Generic icon
+### LC_RPATH issues
+
+If a build without C++ code changes produces a `no LC_RPATH load command with path` error, such as:
+
+```
+error: /Library/Developer/CommandLineTools/usr/bin/install_name_tool: no LC_RPATH load command with path: /opt/homebrew/Cellar/sdl2/2.32.10/lib found ...
+```
+
+Run `cmake` to configure with the `-DCMAKE_SKIP_INSTALL_RPATH=TRUE` flag:
+
+```sh
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCMAKE_INSTALL_PREFIX=. -DCMAKE_SKIP_INSTALL_RPATH=TRUE
+```
+
+### Generic icon
 
 If rebuilding an EmptyEpsilon app bundle from source on newer version of macOS, EmptyEpsilon's icon on the dock might revert to a white square. If so, update the last-modified timestamp on the app bundle to force a cache refresh.
 
-```
+```sh
 touch EmptyEpsilon/_build/EmptyEpsilon.app
 ```
 
