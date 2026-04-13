@@ -1,4 +1,4 @@
-**Tested as of 29 Nov 2025 on Windows 11 x86 64-bit with Visual Studio Build Tools 2026 18.0.2**
+**Tested as of 13 April 2025 on Windows 11 x86 64-bit with Visual Studio Build Tools 2026 18.4.3**
 
 > MSVC is not a supported build tool for EmptyEpsilon. To build EmptyEpsilon for Windows, the supported methods are cross-compilation in [[Build ‐ Windows on Linux]] or [[Build ‐ Windows on WSL]].
 
