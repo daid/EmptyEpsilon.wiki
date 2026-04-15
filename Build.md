@@ -13,6 +13,7 @@ EmptyEpsilon is an open-source project, which allows you to build the game yours
   - [Define debugging features](#define-debugging-features)
   - [Define the package type](#define-the-package-type)
   - [Define SeriousProton and library directories](#define-seriousproton-and-library-directories)
+- [Build the scripting reference](#build-the-scripting-reference)
 - [Operating system build subpages](#operating-system-build-subpages)
 
 ## Prerequisites
@@ -309,6 +310,16 @@ For example, if SDL2 is installed to the relative path `SDL2-2.32.10/install`, s
 ```
 
 </details>
+
+## Build the scripting reference
+
+A successful build of EmptyEpsilon also builds the scripting reference, which should be the `script_reference.html` file in the build directory.
+
+To build the reference manually, you must have Python 3 installed.
+
+1. Navigate to the `script_docs` directory in the EmptyEpsilon repository.
+1. Run `python3 ./main.py output.html`, where `output.html` is the name of the file you want to write.
+1. Open `output.html` in a browser.
 
 ## Operating system build subpages
 
