@@ -1,6 +1,6 @@
 **Current as of 2026-01-25 on Fedora 43.**
 
-**Builds on Fedora 44 might fail due to changes in compiler behavior in GCC 16.**
+**Builds on Fedora 44 might fail due to changes in compiler behavior in GCC 16. See [issue #2866](https://github.com/daid/EmptyEpsilon/issues/2866) and [PR #2867](https://github.com/daid/EmptyEpsilon/pull/2867).**
 
 You can build EmptyEpsilon for Linux on Fedora systems. Cross-compilation of Windows builds is not supported on Fedora; see [[Build ‐ Windows on Linux]] for instructions compatible with and tested on Debian and Ubuntu.
 
