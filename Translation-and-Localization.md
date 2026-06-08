@@ -42,7 +42,7 @@ Translations of the EmptyEpsilon interface and non-scenario game text are stored
 
 After someone changes or adds a feature in the EmptyEpsilon user interface involving a string, the game's main English translation file must be updated first. Copies can then be made for other language translations to update.
 
-To update the main English translation file, run the Makefile target "update_locale" (`make update_locale`). However, please do not update the main English locale file in pull requests. This will be done by a project maintainer directly on the `master` branch. ([Example](https://github.com/daid/EmptyEpsilon/commit/8b6ed3a796a5277f0f71b95ee11ff3e5c83aad0c))
+To update the main English translation file, run the Makefile target "update_locale" (`make update_locale`, or `ninja update_locale` if using ninja to build). However, please do not update the main English locale file in pull requests. This will be done by a project maintainer directly on the `master` branch. ([Example](https://github.com/daid/EmptyEpsilon/commit/8b6ed3a796a5277f0f71b95ee11ff3e5c83aad0c))
 
 ## Adding translations of shared Lua script and scenario text
 
