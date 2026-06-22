@@ -43,8 +43,8 @@ However, a more convenient way to stay up-to-date with bleeding-edge code change
 Once you've installed Git, you can clone the repository to download the latest version:
 
 ```shell
-git https://github.com/daid/EmptyEpsilon
-git https://github.com/daid/SeriousProton
+git clone https://github.com/daid/EmptyEpsilon
+git clone https://github.com/daid/SeriousProton
 ```
 
 By default, this clones the entire repository and uses the `master` branch, which is the latest development code. To build a specific version of EmptyEpsilon for compatibility with official releases, see [Check out a specific version tag](#check-out-a-specific-version-tag).
