@@ -9,7 +9,7 @@ As with any EmptyEpsilon server, you must open port **35666** (TCP) on your fire
 1.  [[Build]], or [download](https://daid.github.io/EmptyEpsilon/#tabs=5,running-tabs=0) and install, EmptyEpsilon for your operating system.
 2.  Generate a default preferences file by launching EmptyEpsilon, then quitting.
 3.  Open the preferences file in a text editor. See [[Preferences file]] for the location on your operating system.
-4.  Add `headless=scenario_01_waves.lua` to configure EmptyEpsilon to run the Basic scenario, or replace `scenario_01_waves.lua` with the filename of any scenario in [EmptyEpsilon's `scripts` directory](https://github.com/daid/EmptyEpsilon/tree/master/scripts).
+4.  Add `headless=scenario_01_basic.lua` to configure EmptyEpsilon to run the Basic scenario, or replace `scenario_01_basic.lua` with the filename of any scenario in [EmptyEpsilon's `scripts` directory](https://github.com/daid/EmptyEpsilon/tree/master/scripts).
 5.  Launch EmptyEpsilon.
 
 EmptyEpsilon clients who can reach your system over the network should now be able to connect to your server.
@@ -20,10 +20,10 @@ For a more detailed guide on setting up a headless host on a virtual private ser
 
 To run a scenario as a headless server, use the _headless_ option and set its value to one of the Lua scenario scripts in EmptyEpsilon's `scripts` directory.
 
-For example, to launch a headless server with the Waves scenario, add this to the [[Preferences file]] (`options.ini`) before launching EmptyEpsilon:
+For example, to launch a headless server with the Basic scenario, add this to the [[Preferences file]] (`options.ini`) before launching EmptyEpsilon:
 
 ```
-headless=scenario_01_waves.lua
+headless=scenario_01_basiclua
 ```
 
 ### _variation_ option
@@ -31,7 +31,7 @@ headless=scenario_01_waves.lua
 To run a specific variation of the scenario, also add the _variation_ option:
 
 ```
-headless=scenario_01_waves.lua
+headless=scenario_01_basic.lua
 variation=Hard
 ```
 
@@ -82,7 +82,7 @@ headless_internet=1
 You can configure the headless server's name, password, and internet availability by setting the above options in the [[Preferences file]] (`options.ini`). As with other such settings, you can also launch EmptyEpsilon from the command line with these settings by adding them to the launch command:
 
 ```
-EmptyEpsilon headless=scenario_01_waves.lua headless_name=Federation headless_password=supersecretpassword headless_internet=1
+EmptyEpsilon headless=scenario_01_basic.lua headless_name=Federation headless_password=supersecretpassword headless_internet=1
 ```
 
 ## Adding player ships
