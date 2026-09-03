@@ -49,7 +49,7 @@ _Note:_ some users have reported build issues with cmake version 4.x. If that ha
    cd EmptyEpsilon
    mkdir _build
    cd _build
-   cmake .. -DCMAKE_INSTALL_PREFIX=. -DSERIOUS_PROTON_DIR=../../SeriousProton/ -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+   cmake .. -DCMAKE_INSTALL_PREFIX=. -DSERIOUS_PROTON_DIR=../../SeriousProton/ -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DPYTHON_EXECUTABLE="$(command -v python3)"
    make && make install
    ```
 
